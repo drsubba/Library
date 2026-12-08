@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>पुस्तक पढ्नुहोस् — नवराज सुब्बाको लाइब्रेरी</title>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: system-ui, "Noto Sans Devanagari", sans-serif; background: #faf8f3; color: #222; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .5rem .75rem; background: #2f4f4f; color: #fff; }
+  header h1 { font-size: 1rem; margin: 0 auto 0 0; }
+  select, button, a.btn { font: inherit; font-size: .9rem; padding: .35rem .6rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #222; text-decoration: none; cursor: pointer; }
+  a.btn { background: #f0c14b; border-color: #c9a33a; font-weight: bold; }
+  select { max-width: 60vw; }
+  #viewer { flex: 1; width: 100%; max-width: 900px; margin: 0 auto; }
+  footer { display: flex; justify-content: space-between; align-items: center; padding: .5rem .75rem; border-top: 1px solid #ddd; }
+  footer button { min-width: 6rem; }
+  #status { font-size: .85rem; color: #666; }
+  body.dark { background: #1e1e1e; color: #ddd; }
+  body.dark footer { border-color: #444; }
+</style>
+</head>
+<body>
+<header>
+  <a href="./" class="btn" style="background:#fff;border-color:#ccc;font-weight:normal">← लाइब्रेरी</a>
+  <h1 id="booktitle">…</h1>
+  <select id="toc" aria-label="विषयसूची"><option>विषयसूची…</option></select>
+  <button id="smaller" aria-label="अक्षर सानो">अ−</button>
+  <button id="bigger" aria-label="अक्षर ठूलो">अ+</button>
+  <button id="theme" aria-label="रात्रि मोड">🌙</button>
+  <a class="btn" id="dl" href="#" download>⬇ EPUB डाउनलोड</a>
+</header>
+
+<div id="viewer"></div>
+
+<footer>
+  <button id="prev">← अघिल्लो</button>
+  <span id="status">लोड हुँदैछ…</span>
+  <button id="next">अर्को →</button>
+</footer>
+
+<script>
+  // ठेगानाबाट पुस्तक लिने: reader.html?book=public-health/xxx.epub
+  const name = new URLSearchParams(location.search).get("book") || "";
+  if (!/^[a-z-]+\/[A-Za-z0-9._-]+\.epub$/.test(name)) { location.href = "./"; throw new Error("no book"); }
+  const BOOK = "books/" + name;
+  const SAVE_KEY = "pos-" + name;     // पाठक कहाँसम्म पुगे भनेर सम्झिन
+  document.getElementById("dl").href = BOOK;
+
+  const book = ePub(BOOK);
+  book.loaded.metadata.then(m => {
+    if (m.title) { document.getElementById("booktitle").textContent = m.title; document.title = m.title; }
+  });
+  const rendition = book.renderTo("viewer", { width: "100%", height: "100%", spread: "none", flow: "paginated" });
+
+  let size = 100;
+  let dark = false;
+  rendition.themes.register("dark", { body: { background: "#1e1e1e !important", color: "#ddd !important" } });
+  rendition.themes.register("light", { body: { background: "#faf8f3 !important", color: "#222 !important" } });
+  rendition.themes.select("light");
+
+  let saved = null;
+  try { saved = localStorage.getItem(SAVE_KEY); } catch (e) {}
+  rendition.display(saved || undefined).catch(() => rendition.display());
+
+  book.loaded.navigation.then(nav => {
+    const sel = document.getElementById("toc");
+    const add = (items, depth) => items.forEach(it => {
+      const o = document.createElement("option");
+      o.value = it.href;
+      o.textContent = "  ".repeat(depth) + it.label.trim();
+      sel.appendChild(o);
+      if (it.subitems && it.subitems.length) add(it.subitems, depth + 1);
+    });
+    add(nav.toc, 0);
+    sel.onchange = () => { if (sel.value) rendition.display(sel.value); };
+  });
+
+  rendition.on("relocated", loc => {
+    try { localStorage.setItem(SAVE_KEY, loc.start.cfi); } catch (e) {}
+    const p = loc.start.displayed;
+    document.getElementById("status").textContent = p ? `पृष्ठ ${p.page} / ${p.total}` : "";
+  });
+
+  document.getElementById("prev").onclick = () => rendition.prev();
+  document.getElementById("next").onclick = () => rendition.next();
+  document.getElementById("bigger").onclick = () => { size = Math.min(size + 10, 200); rendition.themes.fontSize(size + "%"); };
+  document.getElementById("smaller").onclick = () => { size = Math.max(size - 10, 70); rendition.themes.fontSize(size + "%"); };
+  document.getElementById("theme").onclick = () => {
+    dark = !dark;
+    document.body.classList.toggle("dark", dark);
+    rendition.themes.select(dark ? "dark" : "light");
+  };
+
+  // किबोर्डका ← → बटनले पाना पल्टाउने
+  const keys = e => { if (e.key === "ArrowLeft") rendition.prev(); if (e.key === "ArrowRight") rendition.next(); };
+  document.addEventListener("keyup", keys);
+  rendition.on("keyup", keys);
+
+  // मोबाइलमा औँलाले swipe गरेर पाना पल्टाउने
+  let x0 = null;
+  rendition.on("touchstart", e => { x0 = e.changedTouches[0].screenX; });
+  rendition.on("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].screenX - x0;
+    if (dx > 50) rendition.prev();
+    if (dx < -50) rendition.next();
+    x0 = null;
+  });
+</script>
+</body>
+</html>

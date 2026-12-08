@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>नवराज सुब्बाको लाइब्रेरी</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Noto Sans Devanagari", sans-serif; background: #faf8f3; color: #222; line-height: 1.6; }
+  header { background: #2f4f4f; color: #fff; padding: 1.5rem 1rem; text-align: center; }
+  header h1 { margin: 0; font-size: 1.6rem; }
+  header p { margin: .3rem 0 0; opacity: .85; }
+  main { max-width: 900px; margin: 0 auto; padding: 1rem; }
+  h2 { border-bottom: 2px solid #c9a33a; padding-bottom: .3rem; margin-top: 2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 1rem; display: flex; flex-direction: column; gap: .5rem; }
+  .card h3 { margin: 0; font-size: 1.1rem; }
+  .card p { margin: 0; font-size: .9rem; color: #555; flex: 1; }
+  .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .actions a { flex: 1; text-align: center; padding: .45rem .6rem; border-radius: 6px; text-decoration: none; font-size: .9rem; }
+  .read { background: #2f4f4f; color: #fff; }
+  .dl { background: #f0c14b; color: #222; border: 1px solid #c9a33a; }
+  h2 small { font-size: .8rem; color: #888; font-weight: normal; }
+  .empty { color: #999; font-style: italic; margin: 0; }
+  footer { text-align: center; font-size: .85rem; color: #777; padding: 2rem 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>नवराज सुब्बाको लाइब्रेरी</h1>
+  <p>ब्राउजरमै पढ्नुहोस् वा EPUB डाउनलोड गर्नुहोस्</p>
+</header>
+
+<main id="library"></main>
+
+<footer>पुस्तक पढ्न मोबाइल वा कम्प्युटरको ब्राउजर भए पुग्छ।</footer>
+
+<script>
+  /* ==========================================================
+     नयाँ पुस्तक थप्न यहाँ मात्र परिवर्तन गर्नुहोस्।
+     हरेक पुस्तकका लागि { ... } को एउटा हरफ थप्नुहोस्।
+       category : पुस्तक राखेको फोल्डरको नाम (तलका चार मध्ये एउटा)
+       file     : EPUB को नाम (अङ्ग्रेजीमा, खाली ठाउँ बिना)
+       title    : पुस्तकको नाम
+       about    : छोटो परिचय (चाहिँदैन भने "" राख्नुहोस्)
+     हरेक हरफको अन्त्यमा अल्पविराम (,) नबिर्सनुहोस्।
+     ========================================================== */
+  const BOOKS = [
+    { category: "public-health", file: "janaswasthyaka-sawalharu.epub", title: "जनस्वास्थ्यका सवालहरू", about: "नेपालको जनस्वास्थ्यका विविध पक्षमाथि लेखहरूको सङ्ग्रह।" },
+    // { category: "mundhum-culture", file: "mundhum-parichaya.epub", title: "मुन्धुम परिचय", about: "" },
+  ];
+
+  // शीर्षकहरू: फोल्डरको नाम र वेबसाइटमा देखिने नाम। यही क्रममा देखिन्छन्।
+  const CATEGORIES = [
+    { folder: "literature-psychology", name: "साहित्य र मनोविज्ञान", en: "Literature & Psychology" },
+    { folder: "mundhum-culture",       name: "मुन्धुम र संस्कृति",   en: "Mundhum & Culture" },
+    { folder: "anthropology-history",  name: "मानवशास्त्र र इतिहास", en: "Anthropology & History" },
+    { folder: "public-health",         name: "जनस्वास्थ्य",          en: "Public Health" },
+  ];
+
+  /* ---------- यसभन्दा तल परिवर्तन गर्नु पर्दैन ---------- */
+  const main = document.getElementById("library");
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  CATEGORIES.forEach(cat => {
+    const list = BOOKS.filter(b => b.category === cat.folder);
+    const sec = document.createElement("section");
+    sec.id = cat.folder;
+    const cards = list.length ? list.map(b => {
+      const path = cat.folder + "/" + b.file;
+      return `
+      <div class="card">
+        <h3>${esc(b.title)}</h3>
+        <p>${esc(b.about || "")}</p>
+        <div class="actions">
+          <a class="read" href="reader.html?book=${encodeURIComponent(path)}">📖 पढ्नुहोस्</a>
+          <a class="dl" href="books/${esc(path)}" download>⬇ डाउनलोड</a>
+        </div>
+      </div>`;
+    }).join("") : `<p class="empty">छिट्टै आउँदैछ…</p>`;
+    sec.innerHTML = `<h2>${esc(cat.name)} <small>${esc(cat.en)}</small></h2><div class="grid">${cards}</div>`;
+    main.appendChild(sec);
+  });
+</script>
+</body>
+</html>
