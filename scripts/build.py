@@ -432,7 +432,23 @@ def page_count(pdf):
 
 
 # ---------------------------------------------------------------- मुख्य काम
+# वेबबाट अपलोड गर्दा फोल्डर नमिलेर मूल ठाउँमा आइपुगेका फाइलहरू (एक पटकको सफाइ)
+MISPLACED = ["book.html", "build.py", "card.html", "cover.html", "cover.jpg", "epub.css", "heading-ids.lua",
+             "og-site.jpg", "og.html", "og.jpg", "pdf.css", "pdf.html", "site.js", "style.css", "upload.html.j2",
+             "janaswasthyaka-sawalharu.epub", "janaswasthyaka-sawalharu.pdf", "janaswasthyaka-sawalharu.yml"]
+
+
+def tidy_root():
+    for name in MISPLACED:
+        f = ROOT / name
+        if f.is_file():
+            f.unlink()
+            notes.append(f"हटाइयो (गलत ठाउँमा थियो): {name}")
+    (ROOT / ".nojekyll").touch()
+
+
 def main():
+    tidy_root()
     site_raw = yaml.safe_load((ROOT / "site.yml").read_text(encoding="utf-8")) or {}
     S = {nfc(k): v for k, v in site_raw.items()}
     site = {
@@ -443,7 +459,11 @@ def main():
         "author_en": clean(S.get("अङ्ग्रेजी_नाम")) or clean(S.get("लेखक")),
         "url": clean(S.get("ठेगाना")).rstrip("/") + "/",
         "license": clean(S.get("लाइसेन्स")),
+        "repo": clean(S.get("github")) or clean(S.get("GitHub")),
     }
+    if not site["repo"]:   # https://drsubba.github.io/Library/ → drsubba/Library
+        u = urlparse(site["url"])
+        site["repo"] = u.netloc.split(".")[0] + "/" + (u.path.strip("/").split("/")[0] if u.path.strip("/") else u.netloc)
     cats = []
     for c in S.get("विधाहरू") or []:
         c = {nfc(k): v for k, v in c.items()}
@@ -542,6 +562,10 @@ def main():
         screenshot(page, 1200, 630, og_site)
     new_manifest["_site"] = {"og": og_key}
 
+    # "Add a book" सहयोगी पृष्ठ
+    (ROOT / "upload.html").write_text(env.get_template("upload.html").render(
+        site=site, categories=cats, v=v, existing={b["slug"]: b["category"] for b in all_books}), encoding="utf-8")
+
     write_readme(site, cats)
     write_sitemap(site, listed)
 
@@ -633,7 +657,7 @@ def build_book(cat, folder, stem, files, site, manifest, new_manifest, env, host
     # ३. PDF
     want_pdf = as_bool(y.get("pdf"), True)
     epub_hash = sha(epub)
-    pdf_key = sha(BUILD_VERSION, epub_hash, ASSETS / "pdf.css", TEMPLATES / "pdf.html", Path(__file__), cover_for_book or "",
+    pdf_key = sha(BUILD_VERSION, epub_hash, ASSETS / "pdf.css", TEMPLATES / "pdf.html", cover_for_book or "",
                   m["title"], m["subtitle"], m["title_en"], m["author"], m["publisher"], m["year"], m["edition"],
                   m["isbn"], m["license"], m["page_abs"], m["doi"])
     pdf_is_ours = pdf.exists() and rec_old.get("pdf") == sha(pdf)
