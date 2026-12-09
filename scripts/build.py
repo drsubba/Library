@@ -361,6 +361,147 @@ def make_epub(src, out, m, cover_file):
         run(cmd, cwd=src.parent)
 
 
+# ---------------------------------------------------------------- पहुँचयोग्यता (DAISY Ace)
+# epub:type → मिल्दो ARIA role (Ace: epub-type-has-matching-role)
+EPUB_ROLES = {
+    "toc": "doc-toc", "page-list": "doc-pagelist", "noteref": "doc-noteref", "footnote": "doc-footnote",
+    "endnote": "doc-endnote", "footnotes": "doc-endnotes", "endnotes": "doc-endnotes", "rearnotes": "doc-endnotes",
+    "chapter": "doc-chapter", "part": "doc-part", "preface": "doc-preface", "prologue": "doc-prologue",
+    "epilogue": "doc-epilogue", "introduction": "doc-introduction", "conclusion": "doc-conclusion",
+    "foreword": "doc-foreword", "afterword": "doc-afterword", "appendix": "doc-appendix",
+    "bibliography": "doc-bibliography", "glossary": "doc-glossary", "index": "doc-index",
+    "acknowledgments": "doc-acknowledgments", "dedication": "doc-dedication", "epigraph": "doc-epigraph",
+    "colophon": "doc-colophon", "credits": "doc-credits", "abstract": "doc-abstract", "errata": "doc-errata",
+    "biblioref": "doc-biblioref", "glossref": "doc-glossref", "backlink": "doc-backlink", "pagebreak": "doc-pagebreak",
+}
+A11Y_SUMMARY = {
+    "ne": "यो पुस्तकमा अध्याय र उपशीर्षकका शीर्षकहरू, विषयसूची र मिलेको पठन-क्रम छन्। पाठ युनिकोडमा छ, "
+          "त्यसैले अक्षरको आकार र फन्ट बदल्न सकिन्छ र स्क्रिन रिडरले पढ्न सक्छ।",
+    "en": "This book has structured headings, a table of contents and a logical reading order. "
+          "The text is Unicode, so it can be resized, restyled and read aloud by screen readers.",
+}
+
+
+def fix_epub_a11y(path, lang_tag):
+    """EPUB लाई DAISY Ace जाँचमा पास हुने बनाउने। केही परिवर्तन नचाहिए फाइल छुँदैन।
+    फर्काउँछ: alt-text नभएका चित्रको सङ्ख्या (लेखकलाई जानकारी दिन)।"""
+    lang = lang_tag or "ne-NP"
+    no_alt = 0
+    changed = {}
+    with zipfile.ZipFile(path) as z:
+        infos = z.infolist()
+        data = {i.filename: z.read(i.filename) for i in infos}
+    cont = parse_xml(data["META-INF/container.xml"])
+    opf_path = cont.find(".//{urn:oasis:names:tc:opendocument:xmlns:container}rootfile").get("full-path")
+    opf_dir = posixpath.dirname(opf_path)
+
+    def ser(tree):
+        return etree.tostring(tree, xml_declaration=True, encoding="UTF-8", doctype=tree.docinfo.doctype)
+
+    xparser = etree.XMLParser(resolve_entities=False, no_network=True)
+    opf_tree = etree.ElementTree(etree.fromstring(data[opf_path], xparser))
+    pkg = opf_tree.getroot()
+    has_media = has_toc = False
+    xhtml_files = []
+    for it in pkg.find(OPF + "manifest"):
+        mt = it.get("media-type") or ""
+        href = posixpath.normpath(posixpath.join(opf_dir, it.get("href") or ""))
+        if mt.startswith(("audio/", "video/")):
+            has_media = True
+        if "nav" in (it.get("properties") or "").split():
+            has_toc = True
+        if mt == "application/xhtml+xml" and href in data:
+            xhtml_files.append(href)
+
+    # १. XHTML: खाली शीर्षक हटाउने, चित्रमा alt, epub:type मा role
+    has_images = False
+    for f in xhtml_files:
+        try:
+            tree = etree.ElementTree(etree.fromstring(data[f], xparser))
+        except etree.XMLSyntaxError:
+            continue
+        dirty = False
+        for el in list(tree.getroot().iter()):
+            if not isinstance(el.tag, str):
+                continue
+            tag = el.tag.split("}")[-1]
+            if tag in ("h1", "h2", "h3", "h4", "h5", "h6") and not "".join(el.itertext()).strip() \
+                    and not any(isinstance(c.tag, str) and c.tag.split("}")[-1] in ("img", "svg") for c in el.iter()):
+                parent = el.getparent()
+                if el.tail and el.tail.strip():
+                    prev = el.getprevious()
+                    if prev is not None:
+                        prev.tail = (prev.tail or "") + el.tail
+                    else:
+                        parent.text = (parent.text or "") + el.tail
+                parent.remove(el)
+                dirty = True
+                continue
+            if tag == "img":
+                has_images = True
+                if el.get("alt") is None:
+                    # alt-text नभएको चित्र: सजावटी मानेर alt="" (स्क्रिन रिडरले छोड्छ)
+                    el.set("alt", "")
+                    no_alt += 1
+                    dirty = True
+                elif not el.get("alt").strip() and "cover" not in f.lower():
+                    no_alt += 1
+            if tag in ("html", "body") or el.get("role"):
+                continue
+            types = (el.get(OPS + "type") or "").split()
+            role = next((EPUB_ROLES[t] for t in types if t in EPUB_ROLES), None)
+            if role and not (tag == "nav" and role not in ("doc-toc", "doc-pagelist")):
+                el.set("role", role)
+                dirty = True
+        if dirty:
+            changed[f] = ser(tree)
+
+    # २. OPF: भाषा र schema.org पहुँचयोग्यता विवरण
+    opf_dirty = False
+    XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
+    if not pkg.get(XML_LANG):
+        dcl = pkg.find(f"{OPF}metadata/{DC}language")
+        pkg.set(XML_LANG, (dcl.text.strip() if dcl is not None and dcl.text and dcl.text.strip() else lang))
+        opf_dirty = True
+    md = pkg.find(OPF + "metadata")
+    present = {m.get("property") for m in md.findall(OPF + "meta") if m.get("property")}
+    features = ["structuralNavigation", "readingOrder", "displayTransformability"]
+    if has_toc:
+        features.append("tableOfContents")
+    if has_images and not no_alt:
+        features.append("alternativeText")
+    short = lang.split("-")[0].lower()
+    add = [("schema:accessMode", "textual")]
+    if has_images:
+        add.append(("schema:accessMode", "visual"))
+    add += [("schema:accessModeSufficient", "textual" if not (has_images and no_alt) else "textual,visual")]
+    add += [("schema:accessibilityFeature", f) for f in features]
+    add += [("schema:accessibilityHazard", "unknown" if has_media else "none")]
+    add += [("schema:accessibilitySummary", A11Y_SUMMARY.get(short, A11Y_SUMMARY["en"]))]
+    for prop, val in add:
+        if prop in present:
+            continue
+        el = etree.SubElement(md, OPF + "meta", property=prop)
+        el.text = val
+        el.tail = "\n    "
+        opf_dirty = True
+    for prop, val in add:   # एउटै property का धेरै मान थपिसकेपछि मात्र 'present' मान्ने
+        present.add(prop)
+    if opf_dirty:
+        changed[opf_path] = ser(opf_tree)
+
+    # ३. परिवर्तन भए मात्र फेरि zip गर्ने (mimetype सधैँ पहिलो र नथिचिएको)
+    if changed:
+        tmp = path.with_suffix(".tmp.epub")
+        with zipfile.ZipFile(tmp, "w") as out:
+            order = sorted(infos, key=lambda i: i.filename != "mimetype")
+            for i in order:
+                comp = zipfile.ZIP_STORED if i.filename == "mimetype" else zipfile.ZIP_DEFLATED
+                out.writestr(i.filename, changed.get(i.filename, data[i.filename]), compress_type=comp)
+        tmp.replace(path)
+    return no_alt
+
+
 def make_pdf(epub, out, m, cover_file):
     from weasyprint import HTML  # ढिलो लोड — PDF नबनाउँदा चाहिँदैन
     with tempfile.TemporaryDirectory() as td:
@@ -648,6 +789,11 @@ def build_book(cat, folder, stem, files, site, manifest, new_manifest, env, host
         rec["epub_from"] = src_key
     if not epub.exists():
         raise FileNotFoundError("EPUB बनेन")
+    # पहुँचयोग्यता सुधार (Ace जाँच) — पहिले नै ठीक भए फाइल छुँदैन
+    no_alt = fix_epub_a11y(epub, m["lang_tag"])
+    if no_alt:
+        notes.append(f"books/{key}: {ne(no_alt)} वटा चित्रमा वर्णन (Alt Text) छैन — सजावटी मानियो। "
+                     f"चित्रले अर्थ बोक्छ भने Word/LibreOffice मा चित्रमा right-click → Alt Text लेख्नुहोस्")
     m["epub_cover_name"] = einfo.get("cover_name")
     if not m["toc_from_epub"]:
         m["toc"] = einfo.get("toc", [])
