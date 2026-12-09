@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<title>$title$</title>
+$for(author)$<meta name="author" content="$author$">$endfor$
+$if(keywords)$<meta name="keywords" content="$for(keywords)$$keywords$$sep$, $endfor$">$endif$
+<link rel="stylesheet" href="pdf.css">
+</head>
+<body>
+$if(lib-cover)$<div class="cover"><img src="$lib-cover$" alt=""></div>$endif$
+$if(toc)$
+<nav id="TOC"><h2>विषयसूची</h2>
+$table-of-contents$
+</nav>
+$endif$
+<main>
+$body$
+</main>
+</body>
+</html>

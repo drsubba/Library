@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ne"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "NSD"; font-weight: 400; src: url("{{ fonts }}/NotoSerifDevanagari-Regular.ttf"); }
+@font-face { font-family: "NSD"; font-weight: 700; src: url("{{ fonts }}/NotoSerifDevanagari-Bold.ttf"); }
+@font-face { font-family: "NSL"; font-weight: 400; font-style: italic; src: url("{{ fonts }}/NotoSerifLatin-Italic.ttf"); }
+html, body { margin: 0; width: 600px; height: 900px; overflow: hidden; }
+body { background: {{ color }}; color: #fff; font-family: "NSD", "NSL", serif; position: relative; }
+.frame { position: absolute; inset: 28px; border: 2px solid rgba(240,193,75,.75); }
+.inner { position: absolute; inset: 44px; border: 1px solid rgba(240,193,75,.4); display: flex; flex-direction: column; align-items: center; text-align: center; padding: 70px 40px 50px; }
+.cat { font-size: 20px; letter-spacing: .04em; opacity: .85; }
+.rule { width: 90px; height: 2px; background: #f0c14b; margin: 34px 0; }
+.t { font-weight: 700; font-size: {{ tsize }}px; line-height: 1.32; margin: 0; }
+.st { font-size: 27px; margin: 22px 0 0; opacity: .92; line-height: 1.4; }
+.en { font-family: "NSL", "NSD", serif; font-style: italic; font-size: 21px; margin: 16px 0 0; opacity: .75; }
+.grow { flex: 1; }
+.au { font-size: 31px; font-weight: 700; }
+.foot { font-size: 15px; opacity: .65; margin-top: 12px; }
+</style></head>
+<body><div class="frame"></div><div class="inner">
+  <div class="cat">{{ cat }}</div>
+  <div class="rule"></div>
+  <p class="t">{{ title }}</p>
+  {% if subtitle %}<p class="st">{{ subtitle }}</p>{% endif %}
+  {% if title_en %}<p class="en">{{ title_en }}</p>{% endif %}
+  <div class="grow"></div>
+  <div class="au">{{ author }}</div>
+  <div class="foot">{{ site }}</div>
+</div></body></html>

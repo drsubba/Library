@@ -1,0 +1,815 @@
+#!/usr/bin/env python3
+"""
+नवराज सुब्बाको लाइब्रेरी — स्वचालित निर्माण (build)
+
+books/<विधा>/ भित्रका फाइलहरू हेरेर:
+  • Word (.docx), ODT (.odt) वा Markdown (.md) बाट EPUB बनाउँछ
+  • हरेक EPUB बाट PDF बनाउँछ (आफ्नै PDF राखिएको छ भने त्यही राख्छ)
+  • आवरण नभए आवरण बनाउँछ
+  • मुख्य पृष्ठ, हरेक पुस्तकको विवरण पृष्ठ, README र sitemap बनाउँछ
+
+पहिले बनाइसकेका फाइल परिवर्तन नभएसम्म फेरि बनाइँदैन (.build/manifest.json)।
+पुराना लिङ्क (reader.html?book=<विधा>/<नाम>.epub र books/<विधा>/<नाम>.epub) जस्ताको तस्तै रहन्छन्।
+"""
+import hashlib
+import html
+import io
+import json
+import os
+import posixpath
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unicodedata
+import zipfile
+from datetime import date
+from pathlib import Path
+from urllib.parse import quote, urlparse
+
+import yaml
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+from lxml import etree
+from markupsafe import Markup, escape
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+BOOKS = ROOT / "books"
+PAGES = ROOT / "book"
+ASSETS = ROOT / "assets"
+FONTS = ASSETS / "fonts"
+TEMPLATES = Path(__file__).resolve().parent / "templates"
+MANIFEST = ROOT / ".build" / "manifest.json"
+
+BUILD_VERSION = "2"           # यो बदले सबै EPUB/PDF/आवरण फेरि बन्छन्
+SLUG_RE = re.compile(r"^[A-Za-z0-9._-]+$")       # reader.html ले स्वीकार्ने नाम
+CAT_RE = re.compile(r"^[a-z-]+$")
+SRC_EXT = (".docx", ".odt", ".md")
+IMG_EXT = (".jpg", ".jpeg", ".png", ".webp")
+
+NE_DIGITS = str.maketrans("0123456789", "०१२३४५६७८९")
+EN_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+
+# विवरण फाइलका नेपाली/अङ्ग्रेजी शब्द → भित्री नाम
+KEYS = {
+    "शीर्षक": "title", "title": "title",
+    "उपशीर्षक": "subtitle", "subtitle": "subtitle",
+    "अङ्ग्रेजी_शीर्षक": "title_en", "अंग्रेजी_शीर्षक": "title_en", "title_en": "title_en",
+    "लेखक": "author", "author": "author",
+    "वर्ष": "year", "प्रकाशन_वर्ष": "year", "year": "year",
+    "प्रकाशक": "publisher", "publisher": "publisher",
+    "संस्करण": "edition", "edition": "edition",
+    "isbn": "isbn", "आईएसबीएन": "isbn",
+    "doi": "doi", "डीओआई": "doi",
+    "भाषा": "language", "language": "language",
+    "मुख्य_शब्द": "keywords", "keywords": "keywords",
+    "परिचय": "about", "about": "about",
+    "क्रम": "order", "order": "order",
+    "लाइसेन्स": "license", "license": "license",
+    "आवरण": "cover", "cover": "cover",
+    "pdf": "pdf",
+    "ड्राफ्ट": "draft", "draft": "draft",
+}
+YES = {"हो", "छ", "हुन्छ", "yes", "true", "1", "on"}
+NO = {"होइन", "छैन", "हुँदैन", "no", "false", "0", "off"}
+LANG_CODES = {"नेपाली": "ne", "nepali": "ne", "अङ्ग्रेजी": "en", "अंग्रेजी": "en", "english": "en",
+              "लिम्बू": "lif", "limbu": "lif", "हिन्दी": "hi", "hindi": "hi"}
+LANG_EN = {"ne": "Nepali", "en": "English", "lif": "Limbu", "hi": "Hindi"}
+
+errors, notes = [], []
+
+
+# ---------------------------------------------------------------- सहायक
+def nfc(s):
+    return unicodedata.normalize("NFC", s) if isinstance(s, str) else s
+
+
+def sha(*parts):
+    h = hashlib.sha256()
+    for p in parts:
+        if isinstance(p, Path):
+            h.update(p.read_bytes() if p.exists() else b"<missing>")
+        else:
+            h.update(str(p).encode())
+        h.update(b"\0")
+    return h.hexdigest()[:20]
+
+
+def ne(n):
+    return str(n).translate(NE_DIGITS)
+
+
+def human_size(n):
+    if n >= 1024 * 1024:
+        return f"{n / 1024 / 1024:.1f} MB"
+    return f"{max(1, round(n / 1024))} KB"
+
+
+def as_bool(v, default):
+    if v is None:
+        return default
+    s = nfc(str(v)).strip().lower()
+    if s in YES:
+        return True
+    if s in NO:
+        return False
+    return default
+
+
+def clean(v):
+    if v is None:
+        return ""
+    if isinstance(v, (list, tuple)):
+        return ", ".join(clean(x) for x in v if clean(x))
+    return nfc(str(v)).strip()
+
+
+def run(cmd, **kw):
+    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, **kw)
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or r.stdout).strip()[-1500:])
+    return r
+
+
+def load_yaml(path):
+    data = yaml.safe_load(path.read_text(encoding="utf-8-sig")) or {}
+    if not isinstance(data, dict):
+        raise ValueError("विवरण फाइल 'नाम: मान' ढाँचामा हुनुपर्छ")
+    out = {}
+    for k, v in data.items():
+        key = KEYS.get(nfc(str(k)).strip().lower())
+        if key:
+            out[key] = v
+        else:
+            notes.append(f"{path.relative_to(ROOT)}: '{k}' चिनिएन, बेवास्ता गरियो")
+    return out
+
+
+def find_chrome():
+    for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome"):
+        p = shutil.which(name)
+        if p:
+            return p
+    return None
+
+
+CHROME = find_chrome()
+
+
+def screenshot(html_text, w, h, out_jpg):
+    """HTML लाई Chrome ले चित्रमा बदल्ने (आवरण / सेयर चित्र)।"""
+    if not CHROME:
+        return False
+    with tempfile.TemporaryDirectory() as td:
+        page = Path(td) / "p.html"
+        page.write_text(html_text, encoding="utf-8")
+        png = Path(td) / "p.png"
+        cmd = [CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+               "--allow-file-access-from-files", "--force-device-scale-factor=1",
+               f"--window-size={w},{h}", "--virtual-time-budget=4000",
+               f"--user-data-dir={td}/prof", f"--screenshot={png}", page.as_uri()]
+        try:
+            subprocess.run(cmd, capture_output=True, timeout=90)
+        except subprocess.TimeoutExpired:
+            return False
+        if not png.exists():
+            return False
+        im = Image.open(png).convert("RGB")
+        if im.size != (w, h):
+            im = im.crop((0, 0, w, h))
+        out_jpg.parent.mkdir(parents=True, exist_ok=True)
+        im.save(out_jpg, "JPEG", quality=86, optimize=True, progressive=True)
+    return True
+
+
+def title_px(title, big, small, limit):
+    n = len(title)
+    if n <= limit:
+        return big
+    return max(small, int(big * (limit / n) ** 0.5))
+
+
+# ---------------------------------------------------------------- EPUB पढ्ने
+OPF = "{http://www.idpf.org/2007/opf}"
+DC = "{http://purl.org/dc/elements/1.1/}"
+OPS = "{http://www.idpf.org/2007/ops}"
+NCX = "{http://www.daisy.org/z3986/2005/ncx/}"
+XH = "{http://www.w3.org/1999/xhtml}"
+
+
+def parse_xml(data):
+    try:
+        return etree.fromstring(data, etree.XMLParser(recover=True, resolve_entities=False, no_network=True))
+    except Exception:
+        return etree.fromstring(data, etree.HTMLParser())
+
+
+def text_of(el):
+    return re.sub(r"\s+", " ", "".join(el.itertext())).strip() if el is not None else ""
+
+
+def epub_info(path):
+    info = {"toc": [], "cover": None}
+    with zipfile.ZipFile(path) as z:
+        names = set(z.namelist())
+        cont = parse_xml(z.read("META-INF/container.xml"))
+        rf = cont.find(".//{urn:oasis:names:tc:opendocument:xmlns:container}rootfile")
+        opf_path = rf.get("full-path")
+        opf_dir = posixpath.dirname(opf_path)
+        opf = parse_xml(z.read(opf_path))
+        md = opf.find(OPF + "metadata")
+
+        def dc(tag):
+            return [text_of(e) for e in md.findall(DC + tag) if text_of(e)] if md is not None else []
+
+        info.update(title=(dc("title") or [""])[0], author=", ".join(dc("creator")),
+                    description=re.sub(r"<[^>]+>", "", html.unescape((dc("description") or [""])[0])),
+                    publisher=(dc("publisher") or [""])[0], date=(dc("date") or [""])[0],
+                    language=(dc("language") or [""])[0])
+        manifest = {}
+        for it in opf.find(OPF + "manifest"):
+            if it.get("id"):
+                manifest[it.get("id")] = it
+
+        def full(base_dir, href):
+            return posixpath.normpath(posixpath.join(base_dir, href.split("#")[0]))
+
+        # आवरण खोज्ने
+        cover = None
+        for it in manifest.values():
+            if "cover-image" in (it.get("properties") or "").split():
+                cover = full(opf_dir, it.get("href"))
+        if not cover and md is not None:
+            for m in md.findall(OPF + "meta"):
+                if m.get("name") == "cover" and m.get("content") in manifest:
+                    it = manifest[m.get("content")]
+                    if (it.get("media-type") or "").startswith("image/"):
+                        cover = full(opf_dir, it.get("href"))
+        if not cover:
+            cands = []
+            guide = opf.find(OPF + "guide")
+            if guide is not None:
+                cands += [r.get("href") for r in guide if r.get("type") == "cover" and r.get("href")]
+            cands += [it.get("href") for it in manifest.values()
+                      if "cover" in (it.get("href") or "").lower() and "html" in (it.get("media-type") or "")]
+            for href in cands:
+                p = full(opf_dir, href)
+                if p in names:
+                    doc = parse_xml(z.read(p))
+                    for el in doc.iter():
+                        tag = el.tag if isinstance(el.tag, str) else ""
+                        if tag.endswith("img") or tag.endswith("image"):
+                            src = el.get("src") or el.get("{http://www.w3.org/1999/xlink}href") or el.get("href")
+                            if src:
+                                cover = full(posixpath.dirname(p), src)
+                                break
+                if cover:
+                    break
+        if cover and cover in names:
+            info["cover"] = z.read(cover)
+            info["cover_name"] = posixpath.basename(cover)
+
+        # विषयसूची
+        def rel(nav_dir, href):
+            frag = ("#" + href.split("#", 1)[1]) if "#" in href else ""
+            p = full(nav_dir, href)
+            return (posixpath.relpath(p, opf_dir) if opf_dir else p) + frag
+
+        nav_item = next((it for it in manifest.values() if "nav" in (it.get("properties") or "").split()), None)
+        toc = []
+        if nav_item is not None and full(opf_dir, nav_item.get("href")) in names:
+            npath = full(opf_dir, nav_item.get("href"))
+            doc = parse_xml(z.read(npath))
+            navs = [n for n in doc.iter() if isinstance(n.tag, str) and n.tag.split("}")[-1] == "nav"]
+            nav = next((n for n in navs if n.get(OPS + "type") == "toc"), navs[0] if navs else None)
+
+            def walk(ol, depth):
+                for li in ol:
+                    if not isinstance(li.tag, str) or li.tag.split("}")[-1] != "li":
+                        continue
+                    a = next((c for c in li if isinstance(c.tag, str) and c.tag.split("}")[-1] in ("a", "span")), None)
+                    label = text_of(a)
+                    if a is not None and a.get("href") and label:
+                        toc.append({"label": label, "href": rel(posixpath.dirname(npath), a.get("href")), "depth": min(depth, 2)})
+                    sub = next((c for c in li if isinstance(c.tag, str) and c.tag.split("}")[-1] == "ol"), None)
+                    if sub is not None:
+                        walk(sub, depth + 1)
+
+            if nav is not None:
+                ol = next((c for c in nav.iter() if isinstance(c.tag, str) and c.tag.split("}")[-1] == "ol"), None)
+                if ol is not None:
+                    walk(ol, 0)
+        if not toc:
+            spine = opf.find(OPF + "spine")
+            ncx_id = spine.get("toc") if spine is not None else None
+            if ncx_id in manifest:
+                npath = full(opf_dir, manifest[ncx_id].get("href"))
+                if npath in names:
+                    doc = parse_xml(z.read(npath))
+
+                    def walkn(el, depth):
+                        for np_ in el.findall(NCX + "navPoint"):
+                            label = text_of(np_.find(NCX + "navLabel"))
+                            c = np_.find(NCX + "content")
+                            if label and c is not None and c.get("src"):
+                                toc.append({"label": label, "href": rel(posixpath.dirname(npath), c.get("src")), "depth": min(depth, 2)})
+                            walkn(np_, depth + 1)
+
+                    nm = doc.find(NCX + "navMap")
+                    if nm is not None:
+                        walkn(nm, 0)
+        # शीर्षक पृष्ठ / आवरण जस्ता हरफ हटाउने
+        skip = {"title page", "cover", "आवरण", "शीर्षक पृष्ठ", "विषयसूची", "table of contents", "contents"}
+        info["toc"] = [t for t in toc if t["label"].strip().lower() not in skip]
+    return info
+
+
+# ---------------------------------------------------------------- रूपान्तरण
+def epub_fonts():
+    return [FONTS / f for f in ("NotoSerifDevanagari-Regular.ttf", "NotoSerifDevanagari-Bold.ttf",
+                                "NotoSerifLatin-Regular.ttf", "NotoSerifLatin-Bold.ttf", "NotoSerifLatin-Italic.ttf")]
+
+
+def make_epub(src, out, m, cover_file):
+    meta = {"lang": m["lang_tag"], "rights": m["license"]}
+    if m["publisher"]:
+        meta["publisher"] = m["publisher"]
+    if m["about_full"]:
+        meta["description"] = m["about_full"]
+    if m["keywords"]:
+        meta["subject"] = [k.strip() for k in m["keywords"].split(",") if k.strip()]
+    if m["isbn"]:
+        meta["identifier"] = [{"scheme": "ISBN", "text": m["isbn"]}]
+    with tempfile.TemporaryDirectory() as td:
+        mf = Path(td) / "meta.yml"
+        mf.write_text(yaml.safe_dump(meta, allow_unicode=True), encoding="utf-8")
+        cmd = ["pandoc", src, "-o", out, "-t", "epub3", "--metadata-file", mf,
+               "-M", f"title={m['title']}", "-M", f"author={m['author']}", "-M", f"lang={m['lang_tag']}",
+               "--css", ASSETS / "epub.css", "--toc", "--toc-depth=2", "--split-level=1",
+               "--resource-path", f"{src.parent}{os.pathsep}.", "--epub-title-page=true"]
+        if m["subtitle"]:
+            cmd += ["-M", f"subtitle={m['subtitle']}"]
+        if m["year"]:
+            cmd += ["-M", f"date={m['year']}"]
+        for f in epub_fonts():
+            cmd += [f"--epub-embed-font={f}"]
+        if cover_file:
+            cmd += ["--epub-cover-image", cover_file]
+        if src.suffix.lower() == ".md":
+            cmd[1:1] = ["-f", "markdown"]
+        run(cmd, cwd=src.parent)
+
+
+def make_pdf(epub, out, m, cover_file):
+    from weasyprint import HTML  # ढिलो लोड — PDF नबनाउँदा चाहिँदैन
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        shutil.copy(ASSETS / "pdf.css", td / "pdf.css")
+        shutil.copytree(FONTS, td / "fonts")
+        cmd = ["pandoc", epub, "-f", "epub", "-t", "html5", "-s", "--template", TEMPLATES / "pdf.html",
+               "--lua-filter", Path(__file__).resolve().parent / "heading-ids.lua",
+               "--toc", "--toc-depth=2", "--extract-media", td / "media", "--reference-location=section",
+               "-o", td / "book.html",
+               "-M", f"title={m['title']}", "-M", f"author={m['author']}", "-M", f"lang={m['lang_tag']}",
+               "-M", f"rights={m['license']}", "-M", f"lib-url={m['page_abs']}"]
+        for k, v in (("subtitle", m["subtitle"]), ("publisher", m["publisher"]), ("lib-year", m["year"]),
+                     ("lib-edition", m["edition"]), ("lib-isbn", m["isbn"]), ("lib-title-en", m["title_en"])):
+            if v:
+                cmd += ["-M", f"{k}={v}"]
+        if m["keywords"]:
+            cmd += ["-M", f"keywords={m['keywords']}"]
+        if cover_file:
+            shutil.copy(cover_file, td / ("cover" + cover_file.suffix.lower()))
+            cmd += ["-M", f"lib-cover=cover{cover_file.suffix.lower()}"]
+        run(cmd, cwd=td)
+        page = (td / "book.html").read_text(encoding="utf-8")
+        page = clean_pdf_html(page, m.get("epub_cover_name"))
+        (td / "book.html").write_text(page, encoding="utf-8")
+        HTML(filename=str(td / "book.html"), base_url=str(td)).write_pdf(
+            str(out), optimize_images=True, jpeg_quality=82, dpi=220)
+
+
+def clean_pdf_html(page, cover_name):
+    """EPUB भित्रको आवरण पृष्ठ PDF मा नदोहोरिने, र हरेक EPUB फाइल नयाँ पृष्ठबाट सुरु हुने बनाउने।"""
+    i = page.find("<main>")
+    if i < 0:
+        return page
+    head, body = page[:i], page[i:]
+    # आवरणका लागि राखिएका SVG / पूरा-पृष्ठ div हटाउने
+    body = re.sub(r"<svg\b[^>]*>.*?</svg>", "", body, flags=re.S)
+    body = re.sub(r"<div[^>]*height:\s*100vh[^>]*>\s*</div>", "", body, flags=re.S)
+    # पहिलो शीर्षकअघि आउने आवरण चित्र हटाउने
+    j = body.find("<h1")
+    if cover_name and j > 0:
+        pre = re.sub(r"<p>\s*<img[^>]*" + re.escape(cover_name) + r"[^>]*>\s*</p>|<img[^>]*" + re.escape(cover_name) + r"[^>]*>",
+                     "", body[:j], count=1)
+        body = pre + body[j:]
+    body = re.sub(r"<nav\b[^>]*\bhidden\b[^>]*>.*?</nav>", "", body, flags=re.S)
+    # EPUB का अलग फाइल (शीर्षक पृष्ठ, प्रतिलिपि अधिकार…) नयाँ पृष्ठबाट — तर खाली भाग वा
+    # अध्याय-शीर्षक (h1) बाट सुरु हुने भागमा थप पृष्ठ नतोड्ने (खाली पृष्ठ नबनोस्)
+    marker = re.compile(r'<p>\s*<span id="([^"]+)"></span>\s*</p>')
+    parts = marker.split(body)          # [अघि, id1, भाग1, id2, भाग2, ...]
+    out = [parts[0]]
+    for k in range(1, len(parts), 2):
+        mid, seg = parts[k], parts[k + 1]
+        lead = re.sub(r"^(\s|<(section|div)\b[^>]*>)*", "", seg)
+        before_h1 = seg.split("<h1", 1)[0]
+        visible = re.sub(r"<[^>]+>", "", before_h1).strip() or "<img" in before_h1
+        if lead.startswith("<h1") or not visible:
+            out.append(f'<span id="{mid}"></span>' + seg)
+        else:
+            out.append(f'<div class="filebreak" id="{mid}"></div>' + seg)
+    return head + "".join(out)
+
+
+def page_count(pdf):
+    try:
+        from pypdf import PdfReader
+        return len(PdfReader(str(pdf)).pages)
+    except Exception:
+        return 0
+
+
+# ---------------------------------------------------------------- मुख्य काम
+def main():
+    site_raw = yaml.safe_load((ROOT / "site.yml").read_text(encoding="utf-8")) or {}
+    S = {nfc(k): v for k, v in site_raw.items()}
+    site = {
+        "title": clean(S.get("शीर्षक")) or "लाइब्रेरी",
+        "title_en": clean(S.get("अङ्ग्रेजी_शीर्षक")) or clean(S.get("शीर्षक")) or "Library",
+        "subtitle": clean(S.get("उपशीर्षक")),
+        "author": clean(S.get("लेखक")),
+        "author_en": clean(S.get("अङ्ग्रेजी_नाम")) or clean(S.get("लेखक")),
+        "url": clean(S.get("ठेगाना")).rstrip("/") + "/",
+        "license": clean(S.get("लाइसेन्स")),
+    }
+    cats = []
+    for c in S.get("विधाहरू") or []:
+        c = {nfc(k): v for k, v in c.items()}
+        folder = clean(c.get("फोल्डर"))
+        if not CAT_RE.match(folder):
+            errors.append(f"site.yml: विधाको फोल्डर '{folder}' मा अङ्ग्रेजी सानो अक्षर र - मात्र हुनुपर्छ")
+            continue
+        cats.append({"folder": folder, "name": clean(c.get("नाम")) or folder, "en": clean(c.get("en")) or folder,
+                     "color": clean(c.get("रङ")) or "#2f4f4f", "books": []})
+        (BOOKS / folder).mkdir(parents=True, exist_ok=True)
+
+    manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
+    new_manifest = {}
+    env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]))
+    host = urlparse(site["url"]).netloc
+    all_books, seen = [], {}
+    known_cats = {c["folder"] for c in cats}
+    for d in sorted(p for p in BOOKS.iterdir() if p.is_dir()):
+        if d.name not in known_cats and any(f.suffix.lower() in SRC_EXT + (".epub",) and not f.name.upper().startswith("README")
+                                            for f in d.iterdir()):
+            errors.append(f"books/{d.name}/: यो विधा site.yml मा छैन — पुस्तक देखिँदैनन्")
+
+    for cat in cats:
+        folder = BOOKS / cat["folder"]
+        files = [f for f in folder.iterdir() if f.is_file() and not f.name.startswith(("_", "."))
+                 and not f.name.upper().startswith("README")]
+        stems = sorted({nfc(f.stem) for f in files if f.suffix.lower() in SRC_EXT + (".epub",)})
+        for stem in stems:
+            rel = f"books/{cat['folder']}/{stem}"
+            if not SLUG_RE.match(stem):
+                errors.append(f"{rel}: फाइलको नाम अङ्ग्रेजी अक्षर, अङ्क, - वा _ मा मात्र हुनुपर्छ (खाली ठाउँ नहुने)। "
+                              f"जस्तै: janaswasthyaka-sawalharu.docx")
+                continue
+            if stem in seen:
+                errors.append(f"{rel}: यही नामको पुस्तक books/{seen[stem]}/ मा पनि छ — नाम फरक राख्नुहोस्")
+                continue
+            seen[stem] = cat["folder"]
+            try:
+                b = build_book(cat, folder, stem, files, site, manifest, new_manifest, env, host)
+                if b:
+                    all_books.append(b)
+            except Exception as e:  # एउटा पुस्तक बिग्रिए पनि अरू बनिरहून्
+                errors.append(f"{rel}: {e}")
+                key = f"{cat['folder']}/{stem}"
+                if key in manifest:
+                    new_manifest[key] = manifest[key]
+
+    # हटाइएका पुस्तकका पुराना फाइल सफा गर्ने
+    for key, rec in manifest.items():
+        if key in new_manifest:
+            continue
+        pdf = BOOKS / f"{key}.pdf"
+        if pdf.exists() and rec.get("pdf") == sha(pdf):
+            pdf.unlink()
+            notes.append(f"हटाइयो: books/{key}.pdf (पुस्तक नभएकाले)")
+    live = {b["slug"] for b in all_books}
+    if PAGES.exists():
+        for d in PAGES.iterdir():
+            if d.is_dir() and d.name not in live:
+                shutil.rmtree(d)
+                notes.append(f"हटाइयो: book/{d.name}/")
+
+    # क्रम मिलाउने
+    def sort_key(b):
+        y = re.sub(r"\D", "", b["year"].translate(EN_DIGITS))
+        return (b["order"] if b["order"] is not None else 10 ** 6, -(int(y) if y else 0), b["title"])
+
+    for cat in cats:
+        cat["books"] = sorted([b for b in all_books if b["category"] == cat["folder"] and not b["draft"]], key=sort_key)
+        cat["count"] = len(cat["books"])
+    listed = [b for c in cats for b in c["books"]]
+    v = BUILD_VERSION + "-" + sha(ASSETS / "style.css", ASSETS / "site.js")[:8]
+
+    # मुख्य पृष्ठ
+    (ROOT / "index.html").write_text(env.get_template("index.html").render(
+        site=site, categories=cats, total=len(listed), ncat=len(cats), v=v, root=""), encoding="utf-8")
+
+    # विवरण पृष्ठहरू
+    for b in all_books:
+        related = [x for x in next(c["books"] for c in cats if c["folder"] == b["category"]) if x["slug"] != b["slug"]][:8]
+        out = PAGES / b["slug"] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(env.get_template("book.html").render(site=site, b=b, related=related, v=v, root="../../"),
+                       encoding="utf-8")
+
+    # साइटको सेयर चित्र
+    og_site = ASSETS / "og-site.jpg"
+    first_cover = next((PAGES / b["slug"] / "cover.jpg" for b in listed if b["cover"]), None)
+    og_key = sha(BUILD_VERSION, len(listed), site["title"], first_cover or "")
+    if manifest.get("_site", {}).get("og") != og_key or not og_site.exists():
+        page = env.get_template("og.html").render(
+            fonts=FONTS.as_uri(), color="#2f4f4f", cover=first_cover.as_uri() if first_cover else "",
+            cat=f"{len(listed)} books · {len(cats)} categories", title=site["title_en"], tsize=58,
+            subtitle=site["title"], author="Read free online · EPUB · PDF",
+            site=site["title_en"], host=host + urlparse(site["url"]).path.rstrip("/"))
+        screenshot(page, 1200, 630, og_site)
+    new_manifest["_site"] = {"og": og_key}
+
+    write_readme(site, cats)
+    write_sitemap(site, listed)
+
+    MANIFEST.parent.mkdir(exist_ok=True)
+    MANIFEST.write_text(json.dumps(new_manifest, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    report(len(listed), len(all_books) - len(listed))
+
+
+def build_book(cat, folder, stem, files, site, manifest, new_manifest, env, host):
+    key = f"{cat['folder']}/{stem}"
+    rec_old = manifest.get(key, {})
+    rec = {}
+    by_ext = {}
+    for f in files:
+        if nfc(f.stem) == stem:
+            by_ext[f.suffix.lower()] = f
+    src = next((by_ext[e] for e in SRC_EXT if e in by_ext), None)
+    yml = by_ext.get(".yml") or by_ext.get(".yaml")
+    epub = folder / f"{stem}.epub"
+    pdf = folder / f"{stem}.pdf"
+    y = load_yaml(yml) if yml else {}
+    if y.get("cover"):
+        user_cover = folder / clean(y["cover"])
+        if not user_cover.exists():
+            raise FileNotFoundError(f"आवरण '{clean(y['cover'])}' भेटिएन")
+    else:
+        user_cover = next((by_ext[e] for e in IMG_EXT if e in by_ext), None)
+
+    # EPUB भित्रको विवरण (यदि EPUB पहिले नै छ भने) — विवरण फाइलले माथि पर्छ
+    einfo = epub_info(epub) if epub.exists() else {}
+    # Word/ODT बाट बन्ने पुस्तकमा विवरण फाइल मात्र मान्ने (EPUB मा pandoc ले राखेको मिति आदि नलिने)
+    m = merge_meta(cat, stem, y, {} if src else einfo, site)
+
+    page_dir = PAGES / stem
+    page_dir.mkdir(parents=True, exist_ok=True)
+
+    # १. आवरण
+    gen_cover_file = page_dir / "cover.jpg"
+    epub_cover_bytes = einfo.get("cover") if (epub.exists() and not src) else None
+    cover_key = sha(BUILD_VERSION, "cover", user_cover or "", epub_cover_bytes and hashlib.sha256(epub_cover_bytes).hexdigest() or "",
+                    m["title"], m["subtitle"], m["title_en"], m["author"], cat["name"], cat["color"])
+    has_cover = gen_cover_file.exists() and rec_old.get("cover") == cover_key
+    if not has_cover:
+        img = None
+        if user_cover:
+            img = Image.open(user_cover)
+        elif epub_cover_bytes:
+            try:
+                img = Image.open(io.BytesIO(epub_cover_bytes))
+            except Exception:
+                img = None
+        if img is not None:
+            img = img.convert("RGB")
+            if img.width > 700:
+                img = img.resize((700, round(img.height * 700 / img.width)), Image.LANCZOS)
+            img.save(gen_cover_file, "JPEG", quality=85, optimize=True, progressive=True)
+            has_cover = True
+        else:
+            t = m["title"]
+            page = env.get_template("cover.html").render(
+                fonts=FONTS.as_uri(), color=cat["color"], cat=cat["name"], title=t, subtitle=m["subtitle"],
+                title_en=m["title_en"], author=m["author"], site=site["title"], tsize=title_px(t, 64, 38, 14))
+            has_cover = screenshot(page, 600, 900, gen_cover_file)
+        if has_cover:
+            make_og(env, m, cat, site, host, gen_cover_file, page_dir / "og.jpg")
+    elif not (page_dir / "og.jpg").exists():
+        make_og(env, m, cat, site, host, gen_cover_file, page_dir / "og.jpg")
+    rec["cover"] = cover_key if has_cover else ""
+    cover_for_book = user_cover or (gen_cover_file if has_cover else None)
+
+    # २. EPUB (Word/ODT/Markdown बाट)
+    if src:
+        src_key = sha(BUILD_VERSION, src, yml or "", user_cover or "", ASSETS / "epub.css", m["license"],
+                      m["title"], m["author"])
+        if not epub.exists() or rec_old.get("epub_from") != src_key:
+            print(f"  EPUB बनाउँदै: books/{key}.epub  ←  {src.name}", flush=True)
+            make_epub(src, epub, m, cover_for_book if (user_cover or has_cover) else None)
+            notes.append(f"EPUB बन्यो: books/{key}.epub")
+            einfo = epub_info(epub)
+        rec["epub_from"] = src_key
+    if not epub.exists():
+        raise FileNotFoundError("EPUB बनेन")
+    m["epub_cover_name"] = einfo.get("cover_name")
+    if not m["toc_from_epub"]:
+        m["toc"] = einfo.get("toc", [])
+    if src and not m["toc"]:
+        notes.append(f"books/{key}: विषयसूची खाली छ — Word मा अध्यायका शीर्षकलाई 'Heading 1' शैली दिनुहोस्")
+
+    # ३. PDF
+    want_pdf = as_bool(y.get("pdf"), True)
+    epub_hash = sha(epub)
+    pdf_key = sha(BUILD_VERSION, epub_hash, ASSETS / "pdf.css", TEMPLATES / "pdf.html", Path(__file__), cover_for_book or "",
+                  m["title"], m["subtitle"], m["title_en"], m["author"], m["publisher"], m["year"], m["edition"],
+                  m["isbn"], m["license"], m["page_abs"], m["doi"])
+    pdf_is_ours = pdf.exists() and rec_old.get("pdf") == sha(pdf)
+    if pdf.exists() and not pdf_is_ours:
+        rec["pdf_user"] = True               # आफैँले राखेको PDF — नछुने
+    elif want_pdf:
+        if not pdf.exists() or rec_old.get("pdf_from") != pdf_key:
+            print(f"  PDF बनाउँदै:  books/{key}.pdf", flush=True)
+            make_pdf(epub, pdf, m, cover_for_book)
+            notes.append(f"PDF बन्यो: books/{key}.pdf")
+        rec["pdf_from"] = pdf_key
+        rec["pdf"] = sha(pdf)
+    elif pdf_is_ours:
+        pdf.unlink()
+        notes.append(f"हटाइयो: books/{key}.pdf ('PDF: होइन' लेखिएकाले)")
+    if pdf.exists():
+        rec.setdefault("pages", rec_old.get("pages") if rec_old.get("pdf") == sha(pdf) else None)
+        if not rec.get("pages"):
+            rec["pages"] = page_count(pdf)
+    new_manifest[key] = rec
+
+    # ४. पृष्ठका लागि डाटा
+    m.update(
+        slug=stem, category=cat["folder"], cat_name=cat["name"], cat_en=cat["en"], color=cat["color"],
+        cover=has_cover, cover_v=(rec.get("cover") or "0")[:8],
+        read_url=f"reader.html?book={cat['folder']}/{stem}.epub",
+        epub_url=f"books/{cat['folder']}/{stem}.epub", epub_size=human_size(epub.stat().st_size),
+        pdf_url=f"books/{cat['folder']}/{stem}.pdf" if pdf.exists() else "",
+        pdf_size=human_size(pdf.stat().st_size) if pdf.exists() else "",
+        pages=rec.get("pages") or 0,
+    )
+    m["metaline"] = " · ".join(x for x in (m["publisher"], m["year"]) if x)
+    m["search"] = " ".join([m["title"], m["subtitle"], m["title_en"], m["about"], m["year"], m["publisher"],
+                            m["keywords"], cat["name"], cat["en"], stem])
+    m["citation"] = citation(m)
+    lic = escape(m["license"])
+    m["license_html"] = Markup(re.sub(r"(https?://[^\s<]+[^\s<.,;)])", r'<a href="\1" rel="license">\1</a>', str(lic)))
+    m["jsonld"] = Markup(jsonld(m, site))
+    return m
+
+
+def make_og(env, m, cat, site, host, cover, out):
+    page = env.get_template("og.html").render(
+        fonts=FONTS.as_uri(), color=cat["color"], cover=cover.as_uri() if cover and cover.exists() else "",
+        cat=cat["en"], title=m["title"], tsize=title_px(m["title"], 62, 40, 16), subtitle=m["subtitle"] or m["title_en"],
+        author=m["author"], site=site["title_en"], host=host + urlparse(site["url"]).path.rstrip("/"))
+    screenshot(page, 1200, 630, out)
+
+
+def merge_meta(cat, stem, y, einfo, site):
+    title = clean(y.get("title")) or clean(einfo.get("title")) or stem.replace("-", " ")
+    author = clean(y.get("author")) or clean(einfo.get("author")) or site["author"]
+    year = clean(y.get("year"))
+    if not year and einfo.get("date"):
+        mt = re.match(r"\d{4}", einfo["date"].translate(EN_DIGITS))
+        year = ne(mt.group(0)) if mt else ""
+    language = clean(y.get("language")) or "नेपाली"
+    lang_code = LANG_CODES.get(language.lower(), "ne")
+    about_full = clean(y.get("about")) or clean(einfo.get("description"))
+    about_one = re.sub(r"\s+", " ", about_full)
+    isbn = clean(y.get("isbn"))
+    order = y.get("order")
+    try:
+        order = int(str(order).translate(EN_DIGITS)) if order not in (None, "") else None
+    except ValueError:
+        order = None
+    m = {
+        "title": title, "subtitle": clean(y.get("subtitle")), "title_en": clean(y.get("title_en")),
+        "author": author, "year": year, "publisher": clean(y.get("publisher")) or clean(einfo.get("publisher")),
+        "edition": clean(y.get("edition")), "isbn": isbn,
+        "doi": re.sub(r"^(https?://(dx\.)?doi\.org/|doi:\s*)", "", clean(y.get("doi")), flags=re.I), "language": language, "lang_code": lang_code,
+        "lang_tag": "ne-NP" if lang_code == "ne" else lang_code,
+        "language_en": LANG_EN.get(lang_code, language),
+        "keywords": clean(y.get("keywords")), "about": about_one, "about_full": about_full,
+        "license": clean(y.get("license")) or site["license"], "order": order,
+        "draft": as_bool(y.get("draft"), False), "toc": [], "toc_from_epub": False,
+        "page_abs": f"{site['url']}book/{stem}/",
+    }
+    m["desc"] = (about_one[:155] + "…") if len(about_one) > 160 else (about_one or f"A book by {author} — {cat['en'] or cat['name']}")
+    ys = re.sub(r"\D", "", year.translate(EN_DIGITS))
+    if ys:
+        yi = int(ys[:4])
+        m["year_iso"] = str(yi - 57 if yi > date.today().year + 1 else yi)   # वि.सं. भए ई.सं. मा
+    else:
+        m["year_iso"] = ""
+    return m
+
+
+def citation(m):
+    """APA-जस्तो उद्धरण, अङ्ग्रेजी विराम र शब्दसहित।"""
+    a = re.sub(r"^(डा\.?|प्रा\.?|dr\.?|prof\.?)\s*", "", m["author"], flags=re.I).strip()
+    parts = a.split()
+    inv = f"{parts[-1]}, {' '.join(parts[:-1])}" if len(parts) > 1 and "," not in a else a
+    t = m["title"] + (f": {m['subtitle']}" if m["subtitle"] else "")
+    s = escape(inv) + escape(f" ({m['year']}). " if m["year"] else " (n.d.). ")
+    s += Markup("<i>") + escape(t) + Markup("</i>")
+    if m["edition"]:
+        s += escape(f" ({m['edition']})")
+    if m["title_en"]:
+        s += escape(f" [{m['title_en']}]")
+    s += escape(". ")
+    if m["publisher"]:
+        s += escape(f"{m['publisher']}. ")
+    s += escape(f"https://doi.org/{m['doi']}" if m["doi"] else m["page_abs"])
+    return Markup(s)
+
+
+def jsonld(m, site):
+    d = {"@context": "https://schema.org", "@type": "Book", "name": m["title"], "url": m["page_abs"],
+         "author": {"@type": "Person", "name": m["author"]}, "inLanguage": m["lang_code"], "bookFormat": "https://schema.org/EBook",
+         "isAccessibleForFree": True}
+    if m["subtitle"]:
+        d["alternativeHeadline"] = m["subtitle"]
+    if m["year_iso"]:
+        d["datePublished"] = m["year_iso"]
+    if m["publisher"]:
+        d["publisher"] = {"@type": "Organization", "name": m["publisher"]}
+    if m["isbn"]:
+        d["isbn"] = m["isbn"]
+    if m["doi"]:
+        d["sameAs"] = f"https://doi.org/{m['doi']}"
+        d["identifier"] = {"@type": "PropertyValue", "propertyID": "DOI", "value": m["doi"]}
+    if m["about"]:
+        d["description"] = m["about"]
+    if m["cover"]:
+        d["image"] = m["page_abs"] + "cover.jpg"
+    d["encoding"] = [{"@type": "MediaObject", "encodingFormat": "application/epub+zip", "contentUrl": site["url"] + m["epub_url"]}]
+    if m["pdf_url"]:
+        d["encoding"].append({"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": site["url"] + m["pdf_url"]})
+    return json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
+
+
+def write_readme(site, cats):
+    L = [f"# {site['title']} | {site['title_en']}", "",
+         f"📚 Read all books here → {site['url']}", "",
+         "> How to add books (in Nepali): [GUIDE.md](GUIDE.md). This README is generated automatically.", "",
+         "## Books", ""]
+    for c in cats:
+        if not c["books"]:
+            continue
+        L.append(f"### {c['en']} ({c['name']})")
+        for b in c["books"]:
+            en = f" ({b['title_en']})" if b["title_en"] else ""
+            line = (f"- **{b['title']}**{en}  \n  [📖 Read]({site['url']}{b['read_url']}) · "
+                    f"[ℹ Details]({b['page_abs']}) · [⬇ EPUB]({site['url']}{b['epub_url']})")
+            if b["pdf_url"]:
+                line += f" · [⬇ PDF]({site['url']}{b['pdf_url']})"
+            L.append(line)
+        L.append("")
+    (ROOT / "README.md").write_text("\n".join(L), encoding="utf-8")
+
+
+def write_sitemap(site, books):
+    urls = [site["url"]] + [b["page_abs"] for b in books]
+    body = "".join(f"  <url><loc>{html.escape(u)}</loc></url>\n" for u in urls)
+    (ROOT / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n',
+        encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['url']}sitemap.xml\n", encoding="utf-8")
+
+
+def report(n_listed, n_draft):
+    lines = [f"## लाइब्रेरी निर्माण", "", f"सूचीमा {n_listed} पुस्तक" + (f", {n_draft} ड्राफ्ट" if n_draft else "") + "।", ""]
+    if not CHROME:
+        lines.append("- ⚠ Chrome भेटिएन — आवरण र सेयर चित्र बनेनन्।")
+    if errors:
+        lines += ["### ❌ सच्याउनुपर्ने कुरा", ""] + [f"- {e}" for e in errors] + [""]
+    if notes:
+        lines += ["### ℹ जानकारी", ""] + [f"- {n}" for n in notes] + [""]
+    text = "\n".join(lines)
+    print(text)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(text + "\n")
+
+
+if __name__ == "__main__":
+    main()
+    sys.exit(1 if errors else 0)

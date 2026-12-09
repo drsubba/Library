@@ -1,0 +1,19 @@
+<article class="card" data-s="{{ b.search }}">
+        <a class="cv" href="{{ root }}book/{{ b.slug }}/" aria-label="{{ b.title }} — details">
+          {%- if b.cover %}<img src="{{ root }}book/{{ b.slug }}/cover.jpg?v={{ b.cover_v }}" alt="Cover of {{ b.title }}" loading="lazy">
+          {%- else %}<div class="ph" style="background:{{ b.color }}" lang="ne"><b>{{ b.title }}</b><span>{{ b.author }}</span></div>{% endif %}
+        </a>
+        <div class="body">
+          <h3 lang="{{ b.lang_code }}"><a href="{{ root }}book/{{ b.slug }}/">{{ b.title }}</a></h3>
+          {%- if b.title_en %}<p class="meta"><i>{{ b.title_en }}</i></p>{% endif %}
+          {%- if b.metaline %}<p class="meta">{{ b.metaline }}</p>{% endif %}
+          {%- if b.about %}<p class="about" lang="{{ b.lang_code }}">{{ b.about }}</p>{% endif %}
+          <div class="actions">
+            <a class="btn read" href="{{ root }}{{ b.read_url }}">📖 Read</a>
+            <a class="btn share" href="{{ b.page_abs }}" data-share="{{ b.page_abs }}" data-title="{{ b.title }}">🔗 Share</a>
+            <a class="btn dl" href="{{ root }}{{ b.epub_url }}" download>⬇ EPUB</a>
+            {%- if b.pdf_url %}<a class="btn dl" href="{{ root }}{{ b.pdf_url }}" download>⬇ PDF</a>
+            {%- else %}<span class="btn dl" aria-disabled="true">⬇ PDF</span>{% endif %}
+          </div>
+        </div>
+      </article>

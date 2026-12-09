@@ -1,0 +1,106 @@
+@font-face { font-family: "Noto Sans Devanagari"; font-weight: 400; font-display: swap; src: url("fonts/NotoSansDevanagari-Regular.ttf"); }
+@font-face { font-family: "Noto Sans Devanagari"; font-weight: 700; font-display: swap; src: url("fonts/NotoSansDevanagari-Bold.ttf"); }
+@font-face { font-family: "Noto Serif Devanagari"; font-weight: 400; font-display: swap; src: url("fonts/NotoSerifDevanagari-Regular.ttf"); }
+@font-face { font-family: "Noto Serif Devanagari"; font-weight: 700; font-display: swap; src: url("fonts/NotoSerifDevanagari-Bold.ttf"); }
+
+:root {
+  --ink: #1f2328; --muted: #5d6166; --paper: #faf8f3; --card: #fff; --line: #e3ded2;
+  --brand: #2f4f4f; --gold: #c9a33a; --gold-soft: #f0c14b;
+  --sans: "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Noto Serif Devanagari", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.6; }
+a { color: var(--brand); }
+img { max-width: 100%; }
+
+.site-header { background: var(--brand); color: #fff; padding: 1.6rem 1rem 1.3rem; text-align: center; }
+.site-header h1 { margin: 0; font-family: var(--serif); font-size: 1.75rem; line-height: 1.3; }
+.site-header h1 a { color: #fff; text-decoration: none; }
+.site-header p { margin: .35rem 0 0; opacity: .85; }
+.site-header .count { font-size: .85rem; opacity: .75; }
+
+main { max-width: 1040px; margin: 0 auto; padding: 1rem; }
+.tools { display: flex; flex-direction: column; gap: .75rem; margin: .5rem 0 1rem; }
+.search { width: 100%; font: inherit; font-size: 1rem; padding: .65rem .9rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.search:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chips a { font-size: .85rem; padding: .25rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; text-decoration: none; color: var(--ink); }
+.chips a:hover { border-color: var(--gold); }
+.chips small { color: var(--muted); }
+
+h2.cat { font-family: var(--serif); border-bottom: 2px solid var(--gold); padding-bottom: .3rem; margin: 2rem 0 1rem; scroll-margin-top: 1rem; }
+h2.cat small { font-family: var(--sans); font-size: .8rem; color: #888; font-weight: normal; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+.empty { color: #999; font-style: italic; margin: 0; }
+.noresult { display: none; color: var(--muted); text-align: center; padding: 2rem 0; }
+
+.card { background: var(--card); border: 1px solid #ddd; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card .cv { display: block; aspect-ratio: 2 / 3; width: 100%; background: #eee; overflow: hidden; }
+.card .cv img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card .body { padding: .8rem .9rem .9rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+.card h3 { margin: 0; font-family: var(--serif); font-size: 1.08rem; line-height: 1.4; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { color: var(--brand); text-decoration: underline; }
+.card .meta { font-size: .8rem; color: var(--muted); margin: 0; }
+.card .about { margin: 0; font-size: .88rem; color: #555; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.ph { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 1rem; color: #fff; font-family: var(--serif); }
+.ph b { font-size: 1.15rem; line-height: 1.4; }
+.ph span { font-size: .8rem; opacity: .8; margin-top: .6rem; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; font: inherit; font-size: .86rem; padding: .45rem .6rem; border-radius: 7px; text-decoration: none; cursor: pointer; border: 1px solid transparent; line-height: 1.3; text-align: center; }
+.btn.read { background: var(--brand); color: #fff; }
+.btn.dl { background: var(--gold-soft); color: #222; border-color: var(--gold); }
+.btn.share { background: #fff; color: var(--brand); border-color: var(--brand); }
+.btn.ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+.btn:hover { filter: brightness(.95); }
+.btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+
+/* विवरण पृष्ठ */
+.crumbs { font-size: .85rem; color: var(--muted); margin: .2rem 0 1rem; }
+.crumbs a { color: var(--muted); }
+.draft { background: #fff3cd; border: 1px solid #e0c36a; padding: .6rem .9rem; border-radius: 8px; margin-bottom: 1rem; }
+.book { display: grid; grid-template-columns: 260px 1fr; gap: 2rem; align-items: start; }
+.book .cover { border-radius: 8px; overflow: hidden; box-shadow: 0 6px 22px rgba(0,0,0,.18); aspect-ratio: 2 / 3; background: #eee; }
+.book .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.book h1 { font-family: var(--serif); font-size: 2rem; line-height: 1.3; margin: 0; }
+.book .sub { font-size: 1.15rem; margin: .3rem 0 0; color: #444; }
+.book .en { font-style: italic; color: var(--muted); margin: .2rem 0 0; }
+.book .by { margin: .7rem 0 0; font-size: 1.05rem; }
+.book .actions { grid-template-columns: repeat(4, auto); justify-content: start; margin: 1.2rem 0; }
+.book .actions .btn { font-size: .95rem; padding: .55rem 1rem; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: 1rem 0; font-size: .93rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.section { margin-top: 1.8rem; }
+.section h2 { font-family: var(--serif); font-size: 1.2rem; border-bottom: 1px solid var(--line); padding-bottom: .3rem; }
+.about-full { font-family: var(--serif); font-size: 1.02rem; line-height: 1.8; white-space: pre-line; }
+.toc { padding-left: 1.2rem; margin: 0; columns: 2; column-gap: 2rem; }
+.toc li { break-inside: avoid; margin: .15rem 0; font-size: .93rem; }
+.toc li.d1 { margin-left: 1rem; font-size: .88rem; }
+.toc li.d2 { margin-left: 2rem; font-size: .85rem; }
+details.more summary { cursor: pointer; color: var(--brand); margin-top: .5rem; }
+.cite { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; font-size: .92rem; }
+.cite p { margin: 0 0 .6rem; }
+.license { font-size: .9rem; color: #444; }
+.related .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+
+.related .card .about, .related .actions { display: none; }
+
+footer.site { text-align: center; font-size: .85rem; color: #777; padding: 2.5rem 1rem; }
+.toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); background: #222; color: #fff; padding: .55rem 1rem; border-radius: 8px; font-size: .9rem; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 10; }
+.toast.on { opacity: .95; }
+
+@media (max-width: 700px) {
+  .book { grid-template-columns: 1fr; gap: 1.2rem; }
+  .book .cover { max-width: 220px; margin: 0 auto; }
+  .book h1 { font-size: 1.6rem; }
+  .book .actions { grid-template-columns: 1fr 1fr; }
+  .toc { columns: 1; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: .7rem; }
+  .card .body { padding: .6rem .65rem .7rem; }
+  .actions { grid-template-columns: 1fr 1fr; }
+  .btn { font-size: .8rem; padding: .4rem .3rem; }
+}

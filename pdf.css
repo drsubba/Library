@@ -1,0 +1,59 @@
+/* PDF (WeasyPrint) का लागि छपाइ शैली — A5 आकार */
+@font-face { font-family: "Noto Serif Devanagari"; font-weight: normal; src: url("fonts/NotoSerifDevanagari-Regular.ttf"); }
+@font-face { font-family: "Noto Serif Devanagari"; font-weight: bold;   src: url("fonts/NotoSerifDevanagari-Bold.ttf"); }
+@font-face { font-family: "Noto Serif Latin"; font-weight: normal; font-style: normal; src: url("fonts/NotoSerifLatin-Regular.ttf"); }
+@font-face { font-family: "Noto Serif Latin"; font-weight: bold;   font-style: normal; src: url("fonts/NotoSerifLatin-Bold.ttf"); }
+@font-face { font-family: "Noto Serif Latin"; font-weight: normal; font-style: italic; src: url("fonts/NotoSerifLatin-Italic.ttf"); }
+
+@page {
+  size: A5;
+  margin: 18mm 15mm 20mm 15mm;
+  @top-center { content: string(chapter); font-family: "Noto Serif Devanagari", "Noto Serif Latin"; font-size: 7.5pt; color: #666; }
+  @bottom-center { content: counter(page, devanagari); font-family: "Noto Serif Devanagari"; font-size: 9pt; color: #444; }
+}
+@page cover { margin: 0; @top-center { content: none; } @bottom-center { content: none; } }
+@page front { @top-center { content: none; } @bottom-center { content: none; } }
+
+html { font-family: "Noto Serif Devanagari", "Noto Serif Latin", serif; font-size: 10.5pt; line-height: 1.65; color: #111; }
+body { margin: 0; }
+
+.cover { page: cover; height: 210mm; width: 148mm; page-break-after: always; }
+.cover img { width: 148mm; height: 210mm; object-fit: cover; display: block; }
+
+.titlepage { page: front; text-align: center; padding-top: 30mm; page-break-after: always; }
+.titlepage .t { font-size: 22pt; font-weight: bold; line-height: 1.3; margin: 0 0 4mm; }
+.titlepage .st { font-size: 13pt; margin: 0 0 4mm; }
+.titlepage .ten { font-size: 11pt; font-style: italic; color: #444; margin: 0; }
+.titlepage .au { font-size: 14pt; margin-top: 25mm; }
+.titlepage .pub { font-size: 10pt; margin-top: 35mm; color: #333; }
+
+.imprint { page: front; page-break-after: always; font-size: 8.5pt; line-height: 1.6; padding-top: 110mm; color: #333; }
+.imprint p { margin: 0 0 2mm; }
+.imprint a { color: #333; text-decoration: none; }
+
+nav#TOC { page: front; page-break-after: always; }
+nav#TOC h2 { text-align: center; font-size: 15pt; margin: 0 0 6mm; border: 0; }
+nav#TOC ul { list-style: none; padding: 0; margin: 0; }
+nav#TOC ul ul { padding-left: 5mm; font-size: .95em; }
+nav#TOC li { margin: 1.2mm 0; }
+nav#TOC a { color: #111; text-decoration: none; }
+nav#TOC a::after { content: leader('.') target-counter(attr(href), page, devanagari); }
+
+main h1 { string-set: chapter content(); page-break-before: always; font-size: 17pt; line-height: 1.35; text-align: center; margin: 8mm 0 8mm; }
+main > h1:first-child, main > .filebreak:first-child { page-break-before: auto; }
+.filebreak { page-break-before: always; height: 0; }
+main h2 { font-size: 13pt; line-height: 1.4; margin: 6mm 0 3mm; page-break-after: avoid; }
+main h3 { font-size: 11.5pt; margin: 5mm 0 2mm; page-break-after: avoid; }
+main h4, main h5, main h6 { font-size: 10.5pt; margin: 4mm 0 2mm; page-break-after: avoid; }
+p { margin: 0 0 2.5mm; text-align: justify; orphans: 2; widows: 2; }
+blockquote { margin: 3mm 6mm; font-size: 9.5pt; }
+img { max-width: 100%; height: auto; }
+figure { margin: 4mm 0; text-align: center; page-break-inside: avoid; }
+figcaption { font-size: 8.5pt; color: #444; }
+table { border-collapse: collapse; margin: 3mm auto; font-size: 8.5pt; max-width: 100%; }
+th, td { border: .5pt solid #888; padding: 1mm 1.5mm; vertical-align: top; }
+a { color: #1a4d6e; text-decoration: none; }
+sup { line-height: 0; font-size: .75em; }
+hr { border: 0; border-top: .5pt solid #999; margin: 5mm 25%; }
+section.footnotes, aside.footnotes { font-size: 8.5pt; line-height: 1.5; }
+section.footnotes hr, aside.footnotes hr { margin: 4mm 0; }

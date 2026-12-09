@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ne">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>पुस्तक पढ्नुहोस् — नवराज सुब्बाको लाइब्रेरी</title>
+<title>Read — Nawa Raj Subba's Library</title>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script>
 <style>
@@ -25,21 +25,22 @@
 </head>
 <body>
 <header>
-  <a href="./" class="btn" style="background:#fff;border-color:#ccc;font-weight:normal">← लाइब्रेरी</a>
-  <h1 id="booktitle">…</h1>
-  <select id="toc" aria-label="विषयसूची"><option>विषयसूची…</option></select>
-  <button id="smaller" aria-label="अक्षर सानो">अ−</button>
-  <button id="bigger" aria-label="अक्षर ठूलो">अ+</button>
-  <button id="theme" aria-label="रात्रि मोड">🌙</button>
-  <a class="btn" id="dl" href="#" download>⬇ EPUB डाउनलोड</a>
+  <a href="./" class="btn" style="background:#fff;border-color:#ccc;font-weight:normal">← Library</a>
+  <h1 id="booktitle" lang="ne">…</h1>
+  <select id="toc" aria-label="Contents"><option value="">Contents…</option></select>
+  <button id="smaller" aria-label="Smaller text" title="Smaller text">A−</button>
+  <button id="bigger" aria-label="Larger text" title="Larger text">A+</button>
+  <button id="theme" aria-label="Night mode" title="Night mode">🌙</button>
+  <a class="btn" id="info" href="./" style="background:#fff;border-color:#ccc;font-weight:normal">ℹ Details</a>
+  <a class="btn" id="dl" href="#" download>⬇ EPUB</a>
 </header>
 
 <div id="viewer"></div>
 
 <footer>
-  <button id="prev">← अघिल्लो</button>
-  <span id="status">लोड हुँदैछ…</span>
-  <button id="next">अर्को →</button>
+  <button id="prev">← Previous</button>
+  <span id="status">Loading…</span>
+  <button id="next">Next →</button>
 </footer>
 
 <script>
@@ -49,6 +50,11 @@
   const BOOK = "books/" + name;
   const SAVE_KEY = "pos-" + name;     // पाठक कहाँसम्म पुगे भनेर सम्झिन
   document.getElementById("dl").href = BOOK;
+  // विवरण पृष्ठ: book/<नाम>/
+  document.getElementById("info").href = "book/" + name.split("/")[1].replace(/\.epub$/, "") + "/";
+  // विवरण पृष्ठको विषयसूचीबाट सिधै अध्याय खोल्ने: &ch=<href>
+  const CH = new URLSearchParams(location.search).get("ch") || "";
+  const chapter = /^[A-Za-z0-9._~\/#%-]+$/.test(CH) && !CH.includes("..") ? CH : "";
 
   const book = ePub(BOOK);
   book.loaded.metadata.then(m => {
@@ -64,7 +70,7 @@
 
   let saved = null;
   try { saved = localStorage.getItem(SAVE_KEY); } catch (e) {}
-  rendition.display(saved || undefined).catch(() => rendition.display());
+  rendition.display(chapter || saved || undefined).catch(() => rendition.display());
 
   book.loaded.navigation.then(nav => {
     const sel = document.getElementById("toc");
@@ -82,7 +88,7 @@
   rendition.on("relocated", loc => {
     try { localStorage.setItem(SAVE_KEY, loc.start.cfi); } catch (e) {}
     const p = loc.start.displayed;
-    document.getElementById("status").textContent = p ? `पृष्ठ ${p.page} / ${p.total}` : "";
+    document.getElementById("status").textContent = p ? `Page ${p.page} of ${p.total} (this chapter)` : "";
   });
 
   document.getElementById("prev").onclick = () => rendition.prev();

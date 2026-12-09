@@ -1,0 +1,35 @@
+/* EPUB भित्र प्रयोग हुने शैली (Word/ODT बाट बनेका पुस्तकका लागि) */
+@font-face { font-family: "Noto Serif Devanagari"; font-weight: normal; font-style: normal; src: url("../fonts/NotoSerifDevanagari-Regular.ttf"); }
+@font-face { font-family: "Noto Serif Devanagari"; font-weight: bold; font-style: normal; src: url("../fonts/NotoSerifDevanagari-Bold.ttf"); }
+@font-face { font-family: "Noto Serif Latin"; font-weight: normal; font-style: normal; src: url("../fonts/NotoSerifLatin-Regular.ttf"); }
+@font-face { font-family: "Noto Serif Latin"; font-weight: bold; font-style: normal; src: url("../fonts/NotoSerifLatin-Bold.ttf"); }
+@font-face { font-family: "Noto Serif Latin"; font-weight: normal; font-style: italic; src: url("../fonts/NotoSerifLatin-Italic.ttf"); }
+
+body {
+  font-family: "Noto Serif Devanagari", "Noto Serif Latin", serif;
+  line-height: 1.75;
+  margin: 0 3%;
+  text-align: left;
+}
+p { margin: 0 0 .8em; text-indent: 0; }
+h1, h2, h3, h4 { line-height: 1.4; font-weight: bold; page-break-after: avoid; }
+h1 { font-size: 1.6em; margin: 1.5em 0 1em; text-align: center; }
+h2 { font-size: 1.3em; margin: 1.4em 0 .6em; }
+h3 { font-size: 1.12em; margin: 1.2em 0 .5em; }
+blockquote { margin: 1em 1.5em; font-size: .95em; }
+img { max-width: 100%; height: auto; }
+figure { margin: 1em 0; text-align: center; }
+figcaption { font-size: .85em; }
+table { border-collapse: collapse; margin: 1em auto; font-size: .9em; }
+th, td { border: 1px solid #999; padding: .3em .5em; vertical-align: top; }
+sup { line-height: 0; }
+section.footnotes, aside.footnote { font-size: .85em; }
+hr { border: 0; border-top: 1px solid #999; margin: 1.5em 20%; }
+
+/* शीर्षक पृष्ठ */
+section.titlepage, #title-block-header { text-align: center; margin-top: 20%; }
+.titlepage h1.title, h1.title { font-size: 1.9em; margin-bottom: .3em; }
+p.subtitle { font-size: 1.2em; }
+p.author { font-size: 1.15em; margin-top: 2em; }
+p.date, p.publisher { font-size: .95em; }
+p.rights { font-size: .85em; margin-top: 3em; }
