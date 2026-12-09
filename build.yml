@@ -1,0 +1,82 @@
+# पुस्तक थपिएपछि वा परिवर्तन भएपछि EPUB, PDF, आवरण र पृष्ठहरू आफैँ बनाउने।
+# books/ मा फाइल अपलोड गरेपछि यो आफैँ चल्छ (२–१० मिनेट)।
+# "Actions" ट्याबबाट हातैले चलाउन पनि मिल्छ: Build library → Run workflow।
+name: Build library
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "books/**"
+      - "site.yml"
+      - "scripts/**"
+      - "assets/**"
+      - ".github/workflows/build.yml"
+      - "Library-setup.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-library
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools (pandoc, fonts, PDF engine)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-noto-core libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+          wget -q https://github.com/jgm/pandoc/releases/download/3.1.3/pandoc-3.1.3-1-amd64.deb
+          sudo dpkg -i pandoc-3.1.3-1-amd64.deb
+          rm pandoc-3.1.3-1-amd64.deb
+          pip install -q weasyprint==70.0 pypdf==6.17.0 pyyaml==6.0.3 jinja2==3.1.6 pillow lxml
+          google-chrome --version || echo "Chrome not found: covers will not be generated"
+
+      - name: Unpack uploaded setup files (if any)
+        run: |
+          if [ -f Library-setup.zip ]; then
+            unzip -o -q Library-setup.zip -d .
+            git rm -q --cached Library-setup.zip || true
+            rm -f Library-setup.zip
+            echo "Setup files unpacked."
+          fi
+
+      - name: Build books and pages
+        id: build
+        continue-on-error: true
+        run: python scripts/build.py
+
+      - name: Save results
+        run: |
+          git config user.name "library-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -q -m "Build library (automatic)"
+            git pull -q --rebase origin main
+            git push -q origin HEAD:main
+            # GitHub Pages लाई नयाँ संस्करण प्रकाशित गर्न भन्ने
+            curl -s -o /dev/null -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true
+          fi
+
+      - name: Report problems
+        if: steps.build.outcome == 'failure'
+        run: |
+          echo "::error::केही पुस्तकमा समस्या छ — यो run को Summary मा 'सच्याउनुपर्ने कुरा' हेर्नुहोस्।"
+          exit 1
