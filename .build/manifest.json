@@ -1,6 +1,6 @@
 {
  "_site": {
-  "og": "2cf123c7ad5645259b1f"
+  "og": "ba6fd5d920a967203fa8"
  },
  "literature-psychology/o-rillo-tungdunge-s-genesis": {
   "cover": "224391b40c05dacd8a62",
@@ -9,9 +9,15 @@
   "pdf": "0b85d5f25a49f88c3f18",
   "pdf_from": "a9335be1b1afb062fe05"
  },
+ "public-health/janaswasthya-abhyas-ra-anubhav": {
+  "cover": "6be56fc5c4539656a89f",
+  "epub_from": "cff062948e1e17d82f3e",
+  "pages": 119,
+  "pdf": "1cca18f3c86eee0059d7",
+  "pdf_from": "e6fac698ffe61b71216c"
+ },
  "public-health/janaswasthya-abhyas_ra_anubhav": {
-  "cover": "adb81b7617a4d6883c91",
-  "epub_from": "611dfd0dc76eefe070e7"
+  "cover": "cfda43ff145eaddf6daa"
  },
  "public-health/janaswasthyaka-sawalharu": {
   "cover": "b0746723d36e12af5e78",
