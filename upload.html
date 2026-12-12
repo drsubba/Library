@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Add a book | Nawa Raj Subba&#39;s Library</title>
-<link rel="stylesheet" href="assets/style.css?v=2-3c9305be">
+<title>Add a book | {{ site.title_en }}</title>
+<link rel="stylesheet" href="assets/style.css?v={{ v }}">
 <style>
   main { max-width: 760px; }
   .step { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; margin: 1rem 0; }
@@ -35,7 +35,7 @@
 </head>
 <body>
 <header class="site-header">
-  <h1><a href="./">Nawa Raj Subba&#39;s Library</a></h1>
+  <h1><a href="./">{{ site.title_en }}</a></h1>
   <p>Add or update a book</p>
 </header>
 <main>
@@ -48,10 +48,9 @@
       <div>
         <label for="cat">Category</label>
         <select id="cat">
-          <option value="literature-psychology">Literature &amp; Psychology — साहित्य र मनोविज्ञान</option>
-          <option value="mundhum-culture">Mundhum &amp; Culture — मुन्धुम र संस्कृति</option>
-          <option value="anthropology-history">Anthropology &amp; History — मानवशास्त्र र इतिहास</option>
-          <option value="public-health">Public Health — जनस्वास्थ्य</option>
+          {%- for c in categories %}
+          <option value="{{ c.folder }}">{{ c.en }} — {{ c.name }}</option>
+          {%- endfor %}
         </select>
       </div>
       <div>
@@ -93,15 +92,15 @@
       </div>
       <div class="full">
         <label for="about">About the book <small>(2–4 sentences)</small></label>
-        <textarea id="about" lang="ne"></textarea>
+        <textarea id="about" lang="ne" autocomplete="off"></textarea>
       </div>
       <div class="full">
         <label for="lic">License</label>
         <select id="lic">
-          <option value="">Library default — © Nawa Raj Subba. See the copyright page of the book for license terms.</option>
+          <option value="">Library default — {{ site.license }}</option>
           <option value="Creative Commons Attribution 4.0 International (CC BY 4.0) — you may copy, share and adapt this work with proper credit to the author. https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 — share and adapt with credit</option>
           <option value="Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 (CC BY-NC-ND 4.0) — you may share this work with credit, for non-commercial use, without changes. https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0 — share with credit, no changes, non-commercial</option>
-          <option value="© Nawa Raj Subba. All rights reserved. Free to read and download for personal study.">All rights reserved — free to read</option>
+          <option value="© {{ site.author_en }}. All rights reserved. Free to read and download for personal study.">All rights reserved — free to read</option>
         </select>
       </div>
       <div class="full checks">
@@ -124,16 +123,16 @@
   <section class="step">
     <h2><span class="num">3</span> Wait for the build</h2>
     <p class="hint">A green ✓ means the book is live. A red ✗ shows what to fix in plain words (open the run, then “Summary”).</p>
-    <p style="margin:.4rem 0 0"><a class="btn ghost bigbtn" target="_blank" rel="noopener" href="https://github.com/drsubba/Library/actions">Check progress ↗</a>
+    <p style="margin:.4rem 0 0"><a class="btn ghost bigbtn" target="_blank" rel="noopener" href="https://github.com/{{ site.repo }}/actions">Check progress ↗</a>
       <a id="go3" class="btn ghost bigbtn" target="_blank" rel="noopener">Open the book page ↗</a></p>
   </section>
 
-  <p class="hint">To fix a book later, upload the corrected Word/ODT/EPUB with the same file name. Full guide: <a href="https://github.com/drsubba/Library/blob/main/GUIDE.md" target="_blank" rel="noopener">GUIDE.md</a> (Nepali).</p>
+  <p class="hint">To fix a book later, upload the corrected Word/ODT/EPUB with the same file name. Full guide: <a href="https://github.com/{{ site.repo }}/blob/main/GUIDE.md" target="_blank" rel="noopener">GUIDE.md</a> (Nepali).</p>
 </main>
 <footer class="site"><a href="./">← All books</a></footer>
 <script>
 (function () {
-  var REPO = "drsubba/Library", SITE = "https://drsubba.github.io/Library/", EXISTING = {"janaswasthya-abhyas-ra-anubhav": "public-health", "janaswasthyaka-sawalharu": "public-health", "life-in-my-dictionary-a4e": "literature-psychology", "o-rillo-tungdunge-s-genesis": "literature-psychology", "rajbanshi-traditional-modern-care-2026-v2": "public-health", "saaya-tanav-byawasthapan-2026-a4e": "public-health"};
+  var REPO = {{ site.repo | tojson }}, SITE = {{ site.url | tojson }}, EXISTING = {{ existing | tojson }};
   var $ = function (id) { return document.getElementById(id); };
   var ids = ["cat","slug","title","subtitle","title_en","year","edition","publisher","isbn","doi","about","lic","pdf","draft"];
   function q(s) { return /[:#\-\[\]{}&*!|>'"%@`,?]|^\s|\s$/.test(s) ? JSON.stringify(s) : s; }
