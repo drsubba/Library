@@ -13,5 +13,7 @@
 ### Public Health (जनस्वास्थ्य)
 - **जनस्वास्थ्यका सवालहरू** (Issues in Public Health)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/janaswasthyaka-sawalharu.epub) · [ℹ Details](https://drsubba.github.io/Library/book/janaswasthyaka-sawalharu/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/janaswasthyaka-sawalharu.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/janaswasthyaka-sawalharu.pdf)
+- **Traditional and Modern Maternal and Child Health Care Practices and Effects among Rajbanshi Community in Nepal** (Traditional and Modern Maternal and Child Health Care Practices)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/rajbanshi-traditional-modern-care-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/rajbanshi-traditional-modern-care-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/rajbanshi-traditional-modern-care-2026-v2.epub)
 - **जनस्वास्थ्य अभ्यास र अनुभव** (janaswasthya-abhyas-ra-anubhav)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/janaswasthya-abhyas-ra-anubhav.epub) · [ℹ Details](https://drsubba.github.io/Library/book/janaswasthya-abhyas-ra-anubhav/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/janaswasthya-abhyas-ra-anubhav.epub)
