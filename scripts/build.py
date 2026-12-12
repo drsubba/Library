@@ -393,6 +393,7 @@ CAPTION_RE = re.compile(r"^\s*(figure|fig\.?|chart|graph|map|diagram|image|च�
 DEVA = re.compile(r"[\u0900-\u097F]")
 LATIN = re.compile(r"[A-Za-z]")
 GENERIC_IMG_NAME = re.compile(r"^(image|img|picture|pic|graphic|graphics|figure|photo|frame|object|shape|drawing|chart)?[\s_-]*\d*$", re.I)
+SEEN_ABOUT = {}
 INLINE_LINK_ROLES = {"doc-noteref", "doc-biblioref", "doc-glossref", "doc-backlink"}
 
 
@@ -967,6 +968,13 @@ def build_book(cat, folder, stem, files, site, manifest, new_manifest, env, host
     for f in files:
         if nfc(f.stem) == stem:
             by_ext[f.suffix.lower()] = f
+    # आवरणको नाममा ठूलो/सानो अक्षर फरक भए पनि (Saaya-… र saaya-…) चिन्ने — GitHub ले यी दुईलाई फरक नाम मान्छ
+    for f in files:
+        ext = f.suffix.lower()
+        if ext in IMG_EXT and ext not in by_ext and nfc(f.stem).lower() == stem.lower():
+            by_ext[ext] = f
+            notes.append(f"{f.name}: आवरणको नाम पुस्तकको नाम ({stem}) सँग ठूलो/सानो अक्षरमा मिलेन — "
+                         f"यस पटक प्रयोग गरियो, तर नाम '{stem}{ext}' (सबै सानो अक्षर) बनाउनुहोस्।")
     src = next((by_ext[e] for e in SRC_EXT if e in by_ext), None)
     yml = by_ext.get(".yml") or by_ext.get(".yaml")
     epub = folder / f"{stem}.epub"
@@ -1108,12 +1116,25 @@ def merge_meta(cat, stem, y, einfo, site):
     language = clean(y.get("language"))
     if not language:
         el = (einfo.get("language") or "").split("-")[0].lower()
-        guess = el if el in LANG_EN else detect_lang(" ".join(clean(y.get(k)) for k in ("title", "subtitle", "about"))
-                                                     + " " + clean(einfo.get("title")) + " " + clean(einfo.get("description")))
+        head = (clean(y.get("title")) + " " + clean(y.get("subtitle"))).strip() or clean(einfo.get("title"))
+        # शीर्षक देवनागरीमा मात्र भए नेपाली; रोमनमा मात्र भए परिचय पनि हेर्ने (परिचय गल्तीले अर्को पुस्तकको हुन सक्छ)
+        if el in LANG_EN:
+            guess = el
+        elif DEVA.search(head) and not LATIN.search(head):
+            guess = "ne"
+        else:
+            guess = detect_lang(head + " " + " ".join(clean(y.get(k)) for k in ("about",))
+                                + " " + clean(einfo.get("description")))
         language = {"en": "English"}.get(guess, LANG_EN.get(guess) if guess and guess != "ne" else "नेपाली")
     lang_code = LANG_CODES.get(language.lower(), "ne")
     about_full = clean(y.get("about")) or clean(einfo.get("description"))
     about_one = re.sub(r"\s+", " ", about_full)
+    # अर्को पुस्तकको परिचय कपी भएको छ कि? (फारम पुरानै मानले भरिँदा हुने गल्ती)
+    if about_one:
+        other = SEEN_ABOUT.setdefault(about_one, stem)
+        if other != stem:
+            notes.append(f"{stem}: परिचय '{other}' पुस्तकको परिचयसँग ठ्याक्कै उस्तै छ — "
+                         f"विवरण फाइल ({stem}.yml) मा यस पुस्तकको आफ्नै परिचय लेख्नुहोस्।")
     isbn = clean(y.get("isbn"))
     order = y.get("order")
     try:
