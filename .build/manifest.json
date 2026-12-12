@@ -1,6 +1,6 @@
 {
  "_site": {
-  "og": "5133c0779466e2fce348"
+  "og": "9c8d2dbcc4d63130b55a"
  },
  "literature-psychology/life-in-my-dictionary-a4e": {
   "cover": "c13810ffff9337138b5d",
@@ -29,5 +29,12 @@
  "public-health/rajbanshi-traditional-modern-care-2026-v2": {
   "cover": "c944b8449323f00f0ab2",
   "epub_from": "5e669bde0f0e25c26480"
+ },
+ "public-health/saaya-tanav-byawasthapan-2026-a4e": {
+  "cover": "c30c74aae76c123cad85",
+  "epub_from": "bc1d3796efe4a6337b0a",
+  "pages": 139,
+  "pdf": "8baeed2e7ca2dab60a70",
+  "pdf_from": "04ba9ec361c8cd95ce07"
  }
 }
