@@ -392,7 +392,34 @@ PATH_ALT = re.compile(r"^\s*([A-Za-z]:[\\/]|\\\\|/|file:)|\.(jpe?g|png|gif|bmp|t
 CAPTION_RE = re.compile(r"^\s*(figure|fig\.?|chart|graph|map|diagram|image|चित्र|तस्बिर|नक्सा|ग्राफ|रेखाचित्र)\s*[-–:.]?\s*[\d०-९]", re.I)
 DEVA = re.compile(r"[\u0900-\u097F]")
 LATIN = re.compile(r"[A-Za-z]")
+GENERIC_IMG_NAME = re.compile(r"^(image|img|picture|pic|graphic|graphics|figure|photo|frame|object|shape|drawing|chart)?[\s_-]*\d*$", re.I)
 INLINE_LINK_ROLES = {"doc-noteref", "doc-biblioref", "doc-glossref", "doc-backlink"}
+
+
+def img_slug(t):
+    """pandoc ले ODT को चित्र-शीर्षक (svg:title) लाई यस्तै slug बनाएर title मा राख्छ।"""
+    return re.sub(r"[^\w]+", "-", (t or "").lower()).strip("-")
+
+
+def odt_alt_texts(src):
+    """ODT का चित्रमा LibreOffice मा लेखिएको Text Alternative (svg:title) र Description (svg:desc)।
+    pandoc ले alt मा राख्दैन, त्यसैले यहीँबाट लिएर EPUB मा हाल्ने। फर्काउँछ: {slug: वर्णन}।"""
+    out = {}
+    try:
+        with zipfile.ZipFile(src) as z:
+            root = etree.fromstring(z.read("content.xml"), etree.XMLParser(resolve_entities=False, no_network=True, huge_tree=True))
+    except Exception:
+        return out
+    SVG = "{urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0}"
+    DRAW = "{urn:oasis:names:tc:opendocument:xmlns:drawing:1.0}"
+    for fr in root.iter(DRAW + "frame"):
+        if fr.find(DRAW + "image") is None:
+            continue
+        title = text_of(fr.find(SVG + "title"))
+        desc = text_of(fr.find(SVG + "desc"))
+        if title or desc:
+            out[img_slug(title or fr.get(DRAW + "name"))] = desc or title
+    return out
 
 
 def detect_lang(text):
@@ -407,7 +434,7 @@ def detect_lang(text):
     return None
 
 
-def fix_epub_a11y(path, lang_tag):
+def fix_epub_a11y(path, lang_tag, alt_map=None):
     """EPUB लाई DAISY Ace जाँचमा पास हुने बनाउने। केही परिवर्तन नचाहिए फाइल छुँदैन।
     फर्काउँछ: alt-text नभएका चित्रको सङ्ख्या (लेखकलाई जानकारी दिन)।"""
     lang = lang_tag or "ne-NP"
@@ -550,6 +577,17 @@ def fix_epub_a11y(path, lang_tag):
                     alt = None          # फाइल-पथ वर्णन होइन
                     el.attrib.pop("alt")
                     dirty = True
+                was = alt
+                tslug = img_slug(el.get("title"))
+                if alt_map and tslug in alt_map:
+                    if alt != alt_map[tslug]:
+                        alt = alt_map[tslug]
+                        el.set("alt", alt)
+                        dirty = True
+                    el.attrib.pop("title")       # slug बनेको title देखाउनु पर्दैन
+                    dirty = True
+                if alt is not None and not alt.strip() and not is_cover:
+                    alt = None          # खाली alt: क्याप्सन वा चित्रको नामबाट वर्णन खोज्ने
                 if alt is None:
                     # छेउको "Figure 2 ..." जस्तो क्याप्सन भए त्यही वर्णन
                     cap = ""
@@ -559,12 +597,18 @@ def fix_epub_a11y(path, lang_tag):
                             if sib is not None and lname(sib) == "p" and CAPTION_RE.match(text_of(sib)):
                                 cap = text_of(sib)
                                 break
+                    if not cap:
+                        nm = re.sub(r"\.[a-z0-9]{2,4}$", "", (el.get("title") or "").strip(), flags=re.I)
+                        if nm and not GENERIC_IMG_NAME.match(nm) and not PATH_ALT.search(nm):
+                            cap = re.sub(r"[-_]+", " ", nm).strip()
+                            cap = cap[:1].upper() + cap[1:]
                     if is_cover:
                         cap = COVER_ALT.get(short, COVER_ALT["en"]).format(book_title)
-                    el.set("alt", cap)
+                    if el.get("alt") != cap or was != cap:
+                        el.set("alt", cap)
+                        dirty = True
                     if not cap:
                         no_alt += 1    # सजावटी मानियो (स्क्रिन रिडरले छोड्छ)
-                    dirty = True
                 elif not alt.strip() and not is_cover:
                     no_alt += 1
             if tag in ("html", "body") or el.get("role"):
@@ -576,6 +620,26 @@ def fix_epub_a11y(path, lang_tag):
                 continue
             el.set("role", role)
             dirty = True
+        # विषयसूची: पाठ नभएका प्रविष्टि हटाउने (Ace: link-name) — भित्रका उप-प्रविष्टि माथि सार्ने
+        if is_nav:
+            for a in list(root.iter(XH + "a")):
+                for sp in [c for c in a.iter(XH + "span") if not "".join(c.itertext()).strip() and len(c) == 0]:
+                    drop(sp)
+                    dirty = True
+                dirty |= tidy_br(a)
+            for li in reversed(list(root.iter(XH + "li"))):
+                a = li.find(XH + "a")
+                if a is None or "".join(a.itertext()).strip() or a.find(f".//{XH}img") is not None:
+                    continue
+                parent = li.getparent()
+                pos = parent.index(li)
+                sub = li.find(XH + "ol")
+                for k, child in enumerate(list(sub) if sub is not None else []):
+                    parent.insert(pos + k, child)
+                parent.remove(li)
+                if not len(parent) and parent.getparent() is not None and lname(parent) == "ol":
+                    parent.getparent().remove(parent)
+                dirty = True
         # पहिलेको संस्करणले landmarks का लिङ्कमा गलत role राखेको भए हटाउने
         for a in root.iter(XH + "a"):
             if a.get("role") and a.get("role") not in INLINE_LINK_ROLES and a.get("role").startswith("doc-"):
@@ -643,7 +707,34 @@ def fix_epub_a11y(path, lang_tag):
     if opf_dirty:
         changed[opf_path] = ser(opf_tree)
 
+    # ३क. toc.ncx: खाली प्रविष्टि हटाउने र playOrder मिलाउने
+    spine = pkg.find(OPF + "spine")
+    ncx_id = spine.get("toc") if spine is not None else None
+    for it in pkg.find(OPF + "manifest"):
+        if it.get("id") != ncx_id:
+            continue
+        npath = posixpath.normpath(posixpath.join(opf_dir, it.get("href") or ""))
+        if npath not in data:
+            break
+        ntree = etree.ElementTree(etree.fromstring(data[npath], xparser))
+        nd = False
+        for np_ in reversed(list(ntree.getroot().iter(NCX + "navPoint"))):
+            if text_of(np_.find(NCX + "navLabel")):
+                continue
+            parent = np_.getparent()
+            pos = parent.index(np_)
+            for k, child in enumerate(np_.findall(NCX + "navPoint")):
+                parent.insert(pos + k, child)
+            parent.remove(np_)
+            nd = True
+        if nd:
+            for n, np_ in enumerate(ntree.getroot().iter(NCX + "navPoint"), 1):
+                np_.set("playOrder", str(n))
+            changed[npath] = ser(ntree)
+        break
+
     # ३. परिवर्तन भए मात्र फेरि zip गर्ने (mimetype सधैँ पहिलो र नथिचिएको)
+    changed = {k: v for k, v in changed.items() if v != data.get(k)}
     if changed:
         tmp = path.with_suffix(".tmp.epub")
         with zipfile.ZipFile(tmp, "w") as out:
@@ -943,7 +1034,8 @@ def build_book(cat, folder, stem, files, site, manifest, new_manifest, env, host
     if not epub.exists():
         raise FileNotFoundError("EPUB बनेन")
     # पहुँचयोग्यता सुधार (Ace जाँच) — पहिले नै ठीक भए फाइल छुँदैन
-    no_alt = fix_epub_a11y(epub, m["lang_tag"])
+    alt_map = odt_alt_texts(src) if src and src.suffix.lower() == ".odt" else {}
+    no_alt = fix_epub_a11y(epub, m["lang_tag"], alt_map)
     if no_alt:
         notes.append(f"books/{key}: {ne(no_alt)} वटा चित्रमा वर्णन (Alt Text) छैन — सजावटी मानियो। "
                      f"चित्रले अर्थ बोक्छ भने Word/LibreOffice मा चित्रमा right-click → Alt Text लेख्नुहोस्")
