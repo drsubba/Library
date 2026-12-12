@@ -67,9 +67,9 @@
       <p class="by">by <span lang="{{ b.lang_code }}">{{ b.author }}</span></p>
 
       <div class="actions">
-        <a class="btn read" href="../../{{ b.read_url }}">📖 Read online</a>
-        <a class="btn dl" href="../../{{ b.epub_url }}" download>⬇ EPUB{% if b.epub_size %} <small>({{ b.epub_size }})</small>{% endif %}</a>
-        {%- if b.pdf_url %}<a class="btn dl" href="../../{{ b.pdf_url }}" download>⬇ PDF{% if b.pdf_size %} <small>({{ b.pdf_size }})</small>{% endif %}</a>{% endif %}
+        <a class="btn read" href="../../{{ b.read_url }}" data-goatcounter-click="read/{{ b.slug }}" data-goatcounter-title="Read: {{ b.title }}">📖 Read online</a>
+        <a class="btn dl" href="../../{{ b.epub_url }}" download data-goatcounter-click="epub/{{ b.slug }}" data-goatcounter-title="EPUB: {{ b.title }}">⬇ EPUB{% if b.epub_size %} <small>({{ b.epub_size }})</small>{% endif %}</a>
+        {%- if b.pdf_url %}<a class="btn dl" href="../../{{ b.pdf_url }}" download data-goatcounter-click="pdf/{{ b.slug }}" data-goatcounter-title="PDF: {{ b.title }}">⬇ PDF{% if b.pdf_size %} <small>({{ b.pdf_size }})</small>{% endif %}</a>{% endif %}
         <a class="btn share" href="{{ b.page_abs }}" data-share="{{ b.page_abs }}" data-title="{{ b.title }} — {{ b.author }}">🔗 Share</a>
       </div>
 
@@ -141,5 +141,8 @@
 
 <footer class="site"><a href="../../">← All books</a><br>© {{ site.author_en }}</footer>
 <script src="../../assets/site.js?v={{ v }}"></script>
+{%- if site.goatcounter %}
+<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+{%- endif %}
 </body>
 </html>

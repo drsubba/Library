@@ -988,6 +988,8 @@ def main():
         "url": clean(S.get("ठेगाना")).rstrip("/") + "/",
         "license": clean(S.get("लाइसेन्स")),
         "repo": clean(S.get("github")) or clean(S.get("GitHub")),
+        # पाठक/डाउनलोड गणना (GoatCounter को कोड, जस्तै drsubba) — खाली भए गणना बन्द
+        "goatcounter": re.sub(r"[^a-z0-9-]", "", clean(S.get("गणना")).lower()),
     }
     if not site["repo"]:   # https://drsubba.github.io/Library/ → drsubba/Library
         u = urlparse(site["url"])

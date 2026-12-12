@@ -9,10 +9,10 @@
           {%- if b.metaline %}<p class="meta">{{ b.metaline }}</p>{% endif %}
           {%- if b.about %}<p class="about" lang="{{ b.lang_code }}">{{ b.about }}</p>{% endif %}
           <div class="actions">
-            <a class="btn read" href="{{ root }}{{ b.read_url }}">📖 Read</a>
+            <a class="btn read" href="{{ root }}{{ b.read_url }}" data-goatcounter-click="read/{{ b.slug }}" data-goatcounter-title="Read: {{ b.title }}">📖 Read</a>
             <a class="btn share" href="{{ b.page_abs }}" data-share="{{ b.page_abs }}" data-title="{{ b.title }}">🔗 Share</a>
-            <a class="btn dl" href="{{ root }}{{ b.epub_url }}" download>⬇ EPUB</a>
-            {%- if b.pdf_url %}<a class="btn dl" href="{{ root }}{{ b.pdf_url }}" download>⬇ PDF</a>
+            <a class="btn dl" href="{{ root }}{{ b.epub_url }}" download data-goatcounter-click="epub/{{ b.slug }}" data-goatcounter-title="EPUB: {{ b.title }}">⬇ EPUB</a>
+            {%- if b.pdf_url %}<a class="btn dl" href="{{ root }}{{ b.pdf_url }}" download data-goatcounter-click="pdf/{{ b.slug }}" data-goatcounter-title="PDF: {{ b.title }}">⬇ PDF</a>
             {%- else %}<span class="btn dl" aria-disabled="true">⬇ PDF</span>{% endif %}
           </div>
         </div>
