@@ -380,6 +380,31 @@ A11Y_SUMMARY = {
     "en": "This book has structured headings, a table of contents and a logical reading order. "
           "The text is Unicode, so it can be resized, restyled and read aloud by screen readers.",
 }
+A11Y_SUMMARY_IMG = {
+    "ne": " चित्रहरूमा पाठ-वर्णन (alt text) छ।",
+    "en": " Images have text descriptions (alt text).",
+}
+COVER_ALT = {"ne": "आवरण: {}", "en": "Cover: {}"}
+A11Y_CONFORMS = "EPUB Accessibility 1.1 - WCAG 2.1 Level AA"
+A11Y_PREFIX = "a11y: http://www.idpf.org/epub/vocab/package/a11y/#"
+# Word ले alt मा चित्रको फाइल-पथ राखिदिन्छ (C:\Users\...\x.jpg) — यो वर्णन होइन
+PATH_ALT = re.compile(r"^\s*([A-Za-z]:[\\/]|\\\\|/|file:)|\.(jpe?g|png|gif|bmp|tiff?|svg|webp|emf|wmf|heic)\s*$", re.I)
+CAPTION_RE = re.compile(r"^\s*(figure|fig\.?|chart|graph|map|diagram|image|चित्र|तस्बिर|नक्सा|ग्राफ|रेखाचित्र)\s*[-–:.]?\s*[\d०-९]", re.I)
+DEVA = re.compile(r"[\u0900-\u097F]")
+LATIN = re.compile(r"[A-Za-z]")
+INLINE_LINK_ROLES = {"doc-noteref", "doc-biblioref", "doc-glossref", "doc-backlink"}
+
+
+def detect_lang(text):
+    """देवनागरी र रोमन अक्षर गनेर 'ne' वा 'en' (स्पष्ट नभए None)।"""
+    d, l = len(DEVA.findall(text or "")), len(LATIN.findall(text or ""))
+    if d + l < 40:
+        return None
+    if d >= 0.6 * (d + l):
+        return "ne"
+    if l >= 0.8 * (d + l):
+        return "en"
+    return None
 
 
 def fix_epub_a11y(path, lang_tag):
@@ -398,9 +423,37 @@ def fix_epub_a11y(path, lang_tag):
     def ser(tree):
         return etree.tostring(tree, xml_declaration=True, encoding="UTF-8", doctype=tree.docinfo.doctype)
 
+    def lname(el):
+        return el.tag.split("}")[-1] if isinstance(el.tag, str) else ""
+
+    def drop(el, keep_tail=True):
+        """el हटाउने, तर पछाडिको पाठ (tail) नहराउने।"""
+        parent = el.getparent()
+        if keep_tail and el.tail:
+            prev = el.getprevious()
+            if prev is not None:
+                prev.tail = (prev.tail or "") + el.tail
+            else:
+                parent.text = (parent.text or "") + el.tail
+        parent.remove(el)
+
+    def tidy_br(el):
+        """शीर्षक/विषयसूचीभित्रको <br/> हटाउने (Word को Shift+Enter) र छेउका खाली ठाउँ काट्ने।"""
+        dirty = False
+        for br in [b for b in el.iter() if lname(b) == "br"]:
+            br.tail = " " + (br.tail or "")
+            drop(br)
+            dirty = True
+        if el.text and el.text != el.text.lstrip():
+            el.text = el.text.lstrip()
+            dirty = True
+        return dirty
+
     xparser = etree.XMLParser(resolve_entities=False, no_network=True)
     opf_tree = etree.ElementTree(etree.fromstring(data[opf_path], xparser))
     pkg = opf_tree.getroot()
+    md = pkg.find(OPF + "metadata")
+    book_title = text_of(md.find(DC + "title"))
     has_media = has_toc = False
     xhtml_files = []
     for it in pkg.find(OPF + "manifest"):
@@ -413,45 +466,120 @@ def fix_epub_a11y(path, lang_tag):
         if mt == "application/xhtml+xml" and href in data:
             xhtml_files.append(href)
 
-    # १. XHTML: खाली शीर्षक हटाउने, चित्रमा alt, epub:type मा role
-    has_images = False
+    trees = {}
     for f in xhtml_files:
         try:
-            tree = etree.ElementTree(etree.fromstring(data[f], xparser))
+            trees[f] = etree.ElementTree(etree.fromstring(data[f], xparser))
         except etree.XMLSyntaxError:
             continue
+
+    # ०. भाषा: विवरणमा लेखिएको भाषा र पुस्तकको वास्तविक पाठ मेल खान्छ कि? (स्क्रिन रिडरको उच्चारण)
+    body_text = " ".join("".join(t.getroot().itertext()) for f, t in trees.items()
+                         if "nav" not in posixpath.basename(f))
+    found = detect_lang(body_text)
+    dcl = md.find(DC + "language")
+    cur = (dcl.text.strip() if dcl is not None and dcl.text and dcl.text.strip() else lang)
+    if found and cur.split("-")[0].lower() in ("ne", "en") and cur.split("-")[0].lower() != found:
+        notes.append(f"{path.name}: भाषा '{cur}' लेखिएको थियो तर पाठ {LANG_EN[found]} मा छ — "
+                     f"'{'ne-NP' if found == 'ne' else 'en'}' बनाइयो। विवरणमा 'भाषा:' लेख्नुहोस्।")
+        cur = "ne-NP" if found == "ne" else "en"
+    lang = cur
+    short = lang.split("-")[0].lower()
+
+    # १. XHTML
+    has_images = False
+    for f, tree in trees.items():
         dirty = False
-        for el in list(tree.getroot().iter()):
-            if not isinstance(el.tag, str):
-                continue
-            tag = el.tag.split("}")[-1]
-            if tag in ("h1", "h2", "h3", "h4", "h5", "h6") and not "".join(el.itertext()).strip() \
-                    and not any(isinstance(c.tag, str) and c.tag.split("}")[-1] in ("img", "svg") for c in el.iter()):
-                parent = el.getparent()
-                if el.tail and el.tail.strip():
-                    prev = el.getprevious()
-                    if prev is not None:
-                        prev.tail = (prev.tail or "") + el.tail
-                    else:
-                        parent.text = (parent.text or "") + el.tail
-                parent.remove(el)
+        root = tree.getroot()
+        XL = "{http://www.w3.org/XML/1998/namespace}lang"
+        for attr in ("lang", XL):
+            if root.get(attr) and root.get(attr) != lang:
+                root.set(attr, lang)
                 dirty = True
+        is_nav = root.find(f".//{XH}nav") is not None and any(
+            "toc" in (n.get(OPS + "type") or "").split() for n in root.iter(XH + "nav"))
+        is_cover = "cover" in posixpath.basename(f).lower()
+        for el in list(root.iter()):
+            if not isinstance(el.tag, str) or el.getparent() is None and el is not root:
                 continue
+            tag = lname(el)
+
+            # विषयसूचीका लिङ्कभित्र चित्र र लाइन-ब्रेक नराख्ने
+            if is_nav and tag == "a":
+                for im in [c for c in el.iter() if lname(c) in ("img", "svg")]:
+                    drop(im)
+                    dirty = True
+                dirty |= tidy_br(el)
+
+            if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+                dirty |= tidy_br(el)
+                # शीर्षकभित्रको चित्र (जस्तै लेखकको फोटो) शीर्षकभन्दा अगाडि छुट्टै अनुच्छेदमा सार्ने
+                imgs = [c for c in el.iter() if lname(c) == "img"]
+                if imgs and "".join(el.itertext()).strip():
+                    for im in imgs:
+                        drop(im)
+                        im.tail = None
+                        p = etree.Element(XH + "p", {"class": "heading-image"})
+                        p.append(im)
+                        el.addprevious(p)
+                    dirty = True
+                if not "".join(el.itertext()).strip() \
+                        and not any(lname(c) in ("img", "svg") for c in el.iter()):
+                    drop(el)
+                    dirty = True
+                    continue
+
+            # खाली तालिका-शीर्ष (<th></th>) लाई सामान्य कोठा (<td>) बनाउने (Ace: empty-table-header)
+            if tag == "th" and not "".join(el.itertext()).strip() \
+                    and not any(lname(c) in ("img", "svg") for c in el.iter()):
+                el.tag = XH + "td" if el.tag.startswith(XH) else "td"
+                for a in ("scope", "abbr"):
+                    el.attrib.pop(a, None)
+                dirty = True
+
+            # आवरण (SVG) लाई नाम दिने
+            if is_cover and tag == "svg" and not el.get("aria-label"):
+                el.set("role", "img")
+                el.set("aria-label", COVER_ALT.get(short, COVER_ALT["en"]).format(book_title))
+                dirty = True
+
             if tag == "img":
                 has_images = True
-                if el.get("alt") is None:
-                    # alt-text नभएको चित्र: सजावटी मानेर alt="" (स्क्रिन रिडरले छोड्छ)
-                    el.set("alt", "")
-                    no_alt += 1
+                alt = el.get("alt")
+                if alt is not None and PATH_ALT.search(alt):
+                    alt = None          # फाइल-पथ वर्णन होइन
+                    el.attrib.pop("alt")
                     dirty = True
-                elif not el.get("alt").strip() and "cover" not in f.lower():
+                if alt is None:
+                    # छेउको "Figure 2 ..." जस्तो क्याप्सन भए त्यही वर्णन
+                    cap = ""
+                    holder = el.getparent()
+                    if holder is not None and lname(holder) == "p" and not text_of(holder):
+                        for sib in (holder.getprevious(), holder.getnext()):
+                            if sib is not None and lname(sib) == "p" and CAPTION_RE.match(text_of(sib)):
+                                cap = text_of(sib)
+                                break
+                    if is_cover:
+                        cap = COVER_ALT.get(short, COVER_ALT["en"]).format(book_title)
+                    el.set("alt", cap)
+                    if not cap:
+                        no_alt += 1    # सजावटी मानियो (स्क्रिन रिडरले छोड्छ)
+                    dirty = True
+                elif not alt.strip() and not is_cover:
                     no_alt += 1
             if tag in ("html", "body") or el.get("role"):
                 continue
             types = (el.get(OPS + "type") or "").split()
             role = next((EPUB_ROLES[t] for t in types if t in EPUB_ROLES), None)
-            if role and not (tag == "nav" and role not in ("doc-toc", "doc-pagelist")):
-                el.set("role", role)
+            if not role or (tag == "nav" and role not in ("doc-toc", "doc-pagelist")) \
+                    or (tag == "a" and role not in INLINE_LINK_ROLES):
+                continue
+            el.set("role", role)
+            dirty = True
+        # पहिलेको संस्करणले landmarks का लिङ्कमा गलत role राखेको भए हटाउने
+        for a in root.iter(XH + "a"):
+            if a.get("role") and a.get("role") not in INLINE_LINK_ROLES and a.get("role").startswith("doc-"):
+                del a.attrib["role"]
                 dirty = True
         if dirty:
             changed[f] = ser(tree)
@@ -459,34 +587,59 @@ def fix_epub_a11y(path, lang_tag):
     # २. OPF: भाषा र schema.org पहुँचयोग्यता विवरण
     opf_dirty = False
     XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
-    if not pkg.get(XML_LANG):
-        dcl = pkg.find(f"{OPF}metadata/{DC}language")
-        pkg.set(XML_LANG, (dcl.text.strip() if dcl is not None and dcl.text and dcl.text.strip() else lang))
+    if dcl is None:
+        dcl = etree.SubElement(md, DC + "language")
         opf_dirty = True
-    md = pkg.find(OPF + "metadata")
-    present = {m.get("property") for m in md.findall(OPF + "meta") if m.get("property")}
+    if (dcl.text or "").strip() != lang:
+        dcl.text = lang
+        opf_dirty = True
+    if pkg.get(XML_LANG) != lang:
+        pkg.set(XML_LANG, lang)
+        opf_dirty = True
+    all_alt = has_images and not no_alt
     features = ["structuralNavigation", "readingOrder", "displayTransformability"]
     if has_toc:
         features.append("tableOfContents")
-    if has_images and not no_alt:
+    if all_alt:
         features.append("alternativeText")
-    short = lang.split("-")[0].lower()
-    add = [("schema:accessMode", "textual")]
+    summary = A11Y_SUMMARY.get(short, A11Y_SUMMARY["en"])
+    if all_alt:
+        summary += A11Y_SUMMARY_IMG.get(short, A11Y_SUMMARY_IMG["en"])
+    want = [("schema:accessMode", "textual")]
     if has_images:
-        add.append(("schema:accessMode", "visual"))
-    add += [("schema:accessModeSufficient", "textual" if not (has_images and no_alt) else "textual,visual")]
-    add += [("schema:accessibilityFeature", f) for f in features]
-    add += [("schema:accessibilityHazard", "unknown" if has_media else "none")]
-    add += [("schema:accessibilitySummary", A11Y_SUMMARY.get(short, A11Y_SUMMARY["en"]))]
-    for prop, val in add:
-        if prop in present:
-            continue
-        el = etree.SubElement(md, OPF + "meta", property=prop)
-        el.text = val
-        el.tail = "\n    "
+        want.append(("schema:accessMode", "visual"))
+    want += [("schema:accessModeSufficient", "textual,visual")] if has_images else []
+    if not has_images or all_alt:
+        want.append(("schema:accessModeSufficient", "textual"))
+    want += [("schema:accessibilityFeature", f) for f in features]
+    want += [("schema:accessibilityHazard", "unknown" if has_media else "none")]
+    want += [("schema:accessibilitySummary", summary)]
+    # सबै स्वचालित जाँच पूरा भए मात्र प्रकाशकको आफ्नै घोषणा (self-certification)
+    if not has_media and (not has_images or all_alt):
+        certifier = text_of(md.find(DC + "publisher")) or text_of(md.find(DC + "creator"))
+        want.append(("dcterms:conformsTo", A11Y_CONFORMS))
+        if certifier:
+            want.append(("a11y:certifiedBy", certifier))
+    managed = {p for p, _ in want} | {"dcterms:conformsTo", "a11y:certifiedBy"}
+    old = [m for m in md.findall(OPF + "meta") if m.get("property") in managed]
+    old_pairs = sorted((m.get("property"), (m.text or "").strip()) for m in old)
+    # अरूले (लेखक/अर्को सफ्टवेयरले) लेखेको सारांश भए जोगाउने
+    own = set(A11Y_SUMMARY.values()) | {a + b for a in A11Y_SUMMARY.values() for b in A11Y_SUMMARY_IMG.values()}
+    keep_summary = next((m for m in old if m.get("property") == "schema:accessibilitySummary"
+                         and (m.text or "").strip() not in own), None)
+    if keep_summary is not None:
+        want = [(p, keep_summary.text.strip()) if p == "schema:accessibilitySummary" else (p, v) for p, v in want]
+    if old_pairs != sorted(want):
+        for m in old:
+            md.remove(m)
+        for prop, val in want:
+            el = etree.SubElement(md, OPF + "meta", property=prop)
+            el.text = val
+            el.tail = "\n    "
         opf_dirty = True
-    for prop, val in add:   # एउटै property का धेरै मान थपिसकेपछि मात्र 'present' मान्ने
-        present.add(prop)
+    if any(p.startswith("a11y:") for p, _ in want) and "a11y:" not in (pkg.get("prefix") or ""):
+        pkg.set("prefix", ((pkg.get("prefix") or "") + " " + A11Y_PREFIX).strip())
+        opf_dirty = True
     if opf_dirty:
         changed[opf_path] = ser(opf_tree)
 
@@ -860,7 +1013,12 @@ def merge_meta(cat, stem, y, einfo, site):
     if not year and einfo.get("date"):
         mt = re.match(r"\d{4}", einfo["date"].translate(EN_DIGITS))
         year = ne(mt.group(0)) if mt else ""
-    language = clean(y.get("language")) or "नेपाली"
+    language = clean(y.get("language"))
+    if not language:
+        el = (einfo.get("language") or "").split("-")[0].lower()
+        guess = el if el in LANG_EN else detect_lang(" ".join(clean(y.get(k)) for k in ("title", "subtitle", "about"))
+                                                     + " " + clean(einfo.get("title")) + " " + clean(einfo.get("description")))
+        language = {"en": "English"}.get(guess, LANG_EN.get(guess) if guess and guess != "ne" else "नेपाली")
     lang_code = LANG_CODES.get(language.lower(), "ne")
     about_full = clean(y.get("about")) or clean(einfo.get("description"))
     about_one = re.sub(r"\s+", " ", about_full)
