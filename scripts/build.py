@@ -641,6 +641,18 @@ def fix_epub_a11y(path, lang_tag, alt_map=None):
                 if not len(parent) and parent.getparent() is not None and lname(parent) == "ol":
                     parent.getparent().remove(parent)
                 dirty = True
+        # शीर्षकको तह नफड्काउने (Heading 1 पछि सिधै Heading 3 → Heading 2 बनाउने) — Ace: heading-order
+        if not is_nav:
+            last = 0
+            for h in root.iter():
+                tg = lname(h)
+                if len(tg) == 2 and tg[0] == "h" and tg[1] in "123456":
+                    lvl = int(tg[1])
+                    if last and lvl > last + 1:
+                        lvl = last + 1
+                        h.tag = h.tag[:-1] + str(lvl)
+                        dirty = True
+                    last = lvl
         # पहिलेको संस्करणले landmarks का लिङ्कमा गलत role राखेको भए हटाउने
         for a in root.iter(XH + "a"):
             if a.get("role") and a.get("role") not in INLINE_LINK_ROLES and a.get("role").startswith("doc-"):
@@ -745,6 +757,136 @@ def fix_epub_a11y(path, lang_tag, alt_map=None):
                 out.writestr(i.filename, changed.get(i.filename, data[i.filename]), compress_type=comp)
         tmp.replace(path)
     return no_alt
+
+
+IMG_DPI = 300           # छाप्दा पनि राम्रो देखिने
+IMG_MIN_PX = 600        # सानो लोगो पनि धमिलो नहोस्
+IMG_MAX_PX = 1600       # ठूलो चित्र/आवरणको लामो भुजा
+IMG_BIG = 250_000       # यो भन्दा ठूलो (बाइट) चित्र मात्र हेर्ने
+
+
+def optimize_epub_images(path):
+    """EPUB भित्रका धेरै ठूला चित्र सानो बनाउने: पुस्तकमा देखिने आकारअनुसार पिक्सेल घटाउने,
+    पारदर्शिता नभएका रङ्गीन PNG लाई JPEG बनाउने। पहिले नै ठीक भए फाइल छुँदैन।
+    फर्काउँछ: (पहिलेको जम्मा बाइट, पछिको जम्मा बाइट)।"""
+    with zipfile.ZipFile(path) as z:
+        infos = z.infolist()
+        data = {i.filename: z.read(i.filename) for i in infos}
+    cont = parse_xml(data["META-INF/container.xml"])
+    opf_path = cont.find(".//{urn:oasis:names:tc:opendocument:xmlns:container}rootfile").get("full-path")
+    opf_dir = posixpath.dirname(opf_path)
+    xparser = etree.XMLParser(resolve_entities=False, no_network=True)
+    opf_tree = etree.ElementTree(etree.fromstring(data[opf_path], xparser))
+    manifest = opf_tree.getroot().find(OPF + "manifest")
+    items = {posixpath.normpath(posixpath.join(opf_dir, it.get("href") or "")): it for it in manifest}
+    cover_ids = {m.get("content") for m in opf_tree.getroot().iter(OPF + "meta") if m.get("name") == "cover"}
+    texts = [n for n, it in items.items() if (it.get("media-type") or "") in ("application/xhtml+xml", "text/css")]
+
+    # पुस्तकमा चित्र कति ठूलो देखिन्छ (style="width:10.9cm") → चाहिने पिक्सेल
+    need = {}
+    for t in texts:
+        s = data[t].decode("utf-8", "replace")
+        for m_ in re.finditer(r"<img\b[^>]*>", s):
+            tag = m_.group()
+            src = re.search(r'src="([^"]+)"', tag)
+            if not src:
+                continue
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(t), src.group(1)))
+            w = re.search(r"width:\s*([\d.]+)\s*(cm|mm|in)", tag)
+            if w:
+                cm = float(w.group(1)) * {"cm": 1, "mm": 0.1, "in": 2.54}[w.group(2)]
+                px = max(IMG_MIN_PX, int(cm / 2.54 * IMG_DPI))
+            else:
+                px = IMG_MAX_PX
+            need[target] = max(need.get(target, 0), min(px, IMG_MAX_PX))
+
+    renames, new_data = {}, {}
+    before = after = 0
+    for name, it in items.items():
+        mt = it.get("media-type") or ""
+        if mt not in ("image/png", "image/jpeg") or name not in data:
+            continue
+        raw = data[name]
+        before += len(raw)
+        if len(raw) < IMG_BIG:
+            after += len(raw)
+            continue
+        try:
+            im = Image.open(io.BytesIO(raw))
+            im.load()
+        except Exception:
+            after += len(raw)
+            continue
+        is_cover = it.get("id") in cover_ids or "cover-image" in (it.get("properties") or "").split()
+        limit = IMG_MAX_PX if is_cover else need.get(name, IMG_MAX_PX)
+        w, h = im.size
+        scale = limit / max(w, h)
+        resized = scale < 0.95
+        if resized:
+            im = im.resize((max(1, round(w * scale)), max(1, round(h * scale))), Image.LANCZOS)
+        opaque = im.mode not in ("RGBA", "LA", "P") or (
+            im.mode in ("RGBA", "LA") and im.getchannel("A").getextrema()[0] == 255)
+        photo = False
+        if mt == "image/png" and opaque:
+            sample = im.convert("RGB")
+            sample.thumbnail((256, 256))
+            photo = len(sample.getcolors(256 * 256) or range(256 * 256)) > 4096
+        out = io.BytesIO()
+        new_name, new_mt = name, mt
+        if mt == "image/png" and photo:
+            im.convert("RGB").save(out, "JPEG", quality=85, optimize=True, progressive=True)
+            base = re.sub(r"\.png$", "", name, flags=re.I)
+            new_name, k = base + ".jpg", 1
+            while new_name in data or new_name in new_data:
+                new_name, k = f"{base}-{k}.jpg", k + 1
+            new_mt = "image/jpeg"
+        elif mt == "image/jpeg":
+            if not resized and len(raw) / (w * h) < 0.6:      # पहिले नै राम्रोसँग थिचिएको
+                after += len(raw)
+                continue
+            (im if im.mode in ("RGB", "L") else im.convert("RGB")).save(out, "JPEG", quality=85, optimize=True, progressive=True)
+        else:
+            if not resized:
+                after += len(raw)
+                continue
+            im.save(out, "PNG", optimize=True)
+        b = out.getvalue()
+        if len(b) >= len(raw) * 0.9:
+            after += len(raw)
+            continue
+        after += len(b)
+        new_data[new_name] = b
+        if new_name != name:
+            renames[name] = new_name
+            it.set("href", posixpath.relpath(new_name, opf_dir) if opf_dir else new_name)
+            it.set("media-type", new_mt)
+            if it.get("id", "").endswith("_png"):
+                pass   # id नबदल्ने — अन्यत्र (meta cover) यही id प्रयोग हुन्छ
+    if not new_data:
+        return before, before
+
+    # नाम बदलिएका चित्रका लिङ्क (XHTML/CSS) मिलाउने
+    for t in texts:
+        s = data[t].decode("utf-8")
+        orig = s
+        for old, new in renames.items():
+            ob, nb = posixpath.basename(old), posixpath.basename(new)
+            s = re.sub(r'(?<=[/"\'(])' + re.escape(ob) + r'(?=["\')#?])', nb, s)
+        if s != orig:
+            new_data[t] = s.encode("utf-8")
+    new_data[opf_path] = etree.tostring(opf_tree, xml_declaration=True, encoding="UTF-8")
+
+    tmp = path.with_suffix(".tmp.epub")
+    with zipfile.ZipFile(tmp, "w") as out:
+        for i in sorted(infos, key=lambda i: i.filename != "mimetype"):
+            if i.filename in renames:
+                nn = renames[i.filename]
+                out.writestr(nn, new_data[nn], compress_type=zipfile.ZIP_DEFLATED)
+                continue
+            comp = zipfile.ZIP_STORED if i.filename == "mimetype" else zipfile.ZIP_DEFLATED
+            out.writestr(i.filename, new_data.get(i.filename, data[i.filename]), compress_type=comp)
+    tmp.replace(path)
+    return before, after
 
 
 def make_pdf(epub, out, m, cover_file):
@@ -877,6 +1019,14 @@ def main():
         files = [f for f in folder.iterdir() if f.is_file() and not f.name.startswith(("_", "."))
                  and not f.name.upper().startswith("README")]
         stems = sorted({nfc(f.stem) for f in files if f.suffix.lower() in SRC_EXT + (".epub",)})
+        # विवरण (.yml) वा आवरण मात्र छ, पुस्तक फाइल (.docx/.odt/.epub) छैन भने चुपचाप नछोड्ने
+        low = {s.lower() for s in stems}
+        for f in files:
+            ext = f.suffix.lower()
+            if ext in (".yml", ".yaml") + IMG_EXT and nfc(f.stem).lower() not in low:
+                notes.append(f"books/{cat['folder']}/{f.name}: यही नामको पुस्तक फाइल "
+                             f"({nfc(f.stem).lower()}.docx / .odt / .epub) भेटिएन — पुस्तक बनेन। "
+                             f"पुस्तक फाइल यही नाममा अपलोड गर्नुहोस्।")
         for stem in stems:
             rel = f"books/{cat['folder']}/{stem}"
             if not SLUG_RE.match(stem):
@@ -1041,6 +1191,10 @@ def build_book(cat, folder, stem, files, site, manifest, new_manifest, env, host
         rec["epub_from"] = src_key
     if not epub.exists():
         raise FileNotFoundError("EPUB बनेन")
+    # धेरै ठूला चित्र सानो बनाउने (EPUB र PDF दुवै हलुका हुन्छन्)
+    b0, b1 = optimize_epub_images(epub)
+    if b1 < b0 * 0.9:
+        notes.append(f"books/{key}.epub: चित्रहरू {b0 / 1e6:.1f} MB बाट {b1 / 1e6:.1f} MB बनाइयो")
     # पहुँचयोग्यता सुधार (Ace जाँच) — पहिले नै ठीक भए फाइल छुँदैन
     alt_map = odt_alt_texts(src) if src and src.suffix.lower() == ".odt" else {}
     no_alt = fix_epub_a11y(epub, m["lang_tag"], alt_map)
