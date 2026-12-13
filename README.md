@@ -7,7 +7,7 @@
 ## Books
 
 ### Literature & Psychology (साहित्य र मनोविज्ञान)
-- **Life in My Dictionary** (Life in My Dictionary)  
+- **Life in My Dictionary**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/life-in-my-dictionary-a4e.epub) · [ℹ Details](https://drsubba.github.io/Library/book/life-in-my-dictionary-a4e/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/life-in-my-dictionary-a4e.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/life-in-my-dictionary-a4e.pdf)
 - **ओऽऽऽ रिल्लो... तुङदुङ्गेको सृष्टियात्रा** (O Rillo Tungdunge's Genesis)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [ℹ Details](https://drsubba.github.io/Library/book/o-rillo-tungdunge-s-genesis/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.pdf)
@@ -15,11 +15,11 @@
 ### Public Health (जनस्वास्थ्य)
 - **जनस्वास्थ्यका सवालहरू** (Issues in Public Health)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/janaswasthyaka-sawalharu.epub) · [ℹ Details](https://drsubba.github.io/Library/book/janaswasthyaka-sawalharu/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/janaswasthyaka-sawalharu.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/janaswasthyaka-sawalharu.pdf)
-- **Health-Seeking Behavior of the Rajbanshi Community in Baijanathpur and Katahari, Morang, Nepal** (Health Seeking Behaviour)  
+- **Health-Seeking Behavior of the Rajbanshi Community in Baijanathpur and Katahari, Morang, Nepal**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/health-seeking-behaviour-rajbanshi-2001-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/health-seeking-behaviour-rajbanshi-2001-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/health-seeking-behaviour-rajbanshi-2001-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/health-seeking-behaviour-rajbanshi-2001-2026-v2.pdf)
-- **Saaya: Mundhum based stress Management** (Saaya: Mundhum based stress management)  
+- **Saaya: Mundhum based stress Management**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/saaya-mundhumi-stress-management-2026-a4e.epub) · [ℹ Details](https://drsubba.github.io/Library/book/saaya-mundhumi-stress-management-2026-a4e/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/saaya-mundhumi-stress-management-2026-a4e.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/saaya-mundhumi-stress-management-2026-a4e.pdf)
-- **Traditional and Modern Maternal and Child Health Care Practices and Effects among Rajbanshi Community in Nepal** (Traditional and Modern Maternal and Child Health Care Practices)  
+- **Traditional and Modern Maternal and Child Health Care Practices and Effects among Rajbanshi Community in Nepal**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/rajbanshi-traditional-modern-care-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/rajbanshi-traditional-modern-care-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/rajbanshi-traditional-modern-care-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/rajbanshi-traditional-modern-care-2026-v2.pdf)
 - **जनस्वास्थ्य अभ्यास र अनुभव** (janaswasthya-abhyas-ra-anubhav)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/janaswasthya-abhyas-ra-anubhav.epub) · [ℹ Details](https://drsubba.github.io/Library/book/janaswasthya-abhyas-ra-anubhav/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/janaswasthya-abhyas-ra-anubhav.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/janaswasthya-abhyas-ra-anubhav.pdf)
