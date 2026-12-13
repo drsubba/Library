@@ -1264,7 +1264,7 @@ def make_og(env, m, cat, site, host, cover, out):
 
 def merge_meta(cat, stem, y, einfo, site):
     title = clean(y.get("title")) or clean(einfo.get("title")) or stem.replace("-", " ")
-    author = clean(y.get("author")) or clean(einfo.get("author")) or site["author"]
+    author = clean(y.get("author")) or clean(einfo.get("author"))
     year = clean(y.get("year"))
     if not year and einfo.get("date"):
         mt = re.match(r"\d{4}", einfo["date"].translate(EN_DIGITS))
@@ -1283,6 +1283,11 @@ def merge_meta(cat, stem, y, einfo, site):
                                 + " " + clean(einfo.get("description")))
         language = {"en": "English"}.get(guess, LANG_EN.get(guess) if guess and guess != "ne" else "नेपाली")
     lang_code = LANG_CODES.get(language.lower(), "ne")
+    # लेखकको नाम नलेखिए: नेपाली पुस्तकमा नेपाली नाम, अरू भाषाका पुस्तकमा अङ्ग्रेजी नाम (site.yml)
+    if not author:
+        author = site["author"] if lang_code == "ne" else (site.get("author_en") or site["author"])
+    elif lang_code != "ne" and DEVA.search(author) and not LATIN.search(author) and author == site["author"]:
+        author = site.get("author_en") or author
     about_full = clean(y.get("about")) or clean(einfo.get("description"))
     about_one = re.sub(r"\s+", " ", about_full)
     # अर्को पुस्तकको परिचय कपी भएको छ कि? (फारम पुरानै मानले भरिँदा हुने गल्ती)
@@ -1298,7 +1303,9 @@ def merge_meta(cat, stem, y, einfo, site):
     except ValueError:
         order = None
     m = {
-        "title": title, "subtitle": clean(y.get("subtitle")), "title_en": clean(y.get("title_en")),
+        "title": title, "subtitle": clean(y.get("subtitle")),
+        # अङ्ग्रेजी शीर्षक नेपाली पुस्तकका लागि मात्र (अङ्ग्रेजी पुस्तकमा दोहोरो देखिन्छ)
+        "title_en": clean(y.get("title_en")) if lang_code == "ne" else "",
         "author": author, "year": year, "publisher": clean(y.get("publisher")) or clean(einfo.get("publisher")),
         "edition": clean(y.get("edition")), "isbn": isbn,
         "doi": re.sub(r"^(https?://(dx\.)?doi\.org/|doi:\s*)", "", clean(y.get("doi")), flags=re.I), "language": language, "lang_code": lang_code,
@@ -1320,16 +1327,28 @@ def merge_meta(cat, stem, y, einfo, site):
 
 
 def citation(m):
-    """APA-जस्तो उद्धरण, अङ्ग्रेजी विराम र शब्दसहित।"""
+    """APA-जस्तो उद्धरण, अङ्ग्रेजी विराम र शब्दसहित। अङ्ग्रेजी (रोमन) नाममा APA अनुसार नामका प्रथम अक्षर।"""
     a = re.sub(r"^(डा\.?|प्रा\.?|dr\.?|prof\.?)\s*", "", m["author"], flags=re.I).strip()
     parts = a.split()
-    inv = f"{parts[-1]}, {' '.join(parts[:-1])}" if len(parts) > 1 and "," not in a else a
-    t = m["title"] + (f": {m['subtitle']}" if m["subtitle"] else "")
+    if len(parts) > 1 and "," not in a and LATIN.search(a) and not DEVA.search(a):
+        inv = f"{parts[-1]}, " + " ".join(p[0].upper() + "." for p in parts[:-1])
+    else:
+        inv = f"{parts[-1]}, {' '.join(parts[:-1])}" if len(parts) > 1 and "," not in a else a
+    en = m.get("lang_code") != "ne"
+    t = m["title"]
+    # उपशीर्षक: वाक्य (पूर्णविरामले टुङ्गिएको टिप्पणी) भए उद्धरणमा नराख्ने
+    if m["subtitle"] and not m["subtitle"].rstrip().endswith((".", "।")):
+        t += f": {m['subtitle']}"
     s = escape(inv) + escape(f" ({m['year']}). " if m["year"] else " (n.d.). ")
     s += Markup("<i>") + escape(t) + Markup("</i>")
     if m["edition"]:
-        s += escape(f" ({m['edition']})")
-    if m["title_en"]:
+        ed = m["edition"].translate(EN_DIGITS).strip()
+        if en and ed.isdigit():
+            n = int(ed)
+            suf = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+            ed = f"{n}{suf} ed."
+        s += escape(f" ({ed if en else m['edition']})")
+    if m["title_en"] and not en:
         s += escape(f" [{m['title_en']}]")
     s += escape(". ")
     if m["publisher"]:
