@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ne">
+<html lang="$lang$">
 <head>
 <meta charset="utf-8">
 <title>$title$</title>
@@ -10,7 +10,7 @@ $if(keywords)$<meta name="keywords" content="$for(keywords)$$keywords$$sep$, $en
 <body>
 $if(lib-cover)$<div class="cover"><img src="$lib-cover$" alt=""></div>$endif$
 $if(toc)$
-<nav id="TOC"><h2>विषयसूची</h2>
+<nav id="TOC"><h2>$toc-title$</h2>
 $table-of-contents$
 </nav>
 $endif$
