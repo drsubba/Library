@@ -42,7 +42,7 @@ FONTS = ASSETS / "fonts"
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 MANIFEST = ROOT / ".build" / "manifest.json"
 
-BUILD_VERSION = "2"           # यो बदले सबै EPUB/PDF/आवरण फेरि बन्छन्
+BUILD_VERSION = "3"           # यो बदले सबै EPUB/PDF/आवरण फेरि बन्छन्
 SLUG_RE = re.compile(r"^[A-Za-z0-9._-]+$")       # reader.html ले स्वीकार्ने नाम
 CAT_RE = re.compile(r"^[a-z-]+$")
 SRC_EXT = (".docx", ".odt", ".md")
@@ -435,6 +435,54 @@ def detect_lang(text):
     return None
 
 
+TOC_TITLES = {"contents", "table of contents", "विषयसूची", "विषय सूची", "विषय-सूची"}
+TOC_PAGE_NO = re.compile(r"(\s+|\.{2,}\s*)([0-9]{1,4}|[ivxlcdm]{1,7}|[०-९]{1,4})\s*$", re.I)
+
+
+def strip_static_toc(root):
+    """Word मा हातले बनाएको विषयसूची ("Contents" र त्यसपछि लिङ्क भएका हरफ) मा
+    छापिएका पृष्ठ नम्बर EPUB/PDF मा मिल्दैनन् — लिङ्क राखेर नम्बर मात्र हटाउने।"""
+    ps = list(root.iter(XH + "p"))
+    dirty = False
+
+    def last_text(el):
+        for c in reversed(el):
+            if c.tail and c.tail.strip():
+                return c, "tail"
+            r = last_text(c)
+            if r:
+                return r
+        if el.text and el.text.strip():
+            return el, "text"
+        return None
+
+    for i, p in enumerate(ps):
+        if re.sub(r"\s+", " ", "".join(p.itertext())).strip().lower().rstrip(":") not in TOC_TITLES or p.find(".//" + XH + "a") is not None:
+            continue
+        entries = []
+        for q in ps[i + 1:]:
+            links = q.findall(".//" + XH + "a")
+            t = "".join(q.itertext()).strip()
+            if len(links) != 1 or "".join(links[0].itertext()).strip() != t or \
+                    re.match(r"[a-z]+:", links[0].get("href") or "", re.I):
+                break
+            entries.append(links[0])
+        numbered = [a for a in entries if TOC_PAGE_NO.search("".join(a.itertext()))]
+        if len(entries) < 3 or len(numbered) < 0.8 * len(entries):
+            continue
+        for a in numbered:
+            r = last_text(a)
+            if not r:
+                continue
+            el, which = r
+            old = getattr(el, which)
+            new = TOC_PAGE_NO.sub("", old.rstrip()) if TOC_PAGE_NO.search(old) else old
+            if new != old:
+                setattr(el, which, new)
+                dirty = True
+    return dirty
+
+
 def fix_epub_a11y(path, lang_tag, alt_map=None):
     """EPUB लाई DAISY Ace जाँचमा पास हुने बनाउने। केही परिवर्तन नचाहिए फाइल छुँदैन।
     फर्काउँछ: alt-text नभएका चित्रको सङ्ख्या (लेखकलाई जानकारी दिन)।"""
@@ -622,6 +670,8 @@ def fix_epub_a11y(path, lang_tag, alt_map=None):
             el.set("role", role)
             dirty = True
         # विषयसूची: पाठ नभएका प्रविष्टि हटाउने (Ace: link-name) — भित्रका उप-प्रविष्टि माथि सार्ने
+        if not is_nav:
+            dirty |= strip_static_toc(root)
         if is_nav:
             for a in list(root.iter(XH + "a")):
                 for sp in [c for c in a.iter(XH + "span") if not "".join(c.itertext()).strip() and len(c) == 0]:
@@ -893,14 +943,18 @@ def make_pdf(epub, out, m, cover_file):
     from weasyprint import HTML  # ढिलो लोड — PDF नबनाउँदा चाहिँदैन
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
-        shutil.copy(ASSETS / "pdf.css", td / "pdf.css")
+        css = (ASSETS / "pdf.css").read_text(encoding="utf-8")
+        if not m["lang_tag"].lower().startswith("ne"):
+            css = css.replace("devanagari", "decimal")   # अङ्ग्रेजी पुस्तकमा पृष्ठ नम्बर 1, 2, 3
+        (td / "pdf.css").write_text(css, encoding="utf-8")
         shutil.copytree(FONTS, td / "fonts")
         cmd = ["pandoc", epub, "-f", "epub", "-t", "html5", "-s", "--template", TEMPLATES / "pdf.html",
                "--lua-filter", Path(__file__).resolve().parent / "heading-ids.lua",
                "--toc", "--toc-depth=2", "--extract-media", td / "media", "--reference-location=section",
                "-o", td / "book.html",
                "-M", f"title={m['title']}", "-M", f"author={m['author']}", "-M", f"lang={m['lang_tag']}",
-               "-M", f"rights={m['license']}", "-M", f"lib-url={m['page_abs']}"]
+               "-M", f"rights={m['license']}", "-M", f"lib-url={m['page_abs']}",
+               "-M", "toc-title=" + ("विषयसूची" if m["lang_tag"].lower().startswith("ne") else "Contents")]
         for k, v in (("subtitle", m["subtitle"]), ("publisher", m["publisher"]), ("lib-year", m["year"]),
                      ("lib-edition", m["edition"]), ("lib-isbn", m["isbn"]), ("lib-title-en", m["title_en"])):
             if v:
@@ -934,6 +988,9 @@ def clean_pdf_html(page, cover_name):
                      "", body[:j], count=1)
         body = pre + body[j:]
     body = re.sub(r"<nav\b[^>]*\bhidden\b[^>]*>.*?</nav>", "", body, flags=re.S)
+    # पुस्तकभित्रकै (Word मा बनाएको) विषयसूची — PDF को आफ्नै विषयसूची पहिले नै छ, दोहोर्याउँदैन
+    body = re.sub(r"<p>\s*(?:<strong>)?\s*(?:Contents|Table of Contents|विषयसूची|विषय सूची)\s*(?:</strong>)?\s*</p>\s*"
+                  r"(?:</?blockquote>\s*|<p>\s*<a\s+href=\"#[^\"]*\">(?:(?!</p>).)*?</a>\s*</p>\s*){3,}", "", body, flags=re.S | re.I)
     # EPUB का अलग फाइल (शीर्षक पृष्ठ, प्रतिलिपि अधिकार…) नयाँ पृष्ठबाट — तर खाली भाग वा
     # अध्याय-शीर्षक (h1) बाट सुरु हुने भागमा थप पृष्ठ नतोड्ने (खाली पृष्ठ नबनोस्)
     marker = re.compile(r'<p>\s*<span id="([^"]+)"></span>\s*</p>')
