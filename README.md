@@ -12,6 +12,10 @@
 - **ओऽऽऽ रिल्लो... तुङदुङ्गेको सृष्टियात्रा** (O Rillo Tungdunge's Genesis)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [ℹ Details](https://drsubba.github.io/Library/book/o-rillo-tungdunge-s-genesis/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.pdf)
 
+### Anthropology & History (मानवशास्त्र र इतिहास)
+- **किरात लिम्बू संस्कृति: मानवशास्त्रीय विवेचना** (Kirat Limbu Sanskriti)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/kirat-limbu-sanskriti-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-limbu-sanskriti-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-sanskriti-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-sanskriti-2026-v2.pdf)
+
 ### Public Health (जनस्वास्थ्य)
 - **जनस्वास्थ्यका सवालहरू** (Issues in Public Health)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/janaswasthyaka-sawalharu.epub) · [ℹ Details](https://drsubba.github.io/Library/book/janaswasthyaka-sawalharu/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/janaswasthyaka-sawalharu.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/janaswasthyaka-sawalharu.pdf)
