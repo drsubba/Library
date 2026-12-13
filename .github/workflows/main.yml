@@ -26,6 +26,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # पछिल्लो main (अघिल्लो build को नतिजासहित) — सँगै अपलोड गर्दा टकराव नहोस्
 
       - uses: actions/setup-python@v5
         with:
