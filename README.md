@@ -13,6 +13,8 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [ℹ Details](https://drsubba.github.io/Library/book/o-rillo-tungdunge-s-genesis/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.pdf)
 
 ### Anthropology & History (मानवशास्त्र र इतिहास)
+- **Kirat Limbu Culture**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/kirat-limbu-culture-2026-v3.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-limbu-culture-2026-v3/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-culture-2026-v3.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-culture-2026-v3.pdf)
 - **किरात लिम्बू संस्कृति: मानवशास्त्रीय विवेचना** (Kirat Limbu Sanskriti)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/kirat-limbu-sanskriti-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-limbu-sanskriti-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-sanskriti-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-sanskriti-2026-v2.pdf)
 
