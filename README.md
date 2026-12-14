@@ -15,6 +15,8 @@
 ### Anthropology & History (मानवशास्त्र र इतिहास)
 - **Kirat Limbu Culture**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/kirat-limbu-culture-2026-v3.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-limbu-culture-2026-v3/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-culture-2026-v3.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-culture-2026-v3.pdf)
+- **The Genealogy of Phyang Samba**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/genealogy-of-Phyang-Samba-2024-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/genealogy-of-Phyang-Samba-2024-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/genealogy-of-Phyang-Samba-2024-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/genealogy-of-Phyang-Samba-2024-oa-2026-v2.pdf)
 - **किरात लिम्बू संस्कृति: मानवशास्त्रीय विवेचना** (Kirat Limbu Sanskriti)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/kirat-limbu-sanskriti-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-limbu-sanskriti-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-sanskriti-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-sanskriti-2026-v2.pdf)
 - **फयङ साँबा वंशावली २०८१** (Phyand Samba Vamsawali)  
