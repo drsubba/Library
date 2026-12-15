@@ -13,6 +13,8 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [ℹ Details](https://drsubba.github.io/Library/book/o-rillo-tungdunge-s-genesis/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.pdf)
 
 ### Mundhum & Culture (मुन्धुम र संस्कृति)
+- **Kirat Mundhum**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/kirat-mundhum-indigenous-2025.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-mundhum-indigenous-2025/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-indigenous-2025.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-indigenous-2025.pdf)
 - **किरात मुन्धुम** (Kirat Mundhum)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/kirat-mundhum-adivasi-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-mundhum-adivasi-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-adivasi-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-adivasi-2026.pdf)
 
