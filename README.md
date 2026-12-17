@@ -9,6 +9,8 @@
 ### Literature & Psychology (साहित्य र मनोविज्ञान)
 - **Life in My Dictionary**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/life-in-my-dictionary-a4e.epub) · [ℹ Details](https://drsubba.github.io/Library/book/life-in-my-dictionary-a4e/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/life-in-my-dictionary-a4e.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/life-in-my-dictionary-a4e.pdf)
+- **Self-Reflection at the Moment**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/self-reflection-at-the-moment-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/self-reflection-at-the-moment-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/self-reflection-at-the-moment-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/self-reflection-at-the-moment-oa-2026.pdf)
 - **ओऽऽऽ रिल्लो... तुङदुङ्गेको सृष्टियात्रा** (O Rillo Tungdunge's Genesis)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [ℹ Details](https://drsubba.github.io/Library/book/o-rillo-tungdunge-s-genesis/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.pdf)
 - **जोखनामा वर्तमान** (Jokhana)  
