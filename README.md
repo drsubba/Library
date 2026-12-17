@@ -11,6 +11,8 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/life-in-my-dictionary-a4e.epub) · [ℹ Details](https://drsubba.github.io/Library/book/life-in-my-dictionary-a4e/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/life-in-my-dictionary-a4e.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/life-in-my-dictionary-a4e.pdf)
 - **ओऽऽऽ रिल्लो... तुङदुङ्गेको सृष्टियात्रा** (O Rillo Tungdunge's Genesis)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [ℹ Details](https://drsubba.github.io/Library/book/o-rillo-tungdunge-s-genesis/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.pdf)
+- **जोखनामा वर्तमान** (Jokhana)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/jokhanama-vartaman-oa-2083.epub) · [ℹ Details](https://drsubba.github.io/Library/book/jokhanama-vartaman-oa-2083/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/jokhanama-vartaman-oa-2083.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/jokhanama-vartaman-oa-2083.pdf)
 
 ### Mundhum & Culture (मुन्धुम र संस्कृति)
 - **Kirat Mundhum**  
