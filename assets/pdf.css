@@ -13,6 +13,17 @@
 }
 @page cover { margin: 0; @top-center { content: none; } @bottom-center { content: none; } }
 @page front { @top-center { content: none; } @bottom-center { content: none; } }
+/* अग्रभाग (प्राक्कथन, पुस्तक परिचय…): i, ii, iii;  मूलपाठ: १ बाट फेरि सुरु */
+@page prelim1, prelim { @top-center { content: none; } @bottom-center { content: counter(page, lower-roman); font-family: "Noto Serif Latin"; font-size: 9pt; color: #444; } }
+@page :nth(1 of prelim1) { counter-reset: page 1; }
+@page :nth(1 of main1) { counter-reset: page 1; }
+section[data-pdfpart="front"], div[data-pdfpart="front"] { page: front; }
+section[data-pdfpart="prelim1"] { page: prelim1; }
+section[data-pdfpart="prelim"] { page: prelim; }
+section[data-pdfpart="main1"] { page: main1; }
+section[data-pdfpart="main"] { page: main; }
+section[data-pdfpart="front"] h1 { string-set: none; }
+div[data-pdfpart="front"] + section > h1:first-child { page-break-before: auto; }   /* विषयसूचीपछि खाली पृष्ठ नबनोस् */
 
 html { font-family: "Noto Serif Devanagari", "Noto Serif Latin", serif; font-size: 10.5pt; line-height: 1.65; color: #111; }
 body { margin: 0; }
@@ -38,6 +49,7 @@ nav#TOC ul ul { padding-left: 5mm; font-size: .95em; }
 nav#TOC li { margin: 1.2mm 0; }
 nav#TOC a { color: #111; text-decoration: none; }
 nav#TOC a::after { content: leader('.') target-counter(attr(href), page, devanagari); }
+nav#TOC a.roman::after { content: leader('.') target-counter(attr(href), page, lower-roman); }
 
 main h1 { string-set: chapter content(); page-break-before: always; font-size: 17pt; line-height: 1.35; text-align: center; margin: 8mm 0 8mm; }
 main > h1:first-child, main > .filebreak:first-child { page-break-before: auto; }
