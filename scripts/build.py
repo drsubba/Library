@@ -42,7 +42,7 @@ FONTS = ASSETS / "fonts"
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 MANIFEST = ROOT / ".build" / "manifest.json"
 
-BUILD_VERSION = "3"           # यो बदले सबै EPUB/PDF/आवरण फेरि बन्छन्
+BUILD_VERSION = "4"           # यो बदले सबै EPUB/PDF/आवरण फेरि बन्छन्
 SLUG_RE = re.compile(r"^[A-Za-z0-9._-]+$")       # reader.html ले स्वीकार्ने नाम
 CAT_RE = re.compile(r"^[a-z-]+$")
 SRC_EXT = (".docx", ".odt", ".md")
@@ -70,6 +70,9 @@ KEYS = {
     "आवरण": "cover", "cover": "cover",
     "pdf": "pdf",
     "ड्राफ्ट": "draft", "draft": "draft",
+    # PDF पृष्ठ नम्बर: अग्रभाग (i, ii…) मा पर्ने शीर्षकहरू, र मूलपाठ (१ बाट) सुरु हुने शीर्षक
+    "अग्रभाग": "prelim", "prelim": "prelim",
+    "मूलपाठ_सुरु": "main_start", "main_start": "main_start",
 }
 YES = {"हो", "छ", "हुन्छ", "yes", "true", "1", "on"}
 NO = {"होइन", "छैन", "हुँदैन", "no", "false", "0", "off"}
@@ -939,7 +942,7 @@ def optimize_epub_images(path):
     return before, after
 
 
-def make_pdf(epub, out, m, cover_file):
+def make_pdf(epub, out, m, cover_file, key=""):
     from weasyprint import HTML  # ढिलो लोड — PDF नबनाउँदा चाहिँदैन
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
@@ -967,9 +970,22 @@ def make_pdf(epub, out, m, cover_file):
         run(cmd, cwd=td)
         page = (td / "book.html").read_text(encoding="utf-8")
         page = clean_pdf_html(page, m.get("epub_cover_name"))
+        page, parts, titles = pdf_page_parts(page, m.get("prelim"), m.get("main_start"))
         (td / "book.html").write_text(page, encoding="utf-8")
-        HTML(filename=str(td / "book.html"), base_url=str(td)).write_pdf(
-            str(out), optimize_images=True, jpeg_quality=82, dpi=220)
+        doc = HTML(filename=str(td / "book.html"), base_url=str(td)).render()
+        if parts and parts.get("main"):
+            # मूलपाठको हेडर: बिजोर पृष्ठ (१, ३, ५…) मा पुस्तकको नाम, जोर पृष्ठ (२, ४…) मा लेखकको नाम
+            k = next((n for n, pg in enumerate(doc.pages) if parts["main"] in pg.anchors), 0)
+            first, second = ("right", "left") if k % 2 == 0 else ("left", "right")
+            q = lambda t: '"' + str(t).replace("\\", "").replace('"', "'") + '"'
+            extra = (f"\n@page main1:{first}, main:{first} {{ @top-center {{ content: {q(m['title'])}; }} }}"
+                     f"\n@page main1:{second}, main:{second} {{ @top-center {{ content: {q(m['author'])}; }} }}\n")
+            (td / "pdf.css").write_text(css + extra, encoding="utf-8")
+            doc = HTML(filename=str(td / "book.html"), base_url=str(td)).render()
+        doc.write_pdf(str(out), optimize_images=True, jpeg_quality=82, dpi=220)
+        if parts:
+            set_pdf_page_labels(out, doc, parts, m["lang_tag"].lower().startswith("ne"), bool(cover_file))
+        check_pdf(out, parts, titles, m, key or out.stem, bool(cover_file))
 
 
 def clean_pdf_html(page, cover_name):
@@ -1006,6 +1022,165 @@ def clean_pdf_html(page, cover_name):
         else:
             out.append(f'<div class="filebreak" id="{mid}"></div>' + seg)
     return head + "".join(out)
+
+
+# अग्रभाग (प्राक्कथन, भूमिका…) — PDF मा रोमन अङ्क (i, ii…) मा पृष्ठ नम्बर
+PRELIM_TITLES = {"प्राक्कथन", "भूमिका", "आमुख", "पुस्तक परिचय", "पुस्तक-परिचय", "लेखकीय", "मन्तव्य", "शुभकामना",
+                 "शुभकामना सन्देश", "आभार", "कृतज्ञता", "कृतज्ञता ज्ञापन", "समर्पण", "प्रकाशकीय", "दुई शब्द",
+                 "preface", "foreword", "book introduction", "about this book", "acknowledgements", "acknowledgments",
+                 "dedication", "publisher's note", "publisher’s note", "author's note", "author’s note",
+                 "पुस्तकको परिचय", "कृतज्ञताज्ञापन", "रचनागर्भ", "प्राक्कथन र रचनागर्भ", "authorial", "authorial note",
+                 "writer's note", "writer’s note", "introduction to the book", "the inspiration behind this book",
+                 "preface to the open-access edition", "note on this edition", "abstract", "summary", "abbreviations",
+                 "introduction to anthology of poems"}
+LEVEL1 = re.compile(r'<section\b[^>]*\bclass="level1\b[^"]*"[^>]*>')
+
+
+def _h1_text(seg):
+    h = re.search(r"<h1\b[^>]*>(.*?)</h1>", seg, flags=re.S)
+    if not h:
+        return "", ""
+    hid = re.search(r'\bid="([^"]+)"', h.group(0))
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h.group(1)))).strip()
+    return text, (hid.group(1) if hid else "")
+
+
+def pdf_page_parts(page, extra_prelim=None, main_start=""):
+    """पुस्तकलाई तीन भागमा छुट्याउने: अग्रपृष्ठ (नम्बर नहुने), अग्रभाग (i, ii…) र मूलपाठ (१ बाट)।
+    Word को आफ्नै विषयसूची (A4 का पृष्ठ नम्बरसहित) PDF बाट हटाउने — PDF को आफ्नै विषयसूची छ।
+    प्राक्कथन/भूमिका जस्ता शीर्षक नभएको पुस्तक जस्ताको तस्तै रहन्छ।"""
+    i, j = page.find("<main>"), page.rfind("</main>")
+    if i < 0 or j < 0:
+        return page, None, []
+    body = page[i:j]
+    starts = [mm.start() for mm in LEVEL1.finditer(body)]
+    if not starts:
+        return page, None, []
+    secs = []
+    for k, st in enumerate(starts):
+        end = starts[k + 1] if k + 1 < len(starts) else len(body)
+        end = body.rfind("</section>", st, end) + len("</section>") if body.rfind("</section>", st, end) > st else end
+        text, hid = _h1_text(body[st:end])
+        secs.append({"start": st, "end": end, "title": text, "id": hid})
+    norm = lambda t: unicodedata.normalize("NFC", t).lower().rstrip(":").strip()
+    pre_set = PRELIM_TITLES | {norm(t) for t in (extra_prelim or [])}
+    titles = [x["title"] for x in secs]
+    first_pre = next((k for k, x in enumerate(secs) if norm(x["title"]) in pre_set), None)
+    if first_pre is None:
+        return page, None, titles
+    # अग्रभाग अन्तिम चिनिएको अग्रभाग-शीर्षकसम्म (पहिलो १० भागभित्र) — बीचका अन्य भाग पनि अग्रभागमै
+    last_pre = max(k for k, x in enumerate(secs[:10]) if norm(x["title"]) in pre_set) if first_pre < 10 else first_pre
+    first_main = next((k for k in range(last_pre + 1, len(secs)) if norm(secs[k]["title"]) not in TOC_TITLES), None)
+    if main_start:   # विवरण फाइलमा 'मूलपाठ_सुरु:' लेखिएको भए त्यही
+        first_main = next((k for k in range(first_pre + 1, len(secs)) if norm(secs[k]["title"]) == norm(main_start)), first_main)
+    drop_ids, roman_ids, kinds = set(), set(), []
+    for k, x in enumerate(secs):
+        if norm(x["title"]) in TOC_TITLES:
+            kinds.append("drop")
+        elif k < first_pre:
+            kinds.append("front")
+        elif first_main is None or k < first_main:
+            kinds.append("prelim1" if k == first_pre else "prelim")
+        else:
+            kinds.append("main1" if k == first_main else "main")
+        if kinds[-1] in ("drop", "front") and x["id"]:
+            drop_ids.add(x["id"])
+        if kinds[-1].startswith("prelim") and x["id"]:
+            roman_ids.add(x["id"])
+    # पहिलो अध्यायअघिका खाली टुक्रा (EPUB का आवरण/शीर्षक-पृष्ठ चिह्न) पनि नम्बरबिनाको पृष्ठमा
+    out, pos = ['<div data-pdfpart="front">' + body[len("<main>"):starts[0]] + "</div>"], starts[0]
+    for x, kind in zip(secs, kinds):
+        out.append(body[pos:x["start"]])
+        seg = body[x["start"]:x["end"]]
+        if kind != "drop":
+            seg = re.sub(r"^<section\b", f'<section data-pdfpart="{kind}"', seg, count=1)
+            out.append(seg)
+        pos = x["end"]
+    out.append(body[pos:])
+    head = page[:i]
+    # PDF को विषयसूची: अग्रपृष्ठका प्रविष्टि हटाउने, अग्रभागका नम्बर रोमनमा
+    for hid in drop_ids:
+        head = re.sub(r'<li>\s*<a href="#' + re.escape(hid) + r'"[^>]*>.*?</a>\s*(?:<ul>.*?</ul>\s*)?</li>', "", head, flags=re.S)
+    for hid in roman_ids:
+        head = head.replace(f'<a href="#{hid}"', f'<a class="roman" href="#{hid}"')
+    parts = {"prelim": secs[first_pre]["id"], "main": secs[first_main]["id"] if first_main is not None else None,
+             "prelim_title": secs[first_pre]["title"], "main_title": secs[first_main]["title"] if first_main is not None else ""}
+    return head + "<main>" + "".join(out) + page[j:], parts, titles
+
+
+FRONT_HINT = re.compile(r"परिचय|भूमिका|प्राक्कथन|लेखकीय|आमुख|मन्तव्य|कृतज्ञता|आभार|preface|foreword|introduction|"
+                        r"note|acknowledg|abstract", re.I)
+
+
+def check_pdf(out, parts, titles, m, key, has_cover):
+    """बनेको PDF आफैँ जाँच्ने: खाली पृष्ठ, र पृष्ठ नम्बर (i बाट अग्रभाग, १ बाट मूलपाठ)।
+    गडबड भेटिए Actions को Summary मा '❌ सच्याउनुपर्ने कुरा' मा देखिन्छ।"""
+    try:
+        from pypdf import PdfReader
+        r = PdfReader(str(out))
+        labels = r.page_labels
+        blank = []
+        for n, pg in enumerate(r.pages):
+            if n == 0 and has_cover:
+                continue
+            text = (pg.extract_text() or "").strip()
+            res = pg.get("/Resources") or {}
+            xo = res.get("/XObject") if hasattr(res, "get") else None
+            has_img = bool(xo and len(xo.get_object()))
+            if not text and not has_img:
+                blank.append(labels[n] if n < len(labels) else str(n + 1))
+        if blank:
+            errors.append(f"books/{key}.pdf: {len(blank)} वटा खाली पृष्ठ ({', '.join(blank[:8])}) — Word फाइलमा "
+                          f"लगातारका Page Break वा खाली अनुच्छेद हटाउनुहोस्")
+        if parts:
+            want_main = "१" if m["lang_tag"].lower().startswith("ne") else "1"
+            have = {lab: n for n, lab in reversed(list(enumerate(labels)))}
+            if "i" not in have:
+                errors.append(f"books/{key}.pdf: अग्रभाग ('{parts['prelim_title']}') मा i बाट पृष्ठ नम्बर सुरु भएन")
+            if parts.get("main") and want_main not in have:
+                errors.append(f"books/{key}.pdf: मूलपाठ ('{parts['main_title']}') मा {want_main} बाट पृष्ठ नम्बर सुरु भएन")
+            elif parts.get("main"):
+                notes.append(f"books/{key}.pdf: पृष्ठ नम्बर — अग्रभाग '{parts['prelim_title']}' बाट i, "
+                             f"मूलपाठ '{parts['main_title']}' बाट {want_main}")
+        else:
+            hint = [t for t in titles[:8] if FRONT_HINT.search(t) and not re.search(r"लेखक\s*परिचय|about the author", t, re.I)]
+            if hint:
+                notes.append(f"books/{key}.pdf: अग्रभाग चिनिएन, त्यसैले पृष्ठ नम्बर आवरणदेखि लगातार छ। "
+                             f"'{hint[0]}' अग्रभाग हो भने विवरण (.yml) फाइलमा लेख्नुहोस्:  अग्रभाग: {', '.join(hint)}")
+    except Exception as e:
+        notes.append(f"books/{key}.pdf: PDF जाँच गर्न सकिएन ({e})")
+
+
+def set_pdf_page_labels(out, doc, parts, nepali, has_cover):
+    """PDF पढ्ने एपको पृष्ठ-बाकसमा पनि छापिएकै नम्बर देखाउने (/PageLabels)।"""
+    try:
+        from pypdf import PdfReader, PdfWriter
+        where = {}
+        for n, pg in enumerate(doc.pages):
+            for a in pg.anchors:
+                where.setdefault(a, n)
+        pre = where.get(parts["prelim"])
+        main_ = where.get(parts["main"]) if parts.get("main") else None
+        if pre is None:
+            return
+        w = PdfWriter(clone_from=str(out))
+        last = len(w.pages) - 1
+        nums = str.maketrans("0123456789", "०१२३४५६७८९")
+        for n in range(pre):
+            if n == 0 and has_cover:
+                w.set_page_label(0, 0, prefix="आवरण" if nepali else "Cover")
+            else:
+                w.set_page_label(n, n, prefix=("अग्रपृष्ठ " if nepali else "Front ") + (str(n + 1).translate(nums) if nepali else str(n + 1)))
+        w.set_page_label(pre, (main_ - 1) if main_ else last, style="/r", start=1)
+        if main_ is not None:
+            if nepali:
+                for n in range(main_, last + 1):
+                    w.set_page_label(n, n, prefix=str(n - main_ + 1).translate(nums))
+            else:
+                w.set_page_label(main_, last, style="/D", start=1)
+        w.write(str(out))
+    except Exception as e:   # लेबल नलागे पनि PDF ठीकै रहन्छ
+        print(f"  पृष्ठ लेबल राख्न सकिएन: {e}", flush=True)
 
 
 def page_count(pdf):
@@ -1271,14 +1446,14 @@ def build_book(cat, folder, stem, files, site, manifest, new_manifest, env, host
     epub_hash = sha(epub)
     pdf_key = sha(BUILD_VERSION, epub_hash, ASSETS / "pdf.css", TEMPLATES / "pdf.html", cover_for_book or "",
                   m["title"], m["subtitle"], m["title_en"], m["author"], m["publisher"], m["year"], m["edition"],
-                  m["isbn"], m["license"], m["page_abs"], m["doi"])
+                  m["isbn"], m["license"], m["page_abs"], m["doi"], ",".join(m["prelim"]), m["main_start"])
     pdf_is_ours = pdf.exists() and rec_old.get("pdf") == sha(pdf)
     if pdf.exists() and not pdf_is_ours:
         rec["pdf_user"] = True               # आफैँले राखेको PDF — नछुने
     elif want_pdf:
         if not pdf.exists() or rec_old.get("pdf_from") != pdf_key:
             print(f"  PDF बनाउँदै:  books/{key}.pdf", flush=True)
-            make_pdf(epub, pdf, m, cover_for_book)
+            make_pdf(epub, pdf, m, cover_for_book, key)
             notes.append(f"PDF बन्यो: books/{key}.pdf")
         rec["pdf_from"] = pdf_key
         rec["pdf"] = sha(pdf)
@@ -1371,6 +1546,8 @@ def merge_meta(cat, stem, y, einfo, site):
         "keywords": clean(y.get("keywords")), "about": about_one, "about_full": about_full,
         "license": clean(y.get("license")) or site["license"], "order": order,
         "draft": as_bool(y.get("draft"), False), "toc": [], "toc_from_epub": False,
+        "prelim": [t.strip() for t in re.split(r"[,،;\n]", clean(y.get("prelim"))) if t.strip()],
+        "main_start": clean(y.get("main_start")),
         "page_abs": f"{site['url']}book/{stem}/",
     }
     m["desc"] = (about_one[:155] + "…") if len(about_one) > 160 else (about_one or f"A book by {author} — {cat['en'] or cat['name']}")
