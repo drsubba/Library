@@ -7,6 +7,8 @@
 ## Books
 
 ### Literature & Psychology (साहित्य र मनोविज्ञान)
+- **Both Sides of Coins**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/both-sides-of-coins-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/both-sides-of-coins-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/both-sides-of-coins-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/both-sides-of-coins-oa-2026.pdf)
 - **Life in My Dictionary**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/life-in-my-dictionary-a4e.epub) · [ℹ Details](https://drsubba.github.io/Library/book/life-in-my-dictionary-a4e/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/life-in-my-dictionary-a4e.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/life-in-my-dictionary-a4e.pdf)
 - **Self-Reflection at the Moment**  
