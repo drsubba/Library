@@ -988,6 +988,42 @@ def make_pdf(epub, out, m, cover_file, key=""):
         check_pdf(out, parts, titles, m, key or out.stem, bool(cover_file))
 
 
+def make_pdf_from_source(src, out, cover_file=None):
+    """ODT/Word फाइलबाटै A4 PDF (EPUB सँग सम्बन्ध छैन): LibreOffice ले फाइलकै पृष्ठ आकार, किनारा, फन्ट,
+    हेडर, पृष्ठ नम्बर र पृष्ठ ब्रेक राख्छ। आवरण चित्र भए पहिलो पृष्ठमा पूरा A4 मा राखिन्छ।"""
+    soffice = shutil.which("soffice") or shutil.which("libreoffice")
+    if not soffice:
+        raise RuntimeError("LibreOffice (soffice) भेटिएन — workflow मा libreoffice-writer राख्नुहोस्")
+    opts = ('pdf:writer_pdf_Export:{"ExportBookmarks":{"type":"boolean","value":"true"},'
+            '"ExportEmptyPages":{"type":"boolean","value":"false"},'
+            '"EmbedStandardFonts":{"type":"boolean","value":"true"}}')
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        tmp_src = td / ("book" + src.suffix.lower())
+        shutil.copy(src, tmp_src)
+        run([soffice, f"-env:UserInstallation=file://{td}/lo-profile", "--headless", "--norestore",
+             "--convert-to", opts, "--outdir", td, tmp_src])
+        made = td / "book.pdf"
+        if not made.exists():
+            raise RuntimeError("LibreOffice ले PDF बनाएन")
+        if cover_file and Path(cover_file).exists():
+            from pypdf import PdfReader, PdfWriter
+            img = Image.open(cover_file).convert("RGB")
+            a4 = (2480, 3508)                       # A4, 300 dpi
+            scale = min(a4[0] / img.width, a4[1] / img.height)
+            img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
+            page = Image.new("RGB", a4, "white")
+            page.paste(img, ((a4[0] - img.width) // 2, (a4[1] - img.height) // 2))
+            page.save(td / "cover.pdf", "PDF", resolution=300, quality=88)
+            w = PdfWriter()
+            w.append(str(td / "cover.pdf"))
+            w.append(str(made))
+            with open(out, "wb") as fh:
+                w.write(fh)
+        else:
+            shutil.copy(made, out)
+
+
 def clean_pdf_html(page, cover_name):
     """EPUB भित्रको आवरण पृष्ठ PDF मा नदोहोरिने, र हरेक EPUB फाइल नयाँ पृष्ठबाट सुरु हुने बनाउने।"""
     i = page.find("<main>")
@@ -1447,13 +1483,21 @@ def build_book(cat, folder, stem, files, site, manifest, new_manifest, env, host
     pdf_key = sha(BUILD_VERSION, epub_hash, ASSETS / "pdf.css", TEMPLATES / "pdf.html", cover_for_book or "",
                   m["title"], m["subtitle"], m["title_en"], m["author"], m["publisher"], m["year"], m["edition"],
                   m["isbn"], m["license"], m["page_abs"], m["doi"], ",".join(m["prelim"]), m["main_start"])
+    # ODT/Word भएको पुस्तकको PDF सधैँ त्यही फाइलबाट A4 मा (EPUB बाट होइन)
+    from_source = (src is not None and src.suffix.lower() in (".odt", ".docx")
+                   and bool(shutil.which("soffice") or shutil.which("libreoffice")))
+    if from_source:
+        pdf_key = sha(BUILD_VERSION, "a4-source", src, cover_for_book or "")
     pdf_is_ours = pdf.exists() and rec_old.get("pdf") == sha(pdf)
     if pdf.exists() and not pdf_is_ours:
         rec["pdf_user"] = True               # आफैँले राखेको PDF — नछुने
     elif want_pdf:
         if not pdf.exists() or rec_old.get("pdf_from") != pdf_key:
-            print(f"  PDF बनाउँदै:  books/{key}.pdf", flush=True)
-            make_pdf(epub, pdf, m, cover_for_book, key)
+            print(f"  PDF बनाउँदै:  books/{key}.pdf" + ("  (ODT/Word बाट A4)" if from_source else ""), flush=True)
+            if from_source:
+                make_pdf_from_source(src, pdf, cover_for_book)
+            else:
+                make_pdf(epub, pdf, m, cover_for_book, key)
             notes.append(f"PDF बन्यो: books/{key}.pdf")
         rec["pdf_from"] = pdf_key
         rec["pdf"] = sha(pdf)
