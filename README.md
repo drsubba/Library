@@ -27,6 +27,8 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/sikkaka-dubai-pata-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/sikkaka-dubai-pata-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/sikkaka-dubai-pata-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/sikkaka-dubai-pata-oa-2026.pdf)
 
 ### Mundhum & Culture (मुन्धुम र संस्कृति)
+- **An Investigation of Tungdunge Mundhum, A Kirat Mythology**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/investigation-of-Tungdunge-Mundhum-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/investigation-of-Tungdunge-Mundhum-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/investigation-of-Tungdunge-Mundhum-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/investigation-of-Tungdunge-Mundhum-oa-2026.pdf)
 - **Kirat Mundhum**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/kirat-mundhum-indigenous-2025.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-mundhum-indigenous-2025/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-indigenous-2025.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-indigenous-2025.pdf)
 - **किरात मुन्धुम** (Kirat Mundhum)  
