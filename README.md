@@ -31,6 +31,8 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/kirat-mundhum-indigenous-2025.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-mundhum-indigenous-2025/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-indigenous-2025.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-indigenous-2025.pdf)
 - **किरात मुन्धुम** (Kirat Mundhum)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/kirat-mundhum-adivasi-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-mundhum-adivasi-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-adivasi-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-adivasi-2026.pdf)
+- **तुङदुङ्‍गे मुन्धुम – किरात आख्यान** (Tungdunge Mundhum)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/tungdunge-mundhum-adhyayan-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/tungdunge-mundhum-adhyayan-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/tungdunge-mundhum-adhyayan-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/tungdunge-mundhum-adhyayan-oa-v2.pdf)
 
 ### Anthropology & History (मानवशास्त्र र इतिहास)
 - **Kirat Limbu Culture**  
