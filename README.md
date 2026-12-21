@@ -2,6 +2,8 @@
 
 📚 Read all books here → https://drsubba.github.io/Library/
 
+📤 **[Add or update a book (पुस्तक थप्नुहोस्)](https://drsubba.github.io/Library/upload.html)**
+
 > How to add books (in Nepali): [GUIDE.md](GUIDE.md). This README is generated automatically.
 
 ## Books
