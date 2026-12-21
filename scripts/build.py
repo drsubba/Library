@@ -1663,6 +1663,7 @@ def jsonld(m, site):
 def write_readme(site, cats):
     L = [f"# {site['title']} | {site['title_en']}", "",
          f"📚 Read all books here → {site['url']}", "",
+         f"📤 **[Add or update a book (पुस्तक थप्नुहोस्)]({site['url'].rstrip('/')}/upload.html)**", "",
          "> How to add books (in Nepali): [GUIDE.md](GUIDE.md). This README is generated automatically.", "",
          "## Books", ""]
     for c in cats:
