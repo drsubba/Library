@@ -1,6 +1,6 @@
 {
  "_site": {
-  "og": "12dfe439f8608ba63147"
+  "og": "3603a679f9e1cbca6761"
  },
  "anthropology-history/genealogy-of-Phyang-Samba-2024-oa-2026-v2": {
   "cover": "3b974da72d863805f894",
@@ -188,5 +188,12 @@
   "pages": 104,
   "pdf": "b3167294c3b3a43c59ab",
   "pdf_from": "9d374b628b271ac0905e"
+ },
+ "public-health/towards-immune-health-2024-oa-2026-v2": {
+  "cover": "44daffc668fd334f4e30",
+  "epub_from": "b896ab17ef2314d02bba",
+  "pages": 60,
+  "pdf": "55f915cec037c38c24cb",
+  "pdf_from": "690c74ef60e60c3bf464"
  }
 }
