@@ -29,6 +29,8 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/manko-majheri-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/manko-majheri-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/manko-majheri-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/manko-majheri-oa-2026-v2.pdf)
 - **सिक्काका दुवै पाटा** (Sikkaka Dubai Pata)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/sikkaka-dubai-pata-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/sikkaka-dubai-pata-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/sikkaka-dubai-pata-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/sikkaka-dubai-pata-oa-2026.pdf)
+- **salute to the martyrs 2026 oa v2**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/salute-to-the-martyrs-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/salute-to-the-martyrs-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/salute-to-the-martyrs-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/salute-to-the-martyrs-2026-oa-v2.pdf)
 
 ### Mundhum & Culture (मुन्धुम र संस्कृति)
 - **An Investigation of Tungdunge Mundhum, A Kirat Mythology**  
