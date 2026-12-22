@@ -15,6 +15,8 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/both-sides-of-coins-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/both-sides-of-coins-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/both-sides-of-coins-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/both-sides-of-coins-oa-2026.pdf)
 - **Life in My Dictionary**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/life-in-my-dictionary-a4e.epub) · [ℹ Details](https://drsubba.github.io/Library/book/life-in-my-dictionary-a4e/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/life-in-my-dictionary-a4e.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/life-in-my-dictionary-a4e.pdf)
+- **Salute to the Martyrs**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/salute-to-the-martyrs-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/salute-to-the-martyrs-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/salute-to-the-martyrs-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/salute-to-the-martyrs-2026-oa-v2.pdf)
 - **Self-Reflection at the Moment**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/self-reflection-at-the-moment-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/self-reflection-at-the-moment-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/self-reflection-at-the-moment-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/self-reflection-at-the-moment-oa-2026.pdf)
 - **The Mind Canvas**  
@@ -29,8 +31,6 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/manko-majheri-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/manko-majheri-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/manko-majheri-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/manko-majheri-oa-2026-v2.pdf)
 - **सिक्काका दुवै पाटा** (Sikkaka Dubai Pata)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/sikkaka-dubai-pata-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/sikkaka-dubai-pata-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/sikkaka-dubai-pata-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/sikkaka-dubai-pata-oa-2026.pdf)
-- **salute to the martyrs 2026 oa v2**  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/salute-to-the-martyrs-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/salute-to-the-martyrs-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/salute-to-the-martyrs-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/salute-to-the-martyrs-2026-oa-v2.pdf)
 
 ### Mundhum & Culture (मुन्धुम र संस्कृति)
 - **An Investigation of Tungdunge Mundhum, A Kirat Mythology**  
