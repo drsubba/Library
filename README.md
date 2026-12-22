@@ -9,6 +9,8 @@
 ## Books
 
 ### Literature & Psychology (साहित्य र मनोविज्ञान)
+- **सहिदलाई सलाम** (Sahidlai Salam)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/sahidlai-salam-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/sahidlai-salam-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/sahidlai-salam-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/sahidlai-salam-2026-oa-v2.pdf)
 - **Both Sides of Coins**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/both-sides-of-coins-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/both-sides-of-coins-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/both-sides-of-coins-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/both-sides-of-coins-oa-2026.pdf)
 - **Life in My Dictionary**  
