@@ -41,7 +41,7 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/kirat-mundhum-adivasi-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-mundhum-adivasi-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-adivasi-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-adivasi-2026.pdf)
 - **तुङदुङ्‍गे मुन्धुम – किरात आख्यान** (Tungdunge Mundhum)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/tungdunge-mundhum-adhyayan-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/tungdunge-mundhum-adhyayan-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/tungdunge-mundhum-adhyayan-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/tungdunge-mundhum-adhyayan-oa-v2.pdf)
-- **shiva sima bhanda para oa 2026 v2**  
+- **शिव सीमाभन्दा पर: प्रोटो-शैववादको विश्वव्यापी यात्रा** (Shiva Sima Bhanda Para)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/shiva-sima-bhanda-para-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/shiva-sima-bhanda-para-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/shiva-sima-bhanda-para-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/shiva-sima-bhanda-para-oa-2026-v2.pdf)
 
 ### Anthropology & History (मानवशास्त्र र इतिहास)
