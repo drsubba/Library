@@ -988,6 +988,69 @@ def make_pdf(epub, out, m, cover_file, key=""):
         check_pdf(out, parts, titles, m, key or out.stem, bool(cover_file))
 
 
+def _latin_font(name):
+    """देवनागरी फन्टको नामबाट अङ्ग्रेजी अक्षर भएको जोडी फन्ट (Noto Sans Devanagari → Noto Sans)।"""
+    return "Noto Serif" if "serif" in name.lower() else "Noto Sans"
+
+
+def fix_latin_fonts(path):
+    """LibreOffice/Word मा सबै पाठ छानेर देवनागरी फन्ट लगाउँदा अङ्ग्रेजी अक्षरमा पनि त्यही फन्ट बस्छ।
+    सर्भरको Noto … Devanagari मा A–Z हुँदैन, त्यसैले PDF मा कोठा (□) देखिन्छन्। यहाँ अङ्ग्रेजी अक्षरको फन्ट
+    मात्र Noto Sans / Noto Serif मा फेरिन्छ; देवनागरी फन्ट र मूल फाइल जस्ताको तस्तै रहन्छन्।"""
+    ext = path.suffix.lower()
+    parts = {".odt": ("content.xml", "styles.xml"),
+             ".docx": ("word/document.xml", "word/styles.xml")}.get(ext)
+    if not parts:
+        return 0
+    changed = 0
+    tmp = path.with_name("fixed" + ext)
+    with zipfile.ZipFile(path) as z, zipfile.ZipFile(tmp, "w") as o:
+        for i in z.infolist():
+            data = z.read(i.filename)
+            is_part = i.filename in parts or (ext == ".docx" and re.match(
+                r"word/(header|footer|footnotes|endnotes)\d*\.xml$", i.filename))
+            if is_part:
+                x = data.decode("utf-8")
+                if ext == ".odt":
+                    # फन्टको भित्री नाम → असली नाम
+                    fam = {}
+                    for tag in re.findall(r"<style:font-face\b[^>]*>", x):
+                        n = re.search(r'style:name="([^"]*)"', tag)
+                        f = re.search(r'svg:font-family="([^"]*)"', tag)
+                        if n and f:
+                            fam[n.group(1)] = html.unescape(f.group(1)).strip("'\" ")
+                    used = set()
+
+                    def sub(m):
+                        real = fam.get(m.group(2), m.group(2))
+                        if "devanagari" not in real.lower():
+                            return m.group(0)
+                        used.add(_latin_font(real))
+                        return f'{m.group(1)}"LibLatin {_latin_font(real)}"'
+                    x, n1 = re.subn(r'(style:font-name(?:-asian)?=)"([^"]*)"', sub, x)
+                    # फाइलभित्र राखिएको Noto फन्ट र सर्भरको उही नामको फन्ट जुध्दा पनि कोठा (□) देखिन्छ;
+                    # यी फन्ट सर्भरमै छन्, त्यसैले PDF बनाउने प्रतिलिपिबाट भित्री फन्ट झिक्ने
+                    y = re.sub(r'(<style:font-face\b[^>]*svg:font-family="(?:&apos;)?Noto S(?:ans|erif)(?: Devanagari)?'
+                               r'(?:&apos;)?"[^>]*>)\s*<svg:font-face-src>.*?</svg:font-face-src>', r"\1", x, flags=re.S)
+                    if y != x:
+                        x, changed = y, changed + 1
+                    if used:
+                        faces = "".join(f'<style:font-face style:name="LibLatin {u}" svg:font-family="&apos;{u}&apos;"/>'
+                                        for u in sorted(used))
+                        x = x.replace("</office:font-face-decls>", faces + "</office:font-face-decls>", 1)
+                        changed += 1
+                else:
+                    y = re.sub(r'(w:(?:ascii|hAnsi)=)"([^"]*[Dd]evanagari[^"]*)"',
+                               lambda m: f'{m.group(1)}"{_latin_font(m.group(2))}"', x)
+                    changed += y != x
+                    x = y
+                data = x.encode("utf-8")
+            o.writestr(i.filename, data,
+                       compress_type=zipfile.ZIP_STORED if i.filename == "mimetype" else zipfile.ZIP_DEFLATED)
+    tmp.replace(path)
+    return changed
+
+
 def make_pdf_from_source(src, out, cover_file=None):
     """ODT/Word फाइलबाटै A4 PDF (EPUB सँग सम्बन्ध छैन): LibreOffice ले फाइलकै पृष्ठ आकार, किनारा, फन्ट,
     हेडर, पृष्ठ नम्बर र पृष्ठ ब्रेक राख्छ। आवरण चित्र भए पहिलो पृष्ठमा पूरा A4 मा राखिन्छ।"""
@@ -1001,8 +1064,22 @@ def make_pdf_from_source(src, out, cover_file=None):
         td = Path(td)
         tmp_src = td / ("book" + src.suffix.lower())
         shutil.copy(src, tmp_src)
+        if fix_latin_fonts(tmp_src):
+            print("  फन्ट मिलाइयो (अङ्ग्रेजी अक्षर र भित्री Noto फन्ट)", flush=True)
+        # Library कै पूरा फन्ट (assets/fonts/pdf) प्रयोग गर्ने; सर्भरका पुराना उही नामका फन्ट नछुने
+        env = dict(os.environ)
+        pdf_fonts = FONTS / "pdf"
+        if pdf_fonts.is_dir():
+            reject = "".join(f"<glob>/usr/share/fonts/*/{n}*</glob>" for n in
+                             ("NotoSans-", "NotoSerif-", "NotoSansDevanagari", "NotoSerifDevanagari"))
+            (td / "fonts.conf").write_text(
+                '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig>'
+                '<include ignore_missing="yes">/etc/fonts/fonts.conf</include>'
+                f"<dir>{pdf_fonts}</dir><cachedir>{td}/fc-cache</cachedir>"
+                f"<selectfont><rejectfont>{reject}</rejectfont></selectfont></fontconfig>", encoding="utf-8")
+            env["FONTCONFIG_FILE"] = str(td / "fonts.conf")
         run([soffice, f"-env:UserInstallation=file://{td}/lo-profile", "--headless", "--norestore",
-             "--convert-to", opts, "--outdir", td, tmp_src])
+             "--convert-to", opts, "--outdir", td, tmp_src], env=env)
         made = td / "book.pdf"
         if not made.exists():
             raise RuntimeError("LibreOffice ले PDF बनाएन")
@@ -1487,7 +1564,7 @@ def build_book(cat, folder, stem, files, site, manifest, new_manifest, env, host
     from_source = (src is not None and src.suffix.lower() in (".odt", ".docx")
                    and bool(shutil.which("soffice") or shutil.which("libreoffice")))
     if from_source:
-        pdf_key = sha(BUILD_VERSION, "a4-source", src, cover_for_book or "")
+        pdf_key = sha(BUILD_VERSION, "a4-source-2", src, cover_for_book or "")
     pdf_is_ours = pdf.exists() and rec_old.get("pdf") == sha(pdf)
     if pdf.exists() and not pdf_is_ours:
         rec["pdf_user"] = True               # आफैँले राखेको PDF — नछुने
