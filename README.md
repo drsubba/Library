@@ -63,6 +63,8 @@
 ### Public Health (जनस्वास्थ्य)
 - **जनस्वास्थ्यका सवालहरू** (Issues in Public Health)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/janaswasthyaka-sawalharu.epub) · [ℹ Details](https://drsubba.github.io/Library/book/janaswasthyaka-sawalharu/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/janaswasthyaka-sawalharu.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/janaswasthyaka-sawalharu.pdf)
+- **Anxiety**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/anxiety-the-silent-burden-on-public-health-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/anxiety-the-silent-burden-on-public-health-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/anxiety-the-silent-burden-on-public-health-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/anxiety-the-silent-burden-on-public-health-2026-oa-v2.pdf)
 - **Health-Seeking Behavior of the Rajbanshi Community in Baijanathpur and Katahari, Morang, Nepal**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/health-seeking-behaviour-rajbanshi-2001-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/health-seeking-behaviour-rajbanshi-2001-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/health-seeking-behaviour-rajbanshi-2001-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/health-seeking-behaviour-rajbanshi-2001-2026-v2.pdf)
 - **Saaya: Mundhum based stress Management**  
