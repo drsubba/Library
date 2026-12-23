@@ -9,8 +9,24 @@
 ## Books
 
 ### Literature & Psychology (साहित्य र मनोविज्ञान)
+
+#### नेपाली पुस्तकहरू
+
+- **ओऽऽऽ रिल्लो... तुङदुङ्गेको सृष्टियात्रा** (O Rillo Tungdunge's Genesis)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [ℹ Details](https://drsubba.github.io/Library/book/o-rillo-tungdunge-s-genesis/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.pdf)
+- **जीवन मेरो शब्दकोशमा** (Jiwan Mero Sabdakoshma)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/jiwan-mero-sabdakoshma-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/jiwan-mero-sabdakoshma-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/jiwan-mero-sabdakoshma-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/jiwan-mero-sabdakoshma-oa-2026-v2.pdf)
+- **जोखनामा वर्तमान** (Jokhana)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/jokhanama-vartaman-oa-2083.epub) · [ℹ Details](https://drsubba.github.io/Library/book/jokhanama-vartaman-oa-2083/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/jokhanama-vartaman-oa-2083.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/jokhanama-vartaman-oa-2083.pdf)
+- **मनको मझेरी** (Manko Majheri)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/manko-majheri-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/manko-majheri-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/manko-majheri-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/manko-majheri-oa-2026-v2.pdf)
 - **सहिदलाई सलाम** (Sahidlai Salam)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/sahidlai-salam-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/sahidlai-salam-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/sahidlai-salam-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/sahidlai-salam-2026-oa-v2.pdf)
+- **सिक्काका दुवै पाटा** (Sikkaka Dubai Pata)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/sikkaka-dubai-pata-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/sikkaka-dubai-pata-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/sikkaka-dubai-pata-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/sikkaka-dubai-pata-oa-2026.pdf)
+
+#### English Books
+
 - **Both Sides of Coins**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/both-sides-of-coins-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/both-sides-of-coins-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/both-sides-of-coins-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/both-sides-of-coins-oa-2026.pdf)
 - **Life in My Dictionary**  
@@ -21,24 +37,11 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/self-reflection-at-the-moment-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/self-reflection-at-the-moment-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/self-reflection-at-the-moment-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/self-reflection-at-the-moment-oa-2026.pdf)
 - **The Mind Canvas**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/the-mind-canvas-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/the-mind-canvas-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/the-mind-canvas-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/the-mind-canvas-oa-2026.pdf)
-- **ओऽऽऽ रिल्लो... तुङदुङ्गेको सृष्टियात्रा** (O Rillo Tungdunge's Genesis)  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [ℹ Details](https://drsubba.github.io/Library/book/o-rillo-tungdunge-s-genesis/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.pdf)
-- **जीवन मेरो शब्दकोशमा** (Jiwan Mero Sabdakoshma)  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/jiwan-mero-sabdakoshma-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/jiwan-mero-sabdakoshma-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/jiwan-mero-sabdakoshma-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/jiwan-mero-sabdakoshma-oa-2026-v2.pdf)
-- **जोखनामा वर्तमान** (Jokhana)  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/jokhanama-vartaman-oa-2083.epub) · [ℹ Details](https://drsubba.github.io/Library/book/jokhanama-vartaman-oa-2083/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/jokhanama-vartaman-oa-2083.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/jokhanama-vartaman-oa-2083.pdf)
-- **मनको मझेरी** (Manko Majheri)  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/manko-majheri-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/manko-majheri-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/manko-majheri-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/manko-majheri-oa-2026-v2.pdf)
-- **सिक्काका दुवै पाटा** (Sikkaka Dubai Pata)  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/sikkaka-dubai-pata-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/sikkaka-dubai-pata-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/sikkaka-dubai-pata-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/sikkaka-dubai-pata-oa-2026.pdf)
 
 ### Mundhum & Culture (मुन्धुम र संस्कृति)
-- **An Investigation of Tungdunge Mundhum, A Kirat Mythology**  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/investigation-of-Tungdunge-Mundhum-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/investigation-of-Tungdunge-Mundhum-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/investigation-of-Tungdunge-Mundhum-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/investigation-of-Tungdunge-Mundhum-oa-2026.pdf)
-- **Kirat Mundhum**  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/kirat-mundhum-indigenous-2025.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-mundhum-indigenous-2025/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-indigenous-2025.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-indigenous-2025.pdf)
-- **Shiva Beyond Borders: The Cross-Cultural Evolution of Proto-Shaivism**  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/shiva-beyond-borders-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/shiva-beyond-borders-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/shiva-beyond-borders-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/shiva-beyond-borders-2026-oa-v2.pdf)
+
+#### नेपाली पुस्तकहरू
+
 - **किरात मुन्धुम** (Kirat Mundhum)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/kirat-mundhum-adivasi-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-mundhum-adivasi-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-adivasi-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-adivasi-2026.pdf)
 - **तुङदुङ्‍गे मुन्धुम – किरात आख्यान** (Tungdunge Mundhum)  
@@ -46,13 +49,19 @@
 - **शिव सीमाभन्दा पर: प्रोटो-शैववादको विश्वव्यापी यात्रा** (Shiva Sima Bhanda Para)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/shiva-sima-bhanda-para-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/shiva-sima-bhanda-para-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/shiva-sima-bhanda-para-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/shiva-sima-bhanda-para-oa-2026-v2.pdf)
 
+#### English Books
+
+- **An Investigation of Tungdunge Mundhum, A Kirat Mythology**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/investigation-of-Tungdunge-Mundhum-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/investigation-of-Tungdunge-Mundhum-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/investigation-of-Tungdunge-Mundhum-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/investigation-of-Tungdunge-Mundhum-oa-2026.pdf)
+- **Kirat Mundhum**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/kirat-mundhum-indigenous-2025.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-mundhum-indigenous-2025/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-indigenous-2025.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/kirat-mundhum-indigenous-2025.pdf)
+- **Shiva Beyond Borders: The Cross-Cultural Evolution of Proto-Shaivism**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/shiva-beyond-borders-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/shiva-beyond-borders-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/shiva-beyond-borders-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/shiva-beyond-borders-2026-oa-v2.pdf)
+
 ### Anthropology & History (मानवशास्त्र र इतिहास)
-- **Kirat Limbu Culture**  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/kirat-limbu-culture-2026-v3.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-limbu-culture-2026-v3/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-culture-2026-v3.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-culture-2026-v3.pdf)
-- **The Genealogy of Phyang Samba**  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/genealogy-of-Phyang-Samba-2024-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/genealogy-of-Phyang-Samba-2024-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/genealogy-of-Phyang-Samba-2024-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/genealogy-of-Phyang-Samba-2024-oa-2026-v2.pdf)
-- **The History of the Sen Dynasty of Nepal**  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/the-history-of-sen-dynasty-of-nepal-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/the-history-of-sen-dynasty-of-nepal-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/the-history-of-sen-dynasty-of-nepal-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/the-history-of-sen-dynasty-of-nepal-2026-oa-v2.pdf)
+
+#### नेपाली पुस्तकहरू
+
 - **किरात लिम्बू संस्कृति: मानवशास्त्रीय विवेचना** (Kirat Limbu Sanskriti)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/kirat-limbu-sanskriti-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-limbu-sanskriti-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-sanskriti-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-sanskriti-2026-v2.pdf)
 - **नेपालमा सेन वंशको इतिहास** (Nepalma Sen Vamsako Itihas)  
@@ -60,9 +69,34 @@
 - **फयङ साँबा वंशावली २०८१** (Phyang Samba Vamsawali 2081)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/phyang-samba-vamsawali-2081-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/phyang-samba-vamsawali-2081-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/phyang-samba-vamsawali-2081-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/phyang-samba-vamsawali-2081-oa-2026-v2.pdf)
 
+#### English Books
+
+- **Kirat Limbu Culture**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/kirat-limbu-culture-2026-v3.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-limbu-culture-2026-v3/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-culture-2026-v3.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-culture-2026-v3.pdf)
+- **The Genealogy of Phyang Samba**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/genealogy-of-Phyang-Samba-2024-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/genealogy-of-Phyang-Samba-2024-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/genealogy-of-Phyang-Samba-2024-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/genealogy-of-Phyang-Samba-2024-oa-2026-v2.pdf)
+- **The History of the Sen Dynasty of Nepal**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/the-history-of-sen-dynasty-of-nepal-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/the-history-of-sen-dynasty-of-nepal-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/the-history-of-sen-dynasty-of-nepal-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/the-history-of-sen-dynasty-of-nepal-2026-oa-v2.pdf)
+
 ### Public Health (जनस्वास्थ्य)
+
+#### नेपाली पुस्तकहरू
+
+- **nirogi chalchalan 2024 oa 2026**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/nirogi-chalchalan-2024-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/nirogi-chalchalan-2024-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/nirogi-chalchalan-2024-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/nirogi-chalchalan-2024-oa-2026.pdf)
+- **चिन्ता: जनस्वास्थ्यमा अदृश्य दबाब** (Chinta: Janaswasthyama Dabab)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2.pdf)
+- **जनस्वास्थ्य अभ्यास र अनुभव** (janaswasthya-abhyas-ra-anubhav)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/janaswasthya-abhyas-ra-anubhav.epub) · [ℹ Details](https://drsubba.github.io/Library/book/janaswasthya-abhyas-ra-anubhav/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/janaswasthya-abhyas-ra-anubhav.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/janaswasthya-abhyas-ra-anubhav.pdf)
 - **जनस्वास्थ्यका सवालहरू** (Issues in Public Health)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/janaswasthyaka-sawalharu.epub) · [ℹ Details](https://drsubba.github.io/Library/book/janaswasthyaka-sawalharu/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/janaswasthyaka-sawalharu.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/janaswasthyaka-sawalharu.pdf)
+- **निरोगी चालचलन** (Nirogi Chalchalan)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/nirogi-chalchalan-2024-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/nirogi-chalchalan-2024-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/nirogi-chalchalan-2024-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/nirogi-chalchalan-2024-oa-2026-v2.pdf)
+- **साया: मुन्धुमी तनाव व्यवस्थापन** (Saaya: Mundhumi Tanav Byawasthapan)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/saaya-tanav-byawasthapan-2026-a4e.epub) · [ℹ Details](https://drsubba.github.io/Library/book/saaya-tanav-byawasthapan-2026-a4e/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/saaya-tanav-byawasthapan-2026-a4e.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/saaya-tanav-byawasthapan-2026-a4e.pdf)
+
+#### English Books
+
 - **Anxiety**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/anxiety-the-silent-burden-on-public-health-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/anxiety-the-silent-burden-on-public-health-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/anxiety-the-silent-burden-on-public-health-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/anxiety-the-silent-burden-on-public-health-2026-oa-v2.pdf)
 - **Health-Seeking Behavior of the Rajbanshi Community in Baijanathpur and Katahari, Morang, Nepal**  
@@ -73,13 +107,3 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/towards-immune-health-2024-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/towards-immune-health-2024-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/towards-immune-health-2024-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/towards-immune-health-2024-oa-2026-v2.pdf)
 - **Traditional and Modern Maternal and Child Health Care Practices and Effects among Rajbanshi Community in Nepal**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/rajbanshi-traditional-modern-care-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/rajbanshi-traditional-modern-care-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/rajbanshi-traditional-modern-care-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/rajbanshi-traditional-modern-care-2026-v2.pdf)
-- **nirogi chalchalan 2024 oa 2026**  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/nirogi-chalchalan-2024-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/nirogi-chalchalan-2024-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/nirogi-chalchalan-2024-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/nirogi-chalchalan-2024-oa-2026.pdf)
-- **चिन्ता: जनस्वास्थ्यमा अदृश्य दबाब** (Chinta: Janaswasthyama Dabab)  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2.pdf)
-- **जनस्वास्थ्य अभ्यास र अनुभव** (janaswasthya-abhyas-ra-anubhav)  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/janaswasthya-abhyas-ra-anubhav.epub) · [ℹ Details](https://drsubba.github.io/Library/book/janaswasthya-abhyas-ra-anubhav/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/janaswasthya-abhyas-ra-anubhav.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/janaswasthya-abhyas-ra-anubhav.pdf)
-- **निरोगी चालचलन** (Nirogi Chalchalan)  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/nirogi-chalchalan-2024-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/nirogi-chalchalan-2024-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/nirogi-chalchalan-2024-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/nirogi-chalchalan-2024-oa-2026-v2.pdf)
-- **साया: मुन्धुमी तनाव व्यवस्थापन** (Saaya: Mundhumi Tanav Byawasthapan)  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/saaya-tanav-byawasthapan-2026-a4e.epub) · [ℹ Details](https://drsubba.github.io/Library/book/saaya-tanav-byawasthapan-2026-a4e/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/saaya-tanav-byawasthapan-2026-a4e.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/saaya-tanav-byawasthapan-2026-a4e.pdf)

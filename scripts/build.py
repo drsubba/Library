@@ -1409,14 +1409,19 @@ def main():
                 shutil.rmtree(d)
                 notes.append(f"हटाइयो: book/{d.name}/")
 
-    # क्रम मिलाउने
+    # क्रम मिलाउने: हरेक विधामा पहिले नेपाली, अनि अङ्ग्रेजी (र अन्य भाषा); त्यसपछि "क्रम", वर्ष र शीर्षक
     def sort_key(b):
-        y = re.sub(r"\D", "", b["year"].translate(EN_DIGITS))
-        return (b["order"] if b["order"] is not None else 10 ** 6, -(int(y) if y else 0), b["title"])
+        m_ = re.search(r"\d{4}", b["year"].translate(EN_DIGITS))
+        y = int(m_.group(0)) if m_ else 0
+        if y >= 2060:  # वि.सं. लाई ई.सं. मा (२०८३ र 2026 एउटै वर्ष मानिऊन्)
+            y -= 57
+        title = re.sub(r"^\W+", "", b["title"]).casefold()
+        return (lang_rank(b), b["order"] if b["order"] is not None else 10 ** 6, -y, title)
 
     for cat in cats:
         cat["books"] = sorted([b for b in all_books if b["category"] == cat["folder"] and not b["draft"]], key=sort_key)
         cat["count"] = len(cat["books"])
+        cat["groups"] = lang_groups(cat["books"])
     listed = [b for c in cats for b in c["books"]]
     v = BUILD_VERSION + "-" + sha(ASSETS / "style.css", ASSETS / "site.js")[:8]
 
@@ -1487,7 +1492,7 @@ def build_book(cat, folder, stem, files, site, manifest, new_manifest, env, host
     # EPUB भित्रको विवरण (यदि EPUB पहिले नै छ भने) — विवरण फाइलले माथि पर्छ
     einfo = epub_info(epub) if epub.exists() else {}
     # Word/ODT बाट बन्ने पुस्तकमा विवरण फाइल मात्र मान्ने (EPUB मा pandoc ले राखेको मिति आदि नलिने)
-    m = merge_meta(cat, stem, y, {} if src else einfo, site)
+    m = merge_meta(cat, stem, y, {} if src else einfo, site, src or (epub if epub.exists() else None))
 
     page_dir = PAGES / stem
     page_dir.mkdir(parents=True, exist_ok=True)
@@ -1615,7 +1620,39 @@ def make_og(env, m, cat, site, host, cover, out):
     screenshot(page, 1200, 630, out)
 
 
-def merge_meta(cat, stem, y, einfo, site):
+def book_text_lang(path):
+    """पुस्तककै पाठ (.odt/.docx/.epub) पढेर भाषा चिन्ने — 'ne', 'en' वा स्पष्ट नभए None।"""
+    try:
+        with zipfile.ZipFile(path) as z:
+            names = z.namelist()
+            ext = path.suffix.lower()
+            if ext == ".odt":
+                parts = ["content.xml"]
+            elif ext == ".docx":
+                parts = ["word/document.xml"]
+            else:
+                parts = [n for n in names if n.lower().endswith((".xhtml", ".html", ".htm"))]
+            out, size = [], 0
+            for n in parts:
+                if n not in names or size > 200000:  # भाषा चिन्न यति पाठ पुग्छ
+                    continue
+                root = etree.fromstring(z.read(n), etree.XMLParser(recover=True, huge_tree=True, resolve_entities=False))
+                if root is None:
+                    continue
+                for el in root.iter():
+                    if not isinstance(el.tag, str) or etree.QName(el).localname in ("style", "script", "binary-data"):
+                        continue
+                    for t in (el.text, el.tail):
+                        if t and t.strip():
+                            out.append(t)
+                            size += len(t)
+            text = " ".join(out)
+        return detect_lang(re.sub(r"https?://\S+", " ", text))
+    except Exception:  # पाठ पढ्न नमिले शीर्षक र विवरणबाट अनुमान गरिन्छ
+        return None
+
+
+def merge_meta(cat, stem, y, einfo, site, book_file=None):
     title = clean(y.get("title")) or clean(einfo.get("title")) or stem.replace("-", " ")
     author = clean(y.get("author")) or clean(einfo.get("author"))
     year = clean(y.get("year"))
@@ -1627,7 +1664,10 @@ def merge_meta(cat, stem, y, einfo, site):
         el = (einfo.get("language") or "").split("-")[0].lower()
         head = (clean(y.get("title")) + " " + clean(y.get("subtitle"))).strip() or clean(einfo.get("title"))
         # शीर्षक देवनागरीमा मात्र भए नेपाली; रोमनमा मात्र भए परिचय पनि हेर्ने (परिचय गल्तीले अर्को पुस्तकको हुन सक्छ)
-        if el in LANG_EN:
+        by_text = book_text_lang(book_file) if book_file else None
+        if by_text and el not in ("lif", "hi"):
+            guess = by_text  # पुस्तकको पाठ नै सबैभन्दा भरपर्दो
+        elif el in LANG_EN:
             guess = el
         elif DEVA.search(head) and not LATIN.search(head):
             guess = "ne"
@@ -1737,6 +1777,23 @@ def jsonld(m, site):
     return json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
 
 
+def lang_rank(b):
+    return {"ne": 0, "en": 1}.get(b["lang_code"], 2)
+
+
+LANG_GROUPS = (("नेपाली पुस्तकहरू", "Nepali", "ne"), ("English Books", "English", "en"), ("Other Languages", "Other", "en"))
+
+
+def lang_groups(books):
+    """एउटा विधाका पुस्तकलाई भाषाअनुसार समूह बनाउने — नेपाली पहिले, अङ्ग्रेजी त्यसपछि।"""
+    out = []
+    for i, (label, en, tag) in enumerate(LANG_GROUPS):
+        items = [b for b in books if lang_rank(b) == i]
+        if items:
+            out.append({"label": label, "en": en, "lang": tag, "books": items, "count": len(items)})
+    return out
+
+
 def write_readme(site, cats):
     L = [f"# {site['title']} | {site['title_en']}", "",
          f"📚 Read all books here → {site['url']}", "",
@@ -1747,14 +1804,17 @@ def write_readme(site, cats):
         if not c["books"]:
             continue
         L.append(f"### {c['en']} ({c['name']})")
-        for b in c["books"]:
-            en = f" ({b['title_en']})" if b["title_en"] else ""
-            line = (f"- **{b['title']}**{en}  \n  [📖 Read]({site['url']}{b['read_url']}) · "
-                    f"[ℹ Details]({b['page_abs']}) · [⬇ EPUB]({site['url']}{b['epub_url']})")
-            if b["pdf_url"]:
-                line += f" · [⬇ PDF]({site['url']}{b['pdf_url']})"
-            L.append(line)
         L.append("")
+        for g in c["groups"]:
+            L += [f"#### {g['label']}", ""]
+            for b in g["books"]:
+                en = f" ({b['title_en']})" if b["title_en"] else ""
+                line = (f"- **{b['title']}**{en}  \n  [📖 Read]({site['url']}{b['read_url']}) · "
+                        f"[ℹ Details]({b['page_abs']}) · [⬇ EPUB]({site['url']}{b['epub_url']})")
+                if b["pdf_url"]:
+                    line += f" · [⬇ PDF]({site['url']}{b['pdf_url']})"
+                L.append(line)
+            L.append("")
     (ROOT / "README.md").write_text("\n".join(L), encoding="utf-8")
 
 

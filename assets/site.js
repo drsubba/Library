@@ -39,6 +39,7 @@
   if (q) {
     var norm = function (s) { return (s || "").normalize("NFC").toLowerCase(); };
     var cards = [].slice.call(document.querySelectorAll(".grid .card"));
+    var groups = [].slice.call(document.querySelectorAll(".langgrp"));
     var sections = [].slice.call(document.querySelectorAll("section.catsec"));
     var none = document.querySelector(".noresult");
     q.addEventListener("input", function () {
@@ -46,6 +47,9 @@
       cards.forEach(function (c) {
         var ok = !v || norm(c.getAttribute("data-s")).indexOf(v) !== -1;
         c.style.display = ok ? "" : "none"; if (ok) shown++;
+      });
+      groups.forEach(function (g) {
+        g.style.display = g.querySelector(".card:not([style*='none'])") ? "" : "none";
       });
       sections.forEach(function (s) {
         var any = s.querySelector(".card:not([style*='none'])");

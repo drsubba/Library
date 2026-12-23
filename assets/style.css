@@ -31,6 +31,9 @@ main { max-width: 1040px; margin: 0 auto; padding: 1rem; }
 
 h2.cat { font-family: var(--serif); border-bottom: 2px solid var(--gold); padding-bottom: .3rem; margin: 2rem 0 1rem; scroll-margin-top: 1rem; }
 h2.cat small { font-family: var(--sans); font-size: .8rem; color: #888; font-weight: normal; }
+h3.lang { font-size: 1.05rem; margin: 1.2rem 0 .6rem; padding-left: .6rem; border-left: 4px solid var(--gold); }
+h3.lang small { color: #767676; font-weight: normal; font-size: .8rem; }
+.langgrp + .langgrp { margin-top: 1.8rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
 .empty { color: #999; font-style: italic; margin: 0; }
 .noresult { display: none; color: var(--muted); text-align: center; padding: 2rem 0; }

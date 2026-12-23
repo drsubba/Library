@@ -37,11 +37,16 @@
   <section class="catsec" id="{{ c.folder }}">
     <h2 class="cat">{{ c.en or c.name }} <small lang="ne">{{ c.name }}</small></h2>
     {%- if c.books %}
-    <div class="grid">
-      {%- for b in c.books %}
-      {% include "card.html" %}
-      {%- endfor %}
+    {%- for g in c.groups %}
+    <div class="langgrp">
+      <h3 class="lang" lang="{{ g.lang }}">{{ g.label }} <small>{{ g.count }}</small></h3>
+      <div class="grid">
+        {%- for b in g.books %}
+        {% include "card.html" %}
+        {%- endfor %}
+      </div>
     </div>
+    {%- endfor %}
     {%- else %}
     <p class="empty">Coming soon…</p>
     {%- endif %}
