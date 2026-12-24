@@ -12,6 +12,8 @@
 
 #### नेपाली पुस्तकहरू
 
+- **आकाश र आत्माबीचको संवाद** (Akash ra Atma bichko Sambad)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/akash-ra-atma-bichko-sambad-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/akash-ra-atma-bichko-sambad-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/akash-ra-atma-bichko-sambad-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/akash-ra-atma-bichko-sambad-oa-v2.pdf)
 - **ओऽऽऽ रिल्लो... तुङदुङ्गेको सृष्टियात्रा** (O Rillo Tungdunge's Genesis)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [ℹ Details](https://drsubba.github.io/Library/book/o-rillo-tungdunge-s-genesis/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/o-rillo-tungdunge-s-genesis.pdf)
 - **जीवन मेरो शब्दकोशमा** (Jiwan Mero Sabdakoshma)  
