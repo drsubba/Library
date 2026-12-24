@@ -77,6 +77,8 @@
 
 #### English Books
 
+- **Forgotten Songs and Lost Identities**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/forgotten-songs-and-lost-identities-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/forgotten-songs-and-lost-identities-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/forgotten-songs-and-lost-identities-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/forgotten-songs-and-lost-identities-oa-v2.pdf)
 - **Kirat Limbu Culture**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/kirat-limbu-culture-2026-v3.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-limbu-culture-2026-v3/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-culture-2026-v3.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-culture-2026-v3.pdf)
 - **The Genealogy of Phyang Samba**  
