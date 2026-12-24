@@ -72,6 +72,8 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/nepalma-sen-vanshako-iItihas-2083-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/nepalma-sen-vanshako-iItihas-2083-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/nepalma-sen-vanshako-iItihas-2083-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/nepalma-sen-vanshako-iItihas-2083-oa-v2.pdf)
 - **फयङ साँबा वंशावली २०८१** (Phyang Samba Vamsawali 2081)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/phyang-samba-vamsawali-2081-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/phyang-samba-vamsawali-2081-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/phyang-samba-vamsawali-2081-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/phyang-samba-vamsawali-2081-oa-2026-v2.pdf)
+- **बिर्सिएका गीत र गुमाइएका पहिचान** (Birsiyeka Geet ra Gumaiyeka Pahichan)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/birsiyeka-geetharu-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/birsiyeka-geetharu-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/birsiyeka-geetharu-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/birsiyeka-geetharu-oa-v2.pdf)
 
 #### English Books
 
