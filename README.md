@@ -67,6 +67,8 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/shiva-beyond-borders-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/shiva-beyond-borders-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/shiva-beyond-borders-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/shiva-beyond-borders-2026-oa-v2.pdf)
 - **Sām-Ūpmā Mundhum**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/saam-upma-mundhum-en-2025-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/saam-upma-mundhum-en-2025-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/saam-upma-mundhum-en-2025-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/saam-upma-mundhum-en-2025-oa-2026.pdf)
+- **Yuma Samyo**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=mundhum-culture/yuma-samyo-en-2025-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/yuma-samyo-en-2025-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/mundhum-culture/yuma-samyo-en-2025-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/mundhum-culture/yuma-samyo-en-2025-oa-2026.pdf)
 
 ### Anthropology & History (मानवशास्त्र र इतिहास)
 
