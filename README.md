@@ -43,6 +43,8 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/self-reflection-at-the-moment-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/self-reflection-at-the-moment-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/self-reflection-at-the-moment-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/self-reflection-at-the-moment-oa-2026.pdf)
 - **The Mind Canvas**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/the-mind-canvas-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/the-mind-canvas-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/the-mind-canvas-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/the-mind-canvas-oa-2026.pdf)
+- **Voices of Change**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/voices-of-change-2026-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/voices-of-change-2026-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/voices-of-change-2026-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/voices-of-change-2026-oa.pdf)
 
 ### Mundhum & Culture (मुन्धुम र संस्कृति)
 
