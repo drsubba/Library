@@ -35,6 +35,8 @@
 
 - **Both Sides of Coins**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/both-sides-of-coins-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/both-sides-of-coins-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/both-sides-of-coins-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/both-sides-of-coins-oa-2026.pdf)
+- **Critical Approaches to Nepali Language, Literature and Culture**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/critical-approaches-nepali-language-literature-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/critical-approaches-nepali-language-literature-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/critical-approaches-nepali-language-literature-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/critical-approaches-nepali-language-literature-oa.pdf)
 - **Dialogue Between the Sky and the Self**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/dialogue-between-the-sky-and-the-self-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/dialogue-between-the-sky-and-the-self-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/dialogue-between-the-sky-and-the-self-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/dialogue-between-the-sky-and-the-self-v2.pdf)
 - **Life in My Dictionary**  
