@@ -1,6 +1,6 @@
 {
  "_site": {
-  "og": "bbe1ae17bf4f2bd03e4d"
+  "og": "c70b7b129dad656afb0a"
  },
  "anthropology-history/birsiyeka-geetharu-oa-v2": {
   "cover": "e0c08ff8ad1531b12c96",
@@ -129,11 +129,17 @@
   "pdf_from": "f44002f7de0cf928013f"
  },
  "literature-psychology/mundhum-aesthetics-oa": {
-  "cover": "ff98e12dfef63ec3efbe",
-  "epub_from": "5a452909ca8d2603dc5b",
+  "cover": "1d7c9d20f22892857520",
+  "pages": 188,
+  "pdf": "6fc5970dcde41cfb02e6",
+  "pdf_from": "954d80c6909f9729d776"
+ },
+ "literature-psychology/mundhumi-aesthetics-oa": {
+  "cover": "846457159257610f1c44",
+  "epub_from": "dbd8906b18d6fd522dd8",
   "pages": 118,
-  "pdf": "3c1ac06f5dc093da3602",
-  "pdf_from": "0e2e80a4dfb810ba97b8"
+  "pdf": "4ed0fa767eb918e889b9",
+  "pdf_from": "c97ae02b30acefce7345"
  },
  "literature-psychology/mundhumi-saundaryabodh-oa": {
   "cover": "d28245cc1fe029410dde",

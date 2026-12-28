@@ -43,6 +43,10 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/dialogue-between-the-sky-and-the-self-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/dialogue-between-the-sky-and-the-self-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/dialogue-between-the-sky-and-the-self-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/dialogue-between-the-sky-and-the-self-v2.pdf)
 - **Life in My Dictionary**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/life-in-my-dictionary-a4e.epub) · [ℹ Details](https://drsubba.github.io/Library/book/life-in-my-dictionary-a4e/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/life-in-my-dictionary-a4e.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/life-in-my-dictionary-a4e.pdf)
+- **Mundhum Aesthetics**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/mundhumi-aesthetics-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/mundhumi-aesthetics-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/mundhumi-aesthetics-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/mundhumi-aesthetics-oa.pdf)
+- **mundhum aesthetics oa**  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/mundhum-aesthetics-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/mundhum-aesthetics-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/mundhum-aesthetics-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/mundhum-aesthetics-oa.pdf)
 - **Salute to the Martyrs**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/salute-to-the-martyrs-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/salute-to-the-martyrs-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/salute-to-the-martyrs-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/salute-to-the-martyrs-2026-oa-v2.pdf)
 - **Self-Reflection at the Moment**  
@@ -51,8 +55,6 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/the-mind-canvas-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/the-mind-canvas-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/the-mind-canvas-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/the-mind-canvas-oa-2026.pdf)
 - **Voices of Change**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/voices-of-change-2026-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/voices-of-change-2026-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/voices-of-change-2026-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/voices-of-change-2026-oa.pdf)
-- **mundhum aesthetics oa**  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/mundhum-aesthetics-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/mundhum-aesthetics-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/mundhum-aesthetics-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/mundhum-aesthetics-oa.pdf)
 
 ### Mundhum & Culture (मुन्धुम र संस्कृति)
 
