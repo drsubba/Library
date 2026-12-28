@@ -32,6 +32,8 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/sahidlai-salam-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/sahidlai-salam-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/sahidlai-salam-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/sahidlai-salam-2026-oa-v2.pdf)
 - **सिक्काका दुवै पाटा** (Sikkaka Dubai Pata)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/sikkaka-dubai-pata-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/sikkaka-dubai-pata-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/sikkaka-dubai-pata-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/sikkaka-dubai-pata-oa-2026.pdf)
+- **हाड र छाला** (Haad ra Chhala)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/haad-ra-chhala-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/haad-ra-chhala-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/haad-ra-chhala-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/haad-ra-chhala-oa.pdf)
 
 #### English Books
 
