@@ -88,6 +88,8 @@
 
 - **किरात लिम्बू संस्कृति: मानवशास्त्रीय विवेचना** (Kirat Limbu Sanskriti)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/kirat-limbu-sanskriti-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-limbu-sanskriti-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-sanskriti-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-sanskriti-2026-v2.pdf)
+- **ढुङ्गा, माटो र मुन्धुम** (Dhunga Mato Mundhum)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/dhunga-mato-ra-mundhum-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/dhunga-mato-ra-mundhum-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/dhunga-mato-ra-mundhum-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/dhunga-mato-ra-mundhum-oa.pdf)
 - **नेपालमा सेन वंशको इतिहास** (Nepalma Sen Vamsako Itihas)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/nepalma-sen-vanshako-iItihas-2083-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/nepalma-sen-vanshako-iItihas-2083-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/nepalma-sen-vanshako-iItihas-2083-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/nepalma-sen-vanshako-iItihas-2083-oa-v2.pdf)
 - **प्राचीन नेपालको पुनरुत्थान** (Prachin Nepal)  
