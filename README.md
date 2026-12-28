@@ -45,8 +45,6 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/life-in-my-dictionary-a4e.epub) · [ℹ Details](https://drsubba.github.io/Library/book/life-in-my-dictionary-a4e/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/life-in-my-dictionary-a4e.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/life-in-my-dictionary-a4e.pdf)
 - **Mundhum Aesthetics**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/mundhumi-aesthetics-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/mundhumi-aesthetics-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/mundhumi-aesthetics-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/mundhumi-aesthetics-oa.pdf)
-- **mundhum aesthetics oa**  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/mundhum-aesthetics-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/mundhum-aesthetics-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/mundhum-aesthetics-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/mundhum-aesthetics-oa.pdf)
 - **Salute to the Martyrs**  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/salute-to-the-martyrs-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/salute-to-the-martyrs-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/salute-to-the-martyrs-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/salute-to-the-martyrs-2026-oa-v2.pdf)
 - **Self-Reflection at the Moment**  
