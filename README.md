@@ -30,6 +30,8 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/manko-majheri-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/manko-majheri-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/manko-majheri-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/manko-majheri-oa-2026-v2.pdf)
 - **मुन्धुमी सौन्दर्यबोध** (Mundhumi Saundaryabodh)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/mundhumi-saundaryabodh-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/mundhumi-saundaryabodh-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/mundhumi-saundaryabodh-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/mundhumi-saundaryabodh-oa.pdf)
+- **यात्रा आधा शताब्दीको** (Yatra adha satabdiko)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/yatra-adha-satabdiko-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/yatra-adha-satabdiko-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/yatra-adha-satabdiko-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/yatra-adha-satabdiko-oa.pdf)
 - **समयको स्वाद** (Samayako Swad)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/samayako-swad-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/samayako-swad-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/samayako-swad-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/samayako-swad-oa.pdf)
 - **सहिदलाई सलाम** (Sahidlai Salam)  
