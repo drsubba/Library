@@ -126,8 +126,6 @@
 
 #### नेपाली पुस्तकहरू
 
-- **nirogi chalchalan 2024 oa 2026**  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/nirogi-chalchalan-2024-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/nirogi-chalchalan-2024-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/nirogi-chalchalan-2024-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/nirogi-chalchalan-2024-oa-2026.pdf)
 - **चिन्ता: जनस्वास्थ्यमा अदृश्य दबाब** (Chinta: Janaswasthyama Dabab)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2.pdf)
 - **जनस्वास्थ्य अभ्यास र अनुभव** (janaswasthya-abhyas-ra-anubhav)  
@@ -136,6 +134,8 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/janaswasthya-pata-bata-anubhav-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/janaswasthya-pata-bata-anubhav-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/janaswasthya-pata-bata-anubhav-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/janaswasthya-pata-bata-anubhav-oa.pdf)
 - **जनस्वास्थ्यका सवालहरू** (Issues in Public Health)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/janaswasthyaka-sawalharu.epub) · [ℹ Details](https://drsubba.github.io/Library/book/janaswasthyaka-sawalharu/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/janaswasthyaka-sawalharu.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/janaswasthyaka-sawalharu.pdf)
+- **निरोगी चालचलन** (Nirogi Chalchalan)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/nirogi-chalchalan-2024-oa-2026.epub) · [ℹ Details](https://drsubba.github.io/Library/book/nirogi-chalchalan-2024-oa-2026/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/nirogi-chalchalan-2024-oa-2026.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/nirogi-chalchalan-2024-oa-2026.pdf)
 - **निरोगी चालचलन** (Nirogi Chalchalan)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/nirogi-chalchalan-2024-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/nirogi-chalchalan-2024-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/nirogi-chalchalan-2024-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/nirogi-chalchalan-2024-oa-2026-v2.pdf)
 - **साया: मुन्धुमी तनाव व्यवस्थापन** (Saaya: Mundhumi Tanav Byawasthapan)  
