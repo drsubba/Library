@@ -96,8 +96,6 @@
 
 - **किरात लिम्बू संस्कृति: मानवशास्त्रीय विवेचना** (Kirat Limbu Sanskriti)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/kirat-limbu-sanskriti-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/kirat-limbu-sanskriti-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-sanskriti-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/kirat-limbu-sanskriti-2026-v2.pdf)
-- **जनस्वास्थ्य पाटा, बाटा र अनुभूति** (Janaswasthya pata bata anubhuti)  
-  [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/janaswasthya-pata-bata-anubhav-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/janaswasthya-pata-bata-anubhav-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/janaswasthya-pata-bata-anubhav-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/janaswasthya-pata-bata-anubhav-oa.pdf)
 - **ढुङ्गा, माटो र मुन्धुम** (Dhunga Mato Mundhum)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=anthropology-history/dhunga-mato-ra-mundhum-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/dhunga-mato-ra-mundhum-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/anthropology-history/dhunga-mato-ra-mundhum-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/anthropology-history/dhunga-mato-ra-mundhum-oa.pdf)
 - **नेपालमा सेन वंशको इतिहास** (Nepalma Sen Vamsako Itihas)  
@@ -134,6 +132,8 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/chinta-janaswasthyama-adrishya-dabab-2026-oa-v2.pdf)
 - **जनस्वास्थ्य अभ्यास र अनुभव** (janaswasthya-abhyas-ra-anubhav)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/janaswasthya-abhyas-ra-anubhav.epub) · [ℹ Details](https://drsubba.github.io/Library/book/janaswasthya-abhyas-ra-anubhav/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/janaswasthya-abhyas-ra-anubhav.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/janaswasthya-abhyas-ra-anubhav.pdf)
+- **जनस्वास्थ्य पाटा, बाटा र अनुभूति** (Janaswasthya pata bata anubhuti)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/janaswasthya-pata-bata-anubhav-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/janaswasthya-pata-bata-anubhav-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/janaswasthya-pata-bata-anubhav-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/janaswasthya-pata-bata-anubhav-oa.pdf)
 - **जनस्वास्थ्यका सवालहरू** (Issues in Public Health)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=public-health/janaswasthyaka-sawalharu.epub) · [ℹ Details](https://drsubba.github.io/Library/book/janaswasthyaka-sawalharu/) · [⬇ EPUB](https://drsubba.github.io/Library/books/public-health/janaswasthyaka-sawalharu.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/public-health/janaswasthyaka-sawalharu.pdf)
 - **निरोगी चालचलन** (Nirogi Chalchalan)  

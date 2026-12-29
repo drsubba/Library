@@ -30,13 +30,6 @@
   "pdf": "f1a23dba9a870fe3203d",
   "pdf_from": "784ddbfef75ea1b8f36e"
  },
- "anthropology-history/janaswasthya-pata-bata-anubhav-oa": {
-  "cover": "8de8a08f4bbdd467c7b1",
-  "epub_from": "6f456ddfba38e117bb7b",
-  "pages": 94,
-  "pdf": "ea6f7dd6b9223b57924e",
-  "pdf_from": "728f7b353f97fea4da11"
- },
  "anthropology-history/kirat-limbu-culture-2026-v3": {
   "cover": "b573fa4fb4a2584a554b",
   "epub_from": "45909359a7e6cc54c616",
@@ -351,6 +344,13 @@
   "pages": 125,
   "pdf": "d0ba9f35b81ab06ed361",
   "pdf_from": "5027e8590c6264fa4658"
+ },
+ "public-health/janaswasthya-pata-bata-anubhav-oa": {
+  "cover": "86aeb6badcc546841703",
+  "epub_from": "6f456ddfba38e117bb7b",
+  "pages": 94,
+  "pdf": "ea6f7dd6b9223b57924e",
+  "pdf_from": "728f7b353f97fea4da11"
  },
  "public-health/janaswasthyaka-sawalharu": {
   "cover": "5360518b1612d9711ad5",
