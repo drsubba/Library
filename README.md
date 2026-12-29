@@ -30,6 +30,8 @@
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/manko-majheri-oa-2026-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/manko-majheri-oa-2026-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/manko-majheri-oa-2026-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/manko-majheri-oa-2026-v2.pdf)
 - **मुन्धुमी सौन्दर्यबोध** (Mundhumi Saundaryabodh)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/mundhumi-saundaryabodh-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/mundhumi-saundaryabodh-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/mundhumi-saundaryabodh-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/mundhumi-saundaryabodh-oa.pdf)
+- **समयको स्वाद** (Samayako Swad)  
+  [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/samayako-swad-oa.epub) · [ℹ Details](https://drsubba.github.io/Library/book/samayako-swad-oa/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/samayako-swad-oa.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/samayako-swad-oa.pdf)
 - **सहिदलाई सलाम** (Sahidlai Salam)  
   [📖 Read](https://drsubba.github.io/Library/reader.html?book=literature-psychology/sahidlai-salam-2026-oa-v2.epub) · [ℹ Details](https://drsubba.github.io/Library/book/sahidlai-salam-2026-oa-v2/) · [⬇ EPUB](https://drsubba.github.io/Library/books/literature-psychology/sahidlai-salam-2026-oa-v2.epub) · [⬇ PDF](https://drsubba.github.io/Library/books/literature-psychology/sahidlai-salam-2026-oa-v2.pdf)
 - **सिक्काका दुवै पाटा** (Sikkaka Dubai Pata)  
